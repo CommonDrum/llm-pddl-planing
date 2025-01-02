@@ -36,3 +36,5 @@ def create_json_data(processed_dir):
 if __name__ == "__main__":
     processed_dir = "Processed" 
     create_json_data(processed_dir)
+
+# This code is ai generated
