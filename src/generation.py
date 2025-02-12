@@ -4,6 +4,12 @@ from langchain_ollama.llms import OllamaLLM
 from langchain_deepseek import ChatDeepSeek
 
 @dataclass
+class Output:
+    model_name: str 
+    prompt: str 
+    anwser: str 
+
+@dataclass
 class Config:
     model: BaseChatModel
     model_name: str = "llama3.2:3b"
@@ -19,8 +25,20 @@ class DomainGenerator:
         self.prompt = template
 
     def generate(self, path_to_actions : str, path_to_init_state : str) -> str:
+        output = Output()
+        output.model_name = self.config.model_name
+
         actions = open(path_to_actions)
         init_state = open(path_to_init_state)
+
+        messages = self.prompt.invoke({"actions": actions, "state": init_state})
+        response = self.llm.invoke(messages)
+
+        output.prompt = messages.to_string()
+        response = self.llm.invoke(messages)
+        output.response = str(response)
+
+        return response
 
 
     def change_model(self, model : BaseChatModel):
