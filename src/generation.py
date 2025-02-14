@@ -20,11 +20,13 @@ class Config:
 class DomainGenerator:
 
     def __init__(self):
-        self.config.model_name = model_name
+        self.config = Config()
         self.llm = OllamaLLM(model=self.config.model_name) #Start with ollama but this shoud be changed
         self.prompt = template
+        self.actions = None
+        self.init_state = None
 
-    def generate(self, path_to_actions : str, path_to_init_state : str) -> str:
+    def generate(self, path_to_actions : str, path_to_init_state : str) -> Output:
         output = Output()
         output.model_name = self.config.model_name
 
@@ -48,3 +50,5 @@ class DomainGenerator:
         self.prompt = prompt
 
 
+    def load_files(self, path_actions: str, path_init_state: str):
+        pass
