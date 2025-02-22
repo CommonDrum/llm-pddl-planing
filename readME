@@ -1,0 +1,2 @@
+command for generation 
+python .\src\generation.py "data/processed/blocks-world/block-words-aaai_p01_hyp-0_full/obs.dat" "data/processed/blocks-world/block-words-aaai_p01_hyp-0_full/template.pddl"
