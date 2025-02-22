@@ -23,41 +23,48 @@ class DomainGenerator:
         }
         self.llm = self.models["ollama"]
         self.prompt = PromptTemplate.from_template("""
-                  
-
-##### SYNTAX HELPER ########
+DOMAIN SYNTAX HELPER
 (define (domain DOMAIN_NAME)
-  (:requirements :strips :typing :equality)
-  (:types
-    type1
-    type2 type3 - type1
-  )
-  (:predicates
-    (predicate1 ?x - type1)
-    (predicate2 ?x - type2 ?y - type3)
-  )
-  (:constants
-    constant1 - type1
-    constant2 - type2
-  )
-  (:action ACTION_NAME
-    :parameters (?x - type1 ?y - type2)
-    :precondition (and (predicate1 ?x) (predicate2 ?x ?y))
-    :effect (and (predicate1 ?y) (not (predicate2 ?x ?y)))
-  )
+(:requirements :strips :typing :equality)
+(:types
+type1
+type2 type3 - type1
 )
-##### END OF HELPER #######
+(:predicates
+(predicate1 ?x - type1)
+(predicate2 ?x - type2 ?y - type3)
+)
+(:constants
+constant1 - type1
+constant2 - type2
+)
+(:action ACTION_NAME
+:parameters (?x - type1 ?y - type2)
+:precondition (and (predicate1 ?x) (predicate2 ?x ?y))
+:effect (and (predicate1 ?y) (not (predicate2 ?x ?y)))
+)
+)
+END OF DOMAIN HELPER
 
-                Action Traces:
-                    '{actions}'
+Action Traces:
+{actions}
 
-                Initial State:
-                    '{state}'                       
+Initial State:
+{state}
 
-                You are a PDDL domain generator. You were presented with a syntax helper for PDDL as well as initial state file and Action Traces of solved problem. Your task is to use this information to infer the domain for givem problem ce a compleate domain for a specific task. Try to produce minimal domains to execute the tasks. Do not introduce elements that you cannot infer form the data provided. Remember that helper is not connected to the task other than for you to know the syntax.
+You are a PDDL domain generator. You were presented with a syntax helper for PDDL as well as initial state file and Action Traces of solved problem. Your task is to use this information to infer the domain for given problem and produce a complete domain for a specific task. Produce minimal domains to execute the tasks. Do not introduce elements that you cannot infer from the data provided.
 
-                YOU ARE A MACHINE, ONLY GIVE RAW PDDL CODE NOTHING MORE!!!!
-                    """)
+DO NOT USE SYNTAX:
+:problem
+:objects
+:init
+:goal
+:metric
+:length
+:serial
+:parallel
+
+YOU ARE A MACHINE, ONLY GIVE RAW PDDL CODE NOTHING MORE!""")
 
     def generate(self, path_to_actions: str, path_to_init_state: str) -> str:
         with open(path_to_actions, 'r') as actions_file:
