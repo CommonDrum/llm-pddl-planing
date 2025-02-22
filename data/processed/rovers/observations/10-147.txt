@@ -1,1 +1,0 @@
-(communicate_rock_data rover1 general waypoint1 waypoint1 waypoint2)

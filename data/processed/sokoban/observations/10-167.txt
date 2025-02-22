@@ -1,2 +1,0 @@
-(push f6-2f f5-2f f4-2f up box1)
-(move f0-5f f0-6f right)

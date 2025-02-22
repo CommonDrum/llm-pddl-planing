@@ -1,4 +1,0 @@
-(stack b j)
-(unstack a f)
-(stack i g)
-(stack a j)

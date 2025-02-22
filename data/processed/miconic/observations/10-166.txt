@@ -1,3 +1,0 @@
-(depart f15 p3)
-(board f2 p8)
-(board f9 p0)

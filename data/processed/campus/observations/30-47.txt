@@ -1,2 +1,0 @@
-(MOVE cbs watson_theater)
-(MOVE angazi_cafe cbs)

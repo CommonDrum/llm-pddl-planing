@@ -1,2 +1,0 @@
-(depart f10 p2)
-(up f1 f8)

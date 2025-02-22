@@ -1,2 +1,0 @@
-(calibrate satellite3 instrument6 groundstation4)
-(take_image satellite0 planet11 instrument2 image0)

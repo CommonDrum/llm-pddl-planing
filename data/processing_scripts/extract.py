@@ -1,66 +1,62 @@
+
 import os
 import tarfile
-import shutil
+from pathlib import Path
 
-def process_data(data_dir, processed_dir):
+def extract_tar_bz2(source_file, destination_path):
     """
-    Processes the data in the given directory and organizes it into a new structure.
-
-    Args:
-        data_dir: The path to the original data directory.
-        processed_dir: The path to the directory where processed data will be stored.
+    Extract a single tar.bz2 file to destination path
     """
+    try:
+        with tarfile.open(source_file, 'r:bz2') as tar:
+            # Get the name of the file without both .tar.bz2 extensions
+            base_name = source_file.name.replace('.tar.bz2', '')
+            # Create specific directory for this extraction
+            specific_dest = destination_path / base_name
+            specific_dest.mkdir(parents=True, exist_ok=True)
+            
+            tar.extractall(path=specific_dest)
+            print(f"Successfully extracted {source_file.name} to {specific_dest}")
+    except Exception as e:
+        print(f"Error extracting {source_file}: {str(e)}")
 
-    for problem_folder in os.listdir(data_dir):
-        problem_path = os.path.join(data_dir, problem_folder)
-        if os.path.isdir(problem_path):
-            # Create problem directory in processed_dir
-            processed_problem_dir = os.path.join(processed_dir, problem_folder)
-            os.makedirs(processed_problem_dir, exist_ok=True)
+def process_task_folders():
+    """
+    Process all task folders and their compressed files
+    """
+    # Base directories
+    dataset_base = Path("dataset")
+    processed_base = Path("processed")
+    
+    try:
+        # Iterate through all task folders
+        for task_folder in dataset_base.iterdir():
+            if not task_folder.is_dir():
+                continue
 
-            # Create subdirectories for hypothesis, observations, and real_hypothesis
-            os.makedirs(os.path.join(processed_problem_dir, "hypothesis"), exist_ok=True)
-            os.makedirs(os.path.join(processed_problem_dir, "observations"), exist_ok=True)
-            os.makedirs(os.path.join(processed_problem_dir, "real_hypothesis"), exist_ok=True)
+            hundred_folder = task_folder / "100"
+            if not hundred_folder.exists():
+                print(f"Skipping {task_folder.name}: '100' subdirectory not found")
+                continue
 
-            file_counter = 1  # Initialize file counter for each problem
+            print(f"\nProcessing task folder: {task_folder.name}")
 
-            for numbered_folder in os.listdir(problem_path):
-                numbered_path = os.path.join(problem_path, numbered_folder)
-                if os.path.isdir(numbered_path):
-                    for compressed_file in os.listdir(numbered_path):
-                        if compressed_file.endswith(".tar.bz2"):
-                            compressed_path = os.path.join(numbered_path, compressed_file)
-                            with tarfile.open(compressed_path, "r:bz2") as tar:
-                                members = tar.getmembers()
-                                # Assuming hyps.dat, obs.dat, and real_hyp.dat are always present
-                                hyps_member = next((m for m in members if m.name.endswith("hyps.dat")), None)
-                                obs_member = next((m for m in members if m.name.endswith("obs.dat")), None)
-                                real_hyp_member = next((m for m in members if m.name.endswith("real_hyp.dat")), None)
+            # Create corresponding directory in processed folder
+            processed_task_folder = processed_base / task_folder.name
+            processed_task_folder.mkdir(parents=True, exist_ok=True)
 
-                                if hyps_member and obs_member and real_hyp_member:
-                                    # Extract and rename files with numbering
-                                    hyps_file = tar.extractfile(hyps_member)
-                                    obs_file = tar.extractfile(obs_member)
-                                    real_hyp_file = tar.extractfile(real_hyp_member)
+            # Process each .tar.bz2 file in the 100 folder
+            for compressed_file in hundred_folder.glob("*.tar.bz2"):
+                extract_tar_bz2(compressed_file, processed_task_folder)
 
-                                    hyps_dest = os.path.join(processed_problem_dir, "hypothesis", f"{numbered_folder}-{file_counter}.txt")
-                                    obs_dest = os.path.join(processed_problem_dir, "observations", f"{numbered_folder}-{file_counter}.txt")
-                                    real_hyp_dest = os.path.join(processed_problem_dir, "real_hypothesis", f"{numbered_folder}-{file_counter}.txt")
+    except Exception as e:
+        print(f"An error occurred while processing folders: {str(e)}")
 
-                                    with open(hyps_dest, "wb") as f_hyps, \
-                                         open(obs_dest, "wb") as f_obs, \
-                                         open(real_hyp_dest, "wb") as f_real_hyp:
-                                        shutil.copyfileobj(hyps_file, f_hyps)
-                                        shutil.copyfileobj(obs_file, f_obs)
-                                        shutil.copyfileobj(real_hyp_file, f_real_hyp)
-
-                                    file_counter += 1
+def main():
+    print("Starting extraction process...")
+    process_task_folders()
+    print("\nExtraction process completed!")
 
 if __name__ == "__main__":
-    data_dir = "Data"
-    processed_dir = "Processed"
-    process_data(data_dir, processed_dir)
+    main()
 
-
-# This code is ai generated

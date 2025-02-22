@@ -1,2 +1,0 @@
-(turn_to satellite2 star1 planet11)
-(calibrate satellite2 instrument5 star1)

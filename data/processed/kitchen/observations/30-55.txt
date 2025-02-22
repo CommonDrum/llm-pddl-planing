@@ -1,5 +1,0 @@
-(take bread)
-(take butter)
-(take cup)
-(take water_jug)
-(take tea_bag)

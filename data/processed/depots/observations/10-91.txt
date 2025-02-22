@@ -1,1 +1,0 @@
-(lift hoist0 crate1 pallet0 depot0)

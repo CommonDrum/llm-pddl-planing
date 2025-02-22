@@ -1,5 +1,0 @@
-(board f0 p7)
-(up f0 f2)
-(up f2 f3)
-(depart f3 p6)
-(up f10 f17)

@@ -1,3 +1,0 @@
-(debark c0 l2)
-(debark c7 l0)
-(sail l2 l1)

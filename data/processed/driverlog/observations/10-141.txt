@@ -1,3 +1,0 @@
-(load-truck package1 truck1 s0)
-(load-truck package5 truck1 s1)
-(walk driver1 s0 p1-0)

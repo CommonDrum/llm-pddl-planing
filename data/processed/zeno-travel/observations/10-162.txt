@@ -1,2 +1,0 @@
-(fly plane1 city2 city1 fl5 fl4)
-(debark person5 plane1 city0)

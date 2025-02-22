@@ -1,3 +1,0 @@
-(depart f10 p2)
-(up f1 f2)
-(up f15 f17)

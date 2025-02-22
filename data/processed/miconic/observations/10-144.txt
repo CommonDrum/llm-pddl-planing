@@ -1,2 +1,0 @@
-(board f2 p6)
-(depart f1 p5)

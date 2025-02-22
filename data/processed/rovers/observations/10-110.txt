@@ -1,2 +1,0 @@
-(navigate rover1 waypoint0 waypoint1)
-(calibrate rover1 camera0 objective1 waypoint2)

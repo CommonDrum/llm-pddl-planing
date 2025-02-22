@@ -1,2 +1,0 @@
-(up f0 f3)
-(depart f15 p3)

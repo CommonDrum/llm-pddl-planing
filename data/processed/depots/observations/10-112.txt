@@ -1,1 +1,0 @@
-(drive truck0 depot0 depot1)

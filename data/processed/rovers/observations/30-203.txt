@@ -1,3 +1,0 @@
-(sample_soil rover1 rover1store waypoint2)
-(navigate rover1 waypoint2 waypoint1)
-(calibrate rover1 camera0 objective0 waypoint1)

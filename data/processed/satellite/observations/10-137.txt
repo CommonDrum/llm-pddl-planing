@@ -1,2 +1,0 @@
-(switch_on instrument2 satellite0)
-(switch_on instrument7 satellite3)

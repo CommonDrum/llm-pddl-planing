@@ -1,4 +1,0 @@
-(take k1 cb p1 ca l1)
-(take k1 ce q1 cd l1)
-(unload k2 ce r1 l2)
-(move r1 l1 l2)

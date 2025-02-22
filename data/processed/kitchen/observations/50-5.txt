@@ -1,3 +1,0 @@
-(take lunch_bag)
-(take peanut_butter)
-(take bread)

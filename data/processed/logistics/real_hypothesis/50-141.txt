@@ -1,1 +1,0 @@
-(at obj13 pos23), (at obj23 pos11)

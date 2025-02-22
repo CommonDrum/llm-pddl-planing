@@ -1,3 +1,0 @@
-(debark c1 l2)
-(debark c5 l1)
-(board c3 l1)

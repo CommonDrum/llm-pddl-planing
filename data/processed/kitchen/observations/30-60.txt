@@ -1,2 +1,0 @@
-(take plate)
-(take salad_tosser)

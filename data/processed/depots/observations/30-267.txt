@@ -1,2 +1,0 @@
-(drive truck0 depot0 depot1)
-(drop hoist0 crate0 crate1 depot0)

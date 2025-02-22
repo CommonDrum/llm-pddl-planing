@@ -1,3 +1,0 @@
-(switch_on instrument3 satellite1)
-(take_image satellite1 star4 instrument3 infrared0)
-(turn_to satellite1 phenomenon5 star4)

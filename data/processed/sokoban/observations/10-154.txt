@@ -1,2 +1,0 @@
-(move f3-0f f2-0f up)
-(move f6-1f f6-2f right)

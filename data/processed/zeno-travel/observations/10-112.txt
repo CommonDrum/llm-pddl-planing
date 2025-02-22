@@ -1,3 +1,0 @@
-(debark person1 plane1 city2)
-(board person6 plane3 city2)
-(fly plane3 city0 city1 fl3 fl2)

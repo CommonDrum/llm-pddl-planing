@@ -1,3 +1,0 @@
-(up f1 f2)
-(board f12 p1)
-(down f12 f2)

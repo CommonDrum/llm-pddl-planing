@@ -1,2 +1,0 @@
-(down f11 f0)
-(depart f0 p1)

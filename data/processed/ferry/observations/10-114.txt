@@ -1,2 +1,0 @@
-(board c2 l1)
-(debark c2 l2)

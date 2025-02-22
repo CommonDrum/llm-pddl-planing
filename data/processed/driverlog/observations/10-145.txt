@@ -1,2 +1,0 @@
-(board-truck driver1 truck2 s1)
-(unload-truck package3 truck2 s0)

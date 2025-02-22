@@ -1,2 +1,0 @@
-(down f17 f2)
-(board f2 p6)

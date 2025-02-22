@@ -1,3 +1,0 @@
-(board c2 l1)
-(board c4 l3)
-(sail l0 l2)

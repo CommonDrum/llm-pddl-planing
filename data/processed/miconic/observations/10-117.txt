@@ -1,2 +1,0 @@
-(board f2 p5)
-(up f2 f6)

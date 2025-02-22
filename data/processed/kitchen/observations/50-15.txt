@@ -1,8 +1,0 @@
-(take cup)
-(take keetle)
-(take water_jug)
-(take keetle)
-(take knife)
-(take cereal)
-(take bowl)
-(take spoon)

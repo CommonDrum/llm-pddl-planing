@@ -1,3 +1,0 @@
-(pick-up h)
-(unstack a b)
-(stack i a)

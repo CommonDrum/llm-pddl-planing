@@ -1,2 +1,0 @@
-(calibrate satellite2 instrument5 star1)
-(take_image satellite2 phenomenon5 instrument5 image2)

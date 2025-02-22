@@ -1,2 +1,0 @@
-(depart f13 p5)
-(depart f13 p3)

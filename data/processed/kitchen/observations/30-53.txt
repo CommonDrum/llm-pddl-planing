@@ -1,5 +1,0 @@
-(take water_jug)
-(take coffee)
-(take bread)
-(take knife)
-(take milk)

@@ -1,2 +1,0 @@
-(board person1 plane1 city0)
-(debark person5 plane1 city3)

@@ -1,3 +1,0 @@
-(board f3 p4)
-(up f2 f9)
-(board f17 p3)

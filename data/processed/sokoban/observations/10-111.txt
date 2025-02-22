@@ -1,3 +1,0 @@
-(move f4-4f f3-4f up)
-(push f0-4f f1-4f f2-4f down box0)
-(move f5-6f f5-5f left)

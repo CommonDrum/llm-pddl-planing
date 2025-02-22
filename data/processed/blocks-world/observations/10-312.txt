@@ -1,4 +1,0 @@
-(unstack g h)
-(unstack c e)
-(unstack h b)
-(unstack j a)

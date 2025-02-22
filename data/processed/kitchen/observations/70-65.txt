@@ -1,3 +1,0 @@
-(take plate)
-(take bread)
-(take cheese)

@@ -1,2 +1,0 @@
-(load-truck package7 truck2 s2)
-(drive-truck truck2 s1 s2 driver2)

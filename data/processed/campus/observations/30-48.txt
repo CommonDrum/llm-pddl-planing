@@ -1,2 +1,0 @@
-(MOVE davis_theater tav)
-(MOVE jones_theater angazi_cafe)

@@ -1,2 +1,0 @@
-(take cheese)
-(take lunch_bag)

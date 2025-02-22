@@ -1,5 +1,0 @@
-(stack h b)
-(stack f c)
-(stack g e)
-(stack d i)
-(stack c d)

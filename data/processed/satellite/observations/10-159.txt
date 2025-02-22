@@ -1,1 +1,0 @@
-(take_image satellite0 star5 instrument0 thermograph0)

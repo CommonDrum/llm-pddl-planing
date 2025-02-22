@@ -1,5 +1,0 @@
-(use toaster)
-(take butter)
-(take water_jug)
-(take tea_bag)
-(take spoon)

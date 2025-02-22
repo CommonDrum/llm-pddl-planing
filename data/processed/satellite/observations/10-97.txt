@@ -1,1 +1,0 @@
-(calibrate satellite1 instrument3 star0)

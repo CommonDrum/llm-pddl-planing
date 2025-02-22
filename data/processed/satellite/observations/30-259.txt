@@ -1,3 +1,0 @@
-(turn_to satellite0 star5 phenomenon3)
-(turn_to satellite0 phenomenon4 star5)
-(take_image satellite0 phenomenon4 instrument0 thermograph0)
