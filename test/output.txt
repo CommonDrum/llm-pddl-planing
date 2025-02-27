@@ -1,135 +1,68 @@
 (:domain blocks
 (:requirements :strips :typing :equality)
-(:types block)
-(:predicates 
-block-on ?b - block
-block-occupied ?b - ?
-han-dempty ?b - ?
-clear ?b - ?
-ontable ?b - ?
-on ?a ?b - ?
-on-table ?b - ?
-object block - block
+(:types block object table)
+(:predicates
+block-contains ?x ?y - object
+block-on-table ?x ?y - table
+table-clear ?y - true
+table-not-empty ?y - false
+block-movable-to ?x ?y - true
 )
 (:constants
-block-type D R A W O E P C 
-)
-(:action pick-up 
-:parameters (?x block)
-:precondition (and (not (on-table ?x)) (clear ?x) (not (han-dempty ?x)))
-:effect (and (ontable ?x) (not (clear ?x)) (han-dempty ?x))
-)
-(:action put-down 
-:parameters (?x block)
-:precondition (and (on ?x ?b) (ontable ?b) (not (han-dempty ?b)) )
-:effect (and (block-occupied ?b) (clear ?b) (han-dempty ?x) ))
-)
-(:action unstack 
-:parameters (?x block)
-:precondition (and (on-table ?x)  (not (han-dempty ?x)) )
-:effect (and (clear ?x) (han-dempty ?x) ))
-)
-(:action stack 
-:parameters (?x block)
-:precondition (and (block-on ?b ?x)  (ontable ?b) )
-:effect (and (on-table ?x) (not (block-on ?b ?x)) ))
+empty-table - table
+p-table - table
+d-table - table
+r-table - table
+e-table - table
+w-table - table
+c-table - table
+a-table - table
+on-table - block
+clear - object
+handed-empty - object
 )
 
-(:domain words
-(:requirements :strips :typing :equality)
-(:types word object)
-(:predicates 
-word-object ?w - object
-object-word ?w - word
-word-occupied ?w - ?
+(:predicates
+action-pick-up ?x - object
+action-drop ?x - object
+action-move-to ?x ?y - table
 )
 (:constants
-word-type O E W D A R 
+pick-up-action - string
+drop-action - string
+move-to-action - string
+))
+
+(:action pick-up-object
+:parameters (?block ?table)
+:precondition (and (block-on-table ?block ?table) (not (block-contains ?block clear)) (block-movable-to ?block ?table))
+:effect (and (block-contains ?block clear) (not (block-on-table ?block ?table))))
 )
-(:action pick-up 
-:parameters (?x word)
-:precondition (and (not (word-occupied ?x)) (clear ?x)  )
-:effect (and (ontable ?x) (not (clear ?x)) (word-occupied ?x))
+
+(:action drop-object
+:parameters (?block ?table)
+:precondition (and (block-on-table ?block ?table) (block-contains ?block clear)) 
+:effect (and (not (block-on-table ?block ?table)) (block-contains ?block clear)))
 )
-(:action put-down 
-:parameters (?x word)
-:precondition (and (word-object ?w ?x) (ontable ?w) )
-:effect (and (word-occupied ?w)  (clear ?w) ))
+
+(:action move-to-block
+:parameters (?x ?y)
+:precondition (and (block-on-table ?x ?y) (block-movable-to ?x ?y) )
+:effect (and (not (block-on-table ?x ?y)) (block-movable-to ?x ?y)))
 )
-(:action unstack 
-:parameters (?x object)
-:precondition (and (on-table ?x)  (not (word-occupied ?x)) )
-:effect (and (clear ?x)  (word-occupied ?x))
-)
-)
-(:domain tables
-(:requirements :strips :typing :equality)
-(:types table block word)
-(:predicates 
-table-on-block ?t - block
-block-table ?b - table
-block-word ?b - word
-table-object ?t - object
-object-table ?o - table
-word-table ?w - table
-)
-(:constants
-table-type O P E D A R W C
-)
-(:action put-down 
-:parameters (?x object)
-:precondition (and (on ?x ?b)  (ontable ?b))
-:effect (and (block-occupied ?b) (clear ?b) ))
-)
-)
-(:domain actions
-(:requirements :strips :typing :equality)
-(:types action block word table object)
-(:predicates 
-action-on-block ?a - block
-action-table ?a - table
-action-word ?a - word
-block-action ?b - action
-table-action ?t - table
-word-action ?w - table
-object-action ?o - action
-)
-(:constants
-action-type R P E D A O U
-)
-(:action pick-up 
-:parameters (?x object)
-:precondition (and (not (object-table ?x)) (clear ?x)  )
-:effect (and (ontable ?x) (not (clear ?x)) (object-table ?x))
-)
-(:action put-down 
-:parameters (?x block)
-:precondition (and (word-object ?w ?x)  (ontable ?w) )
-:effect (and (block-occupied ?w)  (clear ?w) ))
-)
-(:action unstack 
-:parameters (?x object)
-:precondition (and (on-table ?x)  (not (object-table ?x)) )
-:effect (and (clear ?x)  (object-table ?x))
-)
-(:action stack 
-:parameters (?x block)
-:precondition (and (block-on ?b ?x)  (ontable ?b) )
-:effect (and (on-table ?x) (not (block-on ?b ?x)) ))
-)
-)
+
 (:init
-(han-dempty D)
-(clr O)
-(on O P)
-(on-table P)
-(clr E)
-(on E A)
-(on A C)
-(on C W)
-(clr W))
-(:goal 
-(and (clear A)
-  (on-table A)
+(handed-empty)
+(clear block)
+(on-table empty-table)
+(table-clear p-table)
+(table-clear d-table)
+(table-clear r-table)
+(table-clear e-table)
+(table-clear w-table)
+(table-clear c-table)
+(on-table a-table)
+(on-table C-table)
 )
-)
+
+(:goal (and (table-not-empty D) (block-on-table D A) (block-movable-to D W) (action-pick-up W) (table-clear D)))

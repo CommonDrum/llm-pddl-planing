@@ -7,64 +7,19 @@ from dataclasses import dataclass
 import os
 import sys
 
+from models import MODELS
+from prompts import PDDL_DOMAIN_PROMPT
+
 @dataclass
 class Output:
     model_name: str 
     prompt: str 
     anwser: str 
 
-
 class DomainGenerator:
-    def __init__(self, model_name: str = "llama3.2:3b", base_url: str = "http://localhost:11434"):
-        self.model_name = model_name
-        self.base_url = base_url
-        self.models = {
-            "ollama": ChatOllama(model=self.model_name, base_url=self.base_url)
-        }
-        self.llm = self.models["ollama"]
-        self.prompt = PromptTemplate.from_template("""
-DOMAIN SYNTAX HELPER
-(define (domain DOMAIN_NAME)
-(:requirements :strips :typing :equality)
-(:types
-type1
-type2 type3 - type1
-)
-(:predicates
-(predicate1 ?x - type1)
-(predicate2 ?x - type2 ?y - type3)
-)
-(:constants
-constant1 - type1
-constant2 - type2
-)
-(:action ACTION_NAME
-:parameters (?x - type1 ?y - type2)
-:precondition (and (predicate1 ?x) (predicate2 ?x ?y))
-:effect (and (predicate1 ?y) (not (predicate2 ?x ?y)))
-)
-)
-END OF DOMAIN HELPER
-
-Action Traces:
-{actions}
-
-Initial State:
-{state}
-
-You are a PDDL domain generator. You were presented with a syntax helper for PDDL as well as initial state file and Action Traces of solved problem. Your task is to use this information to infer the domain for given problem and produce a complete domain for a specific task. Produce minimal domains to execute the tasks. Do not introduce elements that you cannot infer from the data provided.
-
-DO NOT USE SYNTAX:
-:problem
-:objects
-:init
-:goal
-:metric
-:length
-:serial
-:parallel
-
-YOU ARE A MACHINE, ONLY GIVE RAW PDDL CODE NOTHING MORE!""")
+    def __init__(self, model_name: str = "llama3.2:3b"):
+        self.llm = MODELS[model_name]
+        self.prompt = PDDL_DOMAIN_PROMPT
 
     def generate(self, path_to_actions: str, path_to_init_state: str) -> str:
         with open(path_to_actions, 'r') as actions_file:
@@ -83,10 +38,8 @@ YOU ARE A MACHINE, ONLY GIVE RAW PDDL CODE NOTHING MORE!""")
 
         return response.content
 
-    def change_model(self, name: str, model: BaseChatModel = None):
-        if model:
-            self.models[name] = model
-        self.llm = self.models[name]
+    def change_model(self, model_name: str):
+        self.llm = MODELS[model_name]
 
     def change_prompt(self, prompt: PromptTemplate):
         self.prompt = prompt
@@ -100,3 +53,4 @@ if __name__ == "__main__":
     output = generator.generate(action_traces_file, initial_state_file)
 
     print(output)
+
