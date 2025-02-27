@@ -2,46 +2,13 @@
 from langchain_core.prompts import PromptTemplate
 
 PDDL_DOMAIN_PROMPT = PromptTemplate.from_template("""
-DOMAIN SYNTAX HELPER
-(define (domain DOMAIN_NAME)
-(:requirements :strips :typing :equality)
-(:types
-type1
-type2 type3 - type1
-)
-(:predicates
-(predicate1 ?x - type1)
-(predicate2 ?x - type2 ?y - type3)
-)
-(:constants
-constant1 - type1
-constant2 - type2
-)
-(:action ACTION_NAME
-:parameters (?x - type1 ?y - type2)
-:precondition (and (predicate1 ?x) (predicate2 ?x ?y))
-:effect (and (predicate1 ?y) (not (predicate2 ?x ?y)))
-)
-)
-END OF DOMAIN HELPER
-
 Action Traces:
 {actions}
 
 Initial State:
 {state}
 
-You are a PDDL domain generator. You were presented with a syntax helper for PDDL as well as initial state file and Action Traces of solved problem. Your task is to use this information to infer the domain for given problem and produce a complete domain for a specific task. Produce minimal domains to execute the tasks. Do not introduce elements that you cannot infer from the data provided.
-
-DO NOT USE SYNTAX:
-:problem
-:objects
-:init
-:goal
-:metric
-:length
-:serial
-:parallel
+You are a PDDL domain generator. Your task is to use this information to infer the domain for given problem and produce a complete domain for a specific task. Produce minimal domains to execute the tasks. Do not introduce elements that you cannot infer from the data provided.
 
 YOU ARE A MACHINE, ONLY GIVE RAW PDDL CODE NOTHING MORE!""")
 

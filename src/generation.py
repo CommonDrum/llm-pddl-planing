@@ -21,23 +21,27 @@ class DomainGenerator:
         self.llm = MODELS[model_name]
         self.prompt = PDDL_DOMAIN_PROMPT
 
-    def generate(self, path_to_actions: str, path_to_init_state: str) -> str:
+    def generate(self, path_to_actions: str, path_to_init_state: str, output_path: str) -> str:
         with open(path_to_actions, 'r') as actions_file:
             actions = actions_file.read()
         
         with open(path_to_init_state, 'r') as init_state_file:
             init_state = init_state_file.read()
-
+        
         messages = self.prompt.invoke({"actions": actions, "state": init_state})
         response = self.llm.invoke(messages) 
-
-        os.makedirs('test', exist_ok=True)
         
-        with open('test/output.txt', 'w') as f:
+        if os.path.isdir(output_path) or output_path.endswith('/') or output_path.endswith('\\'):
+            output_file = os.path.join(output_path, "domain.pddl")
+        else:
+            output_file = output_path
+        
+        os.makedirs(os.path.dirname(output_file), exist_ok=True)
+    
+        with open(output_file, 'w') as f:
             f.write(response.content)
-
+        
         return response.content
-
     def change_model(self, model_name: str):
         self.llm = MODELS[model_name]
 
