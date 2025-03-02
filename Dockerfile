@@ -1,11 +1,33 @@
-FROM python:3.13-slim
+FROM ubuntu:latest
+
+RUN apt-get update && \
+    apt-get install -y \
+    cmake \
+    g++ \
+    make \
+    python3 \
+    autoconf \
+    automake \
+    git \
+    python3-pip \
+    python3.12-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN git clone https://github.com/speckdavid/symk.git /symk
+WORKDIR /symk
+RUN ./build.py && \
+    chmod +x ./fast-downward.py
 
 WORKDIR /app
+COPY ./src ./src
 
-COPY requirements.txt* .
 
-RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi
+RUN if [ -f src/requirements.txt ]; then \
+    python3 -m venv env && \
+    . env/bin/activate && \
+    pip install --no-cache-dir -r src/requirements.txt; \
+    fi
 
-EXPOSE 8000
 
-CMD ["python", "main.py"]
+ENV PATH="/symk:${PATH}"
+VOLUME /app/data

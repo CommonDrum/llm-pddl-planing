@@ -1,9 +1,0 @@
-services:
-  application:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    volumes:
-      - ./:/app
-    env_file:
-      - .env
