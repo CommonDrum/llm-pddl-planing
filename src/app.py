@@ -18,20 +18,16 @@ def process_solution_directory(problem_dir, solution_dir):
     generator = DomainGenerator()
     generator.generate(obs_file, template_file, output_path)
 
-def main():
-    Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
-    
-    for problem_name in os.listdir(PROCESSED_DIR):
-        problem_dir = os.path.join(PROCESSED_DIR, problem_name)
-        if os.path.isdir(problem_dir):
-            for solution_name in os.listdir(problem_dir):
-                solution_dir = os.path.join(problem_dir, solution_name)
-                if os.path.isdir(solution_dir):
-                    try:
-                        process_solution_directory(problem_dir, solution_dir)
-                        print(f"Processed: {problem_name}/{solution_name}")
-                    except Exception as e:
-                        print(f"Error processing {problem_name}/{solution_name}: {str(e)}")
+Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
 
-if __name__ == "__main__": 
-    main()
+for problem_name in os.listdir(PROCESSED_DIR):
+    problem_dir = os.path.join(PROCESSED_DIR, problem_name)
+    if os.path.isdir(problem_dir):
+        for solution_name in os.listdir(problem_dir):
+            solution_dir = os.path.join(problem_dir, solution_name)
+            if os.path.isdir(solution_dir):
+                try:
+                    process_solution_directory(problem_dir, solution_dir)
+                    print(f"Processed: {problem_name}/{solution_name}")
+                except Exception as e:
+                    print(f"Error processing {problem_name}/{solution_name}: {str(e)}")

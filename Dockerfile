@@ -1,4 +1,6 @@
-FROM ubuntu:latest
+# Building on devices with ARM architecture results in errors
+# So you either have to use AMD64 or download prebuild image (no image yet)
+FROM --platform=linux/amd64 ubuntu:latest
 
 RUN apt-get update && \
     apt-get install -y \

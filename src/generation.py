@@ -17,9 +17,10 @@ class Output:
     anwser: str 
 
 class DomainGenerator:
-    def __init__(self, model_name: str = "llama3.2:3b"):
+    def __init__(self, model_name: str = "DeepseekV3"):
         self.llm = MODELS[model_name]
         self.prompt = PDDL_DOMAIN_PROMPT
+        self.name = model_name
 
     def generate(self, path_to_actions: str, path_to_init_state: str, output_path: str) -> str:
         with open(path_to_actions, 'r') as actions_file:
@@ -32,7 +33,8 @@ class DomainGenerator:
         response = self.llm.invoke(messages) 
         
         if os.path.isdir(output_path) or output_path.endswith('/') or output_path.endswith('\\'):
-            output_file = os.path.join(output_path, "domain.pddl")
+            filename = "domain" + "_" + self.name + ".pddl"
+            output_file = os.path.join(output_path, filename)
         else:
             output_file = output_path
         
@@ -42,8 +44,11 @@ class DomainGenerator:
             f.write(response.content)
         
         return response.content
+
     def change_model(self, model_name: str):
         self.llm = MODELS[model_name]
+        if self.llm:
+            self.name = model_name
 
     def change_prompt(self, prompt: PromptTemplate):
         self.prompt = prompt
