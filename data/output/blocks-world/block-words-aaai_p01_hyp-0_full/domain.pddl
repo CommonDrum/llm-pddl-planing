@@ -1,26 +1,17 @@
 (:domain blocks
-(:objects 
-  block D R A W O E P C
-)
-
-(:init
-  (and 
-    (on-table D)
-    (on-table A)
-    (on-table C)
-    (on-table E)
-    (on-table P)
-    (on-table W)
+  (:types block)
+  (:predicates 
+    (stack ?block ?table)
+    (unstack ?block ?table)
+    (pick-up ?block ?object)
+    (put-down ?block)
+    (on ?block ?table)
+    (clear ?table)
   )
-)
-
-(:goal
-  (not
-    (on-table D)
-    (on-table A)
-    (on-table C)
-    (on-table E)
-    (on-table P)
-    (on-table W)
+  (:init 
+    (on D A)
+    (on R P)
+    (on O E)
+    (on W C)
   )
 )

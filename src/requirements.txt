@@ -1,1 +1,4 @@
-tk
+langchain-ollama
+langchain-deepseek
+langchain-core
+

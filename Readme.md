@@ -8,3 +8,10 @@ docker run -v ${pwd}/data:/app/data -it symk-app
 Unix:
 docker run -v $(pwd)/data:/app/data -it symk-app
 ```
+
+
+After going into the container you need to activate the python venv with:
+
+```
+source env/bin/activate
+```
