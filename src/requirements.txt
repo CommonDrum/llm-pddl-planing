@@ -1,4 +1,5 @@
 langchain-ollama
 langchain-deepseek
 langchain-core
-
+langchain-openai
+langchain-anthropic

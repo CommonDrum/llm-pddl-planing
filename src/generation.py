@@ -17,10 +17,9 @@ class Output:
     anwser: str 
 
 class DomainGenerator:
-    def __init__(self, model_name: str = "DeepseekV3"):
-        self.llm = MODELS[model_name]
+    def __init__(self, model_name: str = "deepseekV3"):
         self.prompt = PDDL_DOMAIN_PROMPT
-        self.name = model_name
+        self.change_model(model_name)
 
     def generate(self, path_to_actions: str, path_to_init_state: str, output_path: str) -> str:
         with open(path_to_actions, 'r') as actions_file:
@@ -46,9 +45,15 @@ class DomainGenerator:
         return response.content
 
     def change_model(self, model_name: str):
-        self.llm = MODELS[model_name]
-        if self.llm:
+        if model_name in MODELS:
+            self.llm = MODELS[model_name]
             self.name = model_name
+        else:
+            available_models = ", ".join(MODELS.keys())
+            print(f"Model '{model_name}' not found. Available models: {available_models}")
+            print(f"Using 'deepseekV3' as fallback")
+            self.llm = MODELS["deepseekV3"]
+            self.name = "deepseekV3"
 
     def change_prompt(self, prompt: PromptTemplate):
         self.prompt = prompt
