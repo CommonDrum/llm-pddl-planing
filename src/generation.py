@@ -8,7 +8,7 @@ import os
 import sys
 
 from models import MODELS
-from prompts import PDDL_DOMAIN_PROMPT
+from prompts import PDDL_DOMAIN_PROMPT_ANTHROPIC
 
 @dataclass
 class Output:
@@ -18,7 +18,7 @@ class Output:
 
 class DomainGenerator:
     def __init__(self, model_name: str = "deepseekV3"):
-        self.prompt = PDDL_DOMAIN_PROMPT
+        self.prompt = PDDL_DOMAIN_PROMPT_ANTHROPIC
         self.change_model(model_name)
 
     def generate(self, path_to_actions: str, path_to_init_state: str, output_path: str) -> str:
@@ -32,7 +32,7 @@ class DomainGenerator:
         response = self.llm.invoke(messages) 
         
         if os.path.isdir(output_path) or output_path.endswith('/') or output_path.endswith('\\'):
-            filename = "domain" + "_" + self.name + ".pddl"
+            filename = "domain2" + "_" + self.name + ".pddl"
             output_file = os.path.join(output_path, filename)
         else:
             output_file = output_path

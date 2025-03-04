@@ -5,6 +5,7 @@ from pathlib import Path
 
 PROCESSED_DIR = "data/processed"
 OUTPUT_DIR = "data/output"
+generator = DomainGenerator("deepseekV3")
 
 def process_solution_directory(problem_dir, solution_dir, model_name="deepseekV3"):
     template_file = os.path.join(solution_dir, "template.pddl")
@@ -16,7 +17,6 @@ def process_solution_directory(problem_dir, solution_dir, model_name="deepseekV3
     
     os.makedirs(output_path, exist_ok=True)
     
-    generator = DomainGenerator(model_name)
     generator.generate(obs_file, template_file, output_path)
 
 def main():
