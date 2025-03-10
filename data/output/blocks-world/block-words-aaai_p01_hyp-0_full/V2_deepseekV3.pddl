@@ -1,8 +1,7 @@
 ```lisp
 (define (domain blocks)
-  (:requirements :strips :typing)
-  (:types block)
-  (:predicates
+  (:requirements :strips)
+  (:predicates 
     (HANDEMPTY)
     (CLEAR ?x - block)
     (ONTABLE ?x - block)
@@ -16,7 +15,7 @@
   (:action STACK
     :parameters (?x ?y - block)
     :precondition (and (CLEAR ?y) (not (HANDEMPTY)))
-    :effect (and (ON ?x ?y) (CLEAR ?x) (not (CLEAR ?y)) (HANDEMPTY))
+    :effect (and (ON ?x ?y) (CLEAR ?x) (HANDEMPTY) (not (CLEAR ?y)))
   )
   (:action PICK-UP
     :parameters (?x - block)
@@ -25,7 +24,7 @@
   )
   (:action PUT-DOWN
     :parameters (?x - block)
-    :precondition (and (not (HANDEMPTY))
+    :precondition (not (HANDEMPTY))
     :effect (and (ONTABLE ?x) (CLEAR ?x) (HANDEMPTY))
   )
 )
