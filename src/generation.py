@@ -8,7 +8,7 @@ import os
 import sys
 
 from models import MODELS
-from prompts import PDDL_DOMAIN_PROMPT_ANTHROPIC
+from prompts import get_template
 
 @dataclass
 class Output:
@@ -18,7 +18,8 @@ class Output:
 
 class DomainGenerator:
     def __init__(self, model_name: str = "deepseekV3"):
-        self.prompt = PDDL_DOMAIN_PROMPT_ANTHROPIC
+        self.prompt = get_template("v3")
+        self.prompt_name = "V3" #TODO: This should be aoutomatic potential for mismatch
         self.change_model(model_name)
 
     def generate(self, path_to_actions: str, path_to_init_state: str, output_path: str) -> str:
@@ -32,7 +33,7 @@ class DomainGenerator:
         response = self.llm.invoke(messages) 
         
         if os.path.isdir(output_path) or output_path.endswith('/') or output_path.endswith('\\'):
-            filename = "domain2" + "_" + self.name + ".pddl"
+            filename = self.prompt_name + "_" + self.name + ".pddl"
             output_file = os.path.join(output_path, filename)
         else:
             output_file = output_path
@@ -55,8 +56,8 @@ class DomainGenerator:
             self.llm = MODELS["deepseekV3"]
             self.name = "deepseekV3"
 
-    def change_prompt(self, prompt: PromptTemplate):
-        self.prompt = prompt
+    def change_prompt(self, prompt: str):
+        self.prompt = get_template(prompt)
 
 if __name__ == "__main__":
     generator = DomainGenerator()
