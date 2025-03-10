@@ -2,7 +2,7 @@
 (define (domain driverlog)
   (:requirements :strips :typing)
   (:types
-    driver truck package location path
+    driver truck package location - object
   )
   (:predicates
     (at ?obj - (either driver package truck) ?loc - location)
@@ -17,31 +17,25 @@
     :parameters (?d - driver ?from - location ?to - location)
     :precondition (and (at ?d ?from) (path ?from ?to))
     :effect (and (not (at ?d ?from)) (at ?d ?to))
-  )
   (:action board-truck
     :parameters (?d - driver ?t - truck ?loc - location)
     :precondition (and (at ?d ?loc) (at ?t ?loc) (DRIVER ?d) (TRUCK ?t))
-    :effect (and (not (at ?d ?loc)) (not (empty ?t))
-  )
+    :effect (and (not (at ?d ?loc)) (not (empty ?t))))
   (:action disembark-truck
     :parameters (?d - driver ?t - truck ?loc - location)
-    :precondition (and (at ?t ?loc) (not (empty ?t)) (DRIVER ?d) (TRUCK ?t))
+    :precondition (and (not (empty ?t)) (at ?t ?loc) (DRIVER ?d) (TRUCK ?t))
     :effect (and (at ?d ?loc) (empty ?t))
-  )
-  (:action load-truck
-    :parameters (?p - package ?t - truck ?loc - location)
-    :precondition (and (at ?p ?loc) (at ?t ?loc) (OBJ ?p) (TRUCK ?t) (empty ?t))
-    :effect (and (not (at ?p ?loc)) (not (empty ?t)))
-  )
-  (:action unload-truck
-    :parameters (?p - package ?t - truck ?loc - location)
-    :precondition (and (at ?t ?loc) (not (empty ?t)) (OBJ ?p) (TRUCK ?t))
-    :effect (and (at ?p ?loc) (empty ?t))
-  )
   (:action drive-truck
     :parameters (?t - truck ?from - location ?to - location ?d - driver)
-    :precondition (and (at ?t ?from) (link ?from ?to) (not (empty ?t)) (DRIVER ?d) (TRUCK ?t))
+    :precondition (and (at ?t ?from) (link ?from ?to) (DRIVER ?d) (TRUCK ?t) (not (empty ?t)))
     :effect (and (not (at ?t ?from)) (at ?t ?to))
-  )
+  (:action load-truck
+    :parameters (?p - package ?t - truck ?loc - location)
+    :precondition (and (at ?p ?loc) (at ?t ?loc) (OBJ ?p) (TRUCK ?t))
+    :effect (and (not (at ?p ?loc)) (not (empty ?t))))
+  (:action unload-truck
+    :parameters (?p - package ?t - truck ?loc - location)
+    :precondition (and (not (empty ?t)) (at ?t ?loc) (OBJ ?p) (TRUCK ?t))
+    :effect (and (at ?p ?loc) (empty ?t)))
 )
 ```

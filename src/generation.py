@@ -18,8 +18,8 @@ class Output:
 
 class DomainGenerator:
     def __init__(self, model_name: str = "deepseekV3"):
-        self.prompt = get_template("v3")
-        self.prompt_name = "V3" #TODO: This should be aoutomatic potential for mismatch
+        self.prompt = get_template("v2")
+        self.prompt_name = "V2" #TODO: This should be aoutomatic potential for mismatch
         self.change_model(model_name)
 
     def generate(self, path_to_actions: str, path_to_init_state: str, output_path: str) -> str:
