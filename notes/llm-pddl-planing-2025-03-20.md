@@ -12,3 +12,11 @@ Implementing simple 'agentic' workflow might also be helpful. For example the mo
 ### 3
 
 Using "Reasoning models" this is similar idea to the experiment NO.2. Those models proved effective in taking in deeper details of problems presented. So in this case they might also 'reason' out some of the details that could be deduced from the context but are not presented directly.
+
+
+
+## Today
+
+I decided to do a revamp of the app. File management is now separate and main file does not look like spagetthi anymore. It will be esier to work with now. 
+
+#TODO: I need to fix the save method for the file management for it to generate the files that it uses for saving 
