@@ -14,7 +14,7 @@ from prompts import TEMPLATES
 class Output:
     model_name: str 
     prompt: str 
-    anwser: str 
+    answer: str 
 
 class DomainGenerator:
     def __init__(self, model_name: str = "deepseekV3", prompt_name :str ="v1"):
@@ -29,7 +29,7 @@ class DomainGenerator:
         return Output(
             model_name=self.name,
             prompt=self.prompt_name,
-            anwser=response.content
+            answer=response.content
         )
 
     def change_model(self, model_name: str):
@@ -53,3 +53,9 @@ class DomainGenerator:
             print(f"Using 'V1' as fallback")
             self.prompt = MODELS["v1"]
             self.prompt_name = "v1"
+
+    def get_model_name(self):
+        return self.name
+
+    def get_prompt_name(self):
+        return self.prompt_name

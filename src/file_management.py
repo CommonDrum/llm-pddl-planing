@@ -50,7 +50,7 @@ class FileManager:
                 f.write(output.answer)
 
             template_output_path = os.path.join(output_folder, "template.pddl")
-            obs_output_path = os.path.join(output_folder, "obs.dat"))
+            obs_output_path = os.path.join(output_folder, "obs.dat")
 
             with open(template_output_path, "w") as f:
                 f.write(template)
