@@ -22,6 +22,7 @@ for problem_name in problems_dataset:
     all_init_states = ""
     all_actions = ""
 
+    #THIS shoud be in the method
     for init_state, actions in all_problems:
         all_init_states += init_state + "\n"
         all_actions += actions + "\n"
