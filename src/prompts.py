@@ -1,18 +1,8 @@
 # prompts.py
 from langchain_core.prompts import PromptTemplate
 
-# If you want to create new prompt template remember that each require {actions} and {state} for the 
-# template to work
+# Look at the bottom of the file for the dict with all templates
 
-def get_template(name: str):
-    if ("v1"):
-        return PDDL_DOMAIN_PROMPT
-    if ("v2"):
-        return PDDL_DOMAIN_PROMPT_V2
-    if ("v3"):
-        return PDDL_DOMAIN_PROMPT_V3
-    if ("anthropic1"):
-        return PDDL_DOMAIN_PROMPT_ANTHROPIC
 
 PDDL_DOMAIN_PROMPT_V2 = PromptTemplate.from_template("""
 You are an aoutomated PDDL domain generator. Your goal is to induce domain from action traces (recorded actions from given environment) and initial state of the environment. 
@@ -160,3 +150,10 @@ Before generating the final output, wrap your analysis inside <domain_analysis> 
 
 After your analysis, provide the complete PDDL domain code.
 """)
+
+TEMPLATES = {
+        "v1": PDDL_DOMAIN_PROMPT,
+        "v2": PDDL_DOMAIN_PROMPT_V2,
+        "v3": PDDL_DOMAIN_PROMPT_V3,
+        "anthropic1": PDDL_DOMAIN_PROMPT_ANTHROPIC,
+    }
