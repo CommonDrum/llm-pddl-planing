@@ -25,17 +25,5 @@ MODELS = {
         temperature=0,
         max_retries=2),
     
-    # OpenAI models
-    "gpt-4": ChatOpenAI(
-        model="gpt-4",
-        temperature=0),
-    "gpt-3.5-turbo": ChatOpenAI(
-        model="gpt-3.5-turbo",
-        temperature=0),
-
-    # Anthropic models
-    "claude-3-opus": ChatAnthropic(
-        model="claude-3-opus-20240229",
-        temperature=0)
-    
+   
 }

@@ -29,4 +29,5 @@ for problem_name in problems_dataset:
     output = generator.generate(all_actions, all_init_states)
 
     fm.save(output)
+    fm.flush()
 

@@ -9,6 +9,11 @@ class FileManager:
         self.added_folders: List[str] = []  
         self.loaded_data: List[Tuple[str, str]] = []  
 
+    def flush(self):
+        self.added_folders: List[str] = []  
+        self.loaded_data: List[Tuple[str, str]] = []  
+
+
     def add(self, folder_rel_path: str):
         """Add a specific folder (relative to data_dir) to process"""
 
@@ -16,6 +21,8 @@ class FileManager:
 
     def add_all(self, dir_rel_path: str):
         """Add all subdirectories under dir_rel_path (relative to data_dir)"""
+        
+        print("Working on:" + dir_rel_path)
 
         full_path = os.path.join(self.data_dir, dir_rel_path)
         for name in os.listdir(full_path):
@@ -34,6 +41,7 @@ class FileManager:
             self.loaded_data.append((template, obs))
         return self.loaded_data
 
+    #TODO: Make this save to root of the problem Dir
     def save(self, output: Output):
         """Save the output and intermediate files to the mirrored output directory"""
 
