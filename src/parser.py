@@ -14,7 +14,7 @@ def parse(filepath: str) -> Dict[str, List[str]]:
         Dictionary containing lists of actions, predicates, variables, and types
     """
     actions = []
-    predicates = []
+    predicates = set()
     variables = set()  # Using a set to avoid duplicates
     types = []
     
@@ -27,24 +27,25 @@ def parse(filepath: str) -> Dict[str, List[str]]:
         types_text = types_match.group(1).strip()
         types = [t.strip() for t in types_text.split()]
     
-    predicates_pattern = r'\(:predicates\s+(.*?)\)'
+    predicates_pattern = r'\(:predicates\s+(.*)\)'
     predicates_match = re.search(predicates_pattern, content, re.DOTALL)
-    predicates = []
-
     if predicates_match:
         predicates_text = predicates_match.group(1).strip()
-        predicate_lines = re.findall(r'\([^()]+(?:\s+[^()]+)*\)', predicates_text)
+        predicate_lines = re.findall(r'\([^()]+\)', predicates_text)
         for line in predicate_lines:
             predicate_match = re.match(r'\(\s*(\w+)', line)
             if predicate_match:
                 predicate_name = predicate_match.group(1)
-                predicates.append(predicate_name)    
+                predicates.add(predicate_name)   
 
     action_pattern = r'\(:action\s+(\w+(?:-\w+)*)'
     actions = re.findall(action_pattern, content)
 
     variable_pattern = r'\?[a-zA-Z0-9_-]+'
     variables = list(set(re.findall(variable_pattern, content)))
+    predicates = list(predicates)
+
+
     
     return {
         "types": types,
