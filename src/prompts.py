@@ -5,11 +5,19 @@ from langchain_core.prompts import PromptTemplate
 
 
 PDDL_DOMAIN_PROMPT_V2 = PromptTemplate.from_template("""
-You are an aoutomated PDDL domain generator. Your goal is to induce domain from action traces (recorded actions from given environment) and initial state of the environment. 
+You are an aoutomated PDDL domain generator. Your goal is to induce domain from action traces (recorded actions from environment) and initial state of the environment. 
 
-Focus on the language used in the data given to you. Are there any rules that are not explicitly stated but are possible to extract from the context of the data? The domain that you generate needs to be compleate! We ned to be able to generate a plan from this.
+Focus on the language used in the data given to you. Are there any rules that are not explicitly stated but are possible to extract from the context of the data? The domain that you generate needs to be compleate! To present your thinking process add comments for each action created. 
 
-YOUR OUTPUT IS ONLY PDDL CODE
+<STATE>
+{state}
+</STATE>
+
+<TEMPLATE>
+{actions}
+</TEMPLATE>
+
+Output you produce should be only valid PDDL code (and comments)
 """)
 
 #Thinking model ready prompmt
