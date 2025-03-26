@@ -3,7 +3,7 @@ import re
 from typing import Dict, List
 import os
 
-from file_management.py import *
+from file_management import *
 
 def parse(filepath: str) -> Dict[str, List[str]]:
     """
@@ -56,75 +56,95 @@ def parse(filepath: str) -> Dict[str, List[str]]:
         "variables": variables
     }
 
-if __name__ == "__main__":
+DOMAIN_FILENAME = "domain.pddl"
 
-    PROCESSED_DIR = "data/processed"
-    OUTPUT_DIR = "data/blind"
-    DOMAIN_FILENAME = "domain.pddl"
-    fm = FileManager(PROCESSED_DIR,OUTPUT_DIR)
-    problems_dataset = sorted(os.listdir(PROCESSED_DIR))
+def setup_directories():
+    processed_dir = "data/processed"
+    output_dir = "data/blind"
+    fm = FileManager(processed_dir, output_dir)
+    problems = sorted(os.listdir(processed_dir))
+    return fm, problems, processed_dir, output_dir
+
+def get_domain_path(problem_dir):
+    subfolders = sorted([
+        f for f in os.listdir(problem_dir)
+        if os.path.isdir(os.path.join(problem_dir, f))
+    ])
+    if not subfolders:
+        return None
+    first_subfolder = subfolders[0]
+    domain_path = os.path.join(problem_dir, first_subfolder, DOMAIN_FILENAME)
+    if not os.path.exists(domain_path):
+        print(f"Domain file not found in {domain_path}")
+        return None
+    return domain_path
+
+def parse_domain(domain_path):
+    return parse(domain_path)  # Assuming parse is available
+
+def replace_term_case_insensitive(text, term, replacement):
+    pattern = r'\b{}\b'.format(re.escape(term))
+    return re.sub(pattern, replacement, text, flags=re.IGNORECASE)
+
+def replace_domain_terms(domain_data, actions, init_states):
+    # Replace types
+    for i, type_name in enumerate(domain_data["types"], start=1):
+        blind_type = f"type{i}"
+        actions = replace_term_case_insensitive(actions, type_name, blind_type)
+        init_states = replace_term_case_insensitive(init_states, type_name, blind_type)
     
-    for problem_name in problems_dataset:
+    # Replace predicates
+    for i, predicate in enumerate(domain_data["predicates"], start=1):
+        blind_pred = f"predicate{i}"
+        actions = replace_term_case_insensitive(actions, predicate, blind_pred)
+        init_states = replace_term_case_insensitive(init_states, predicate, blind_pred)
+    
+    # Replace actions
+    for i, action in enumerate(domain_data["actions"], start=1):
+        blind_action = f"action{i}"
+        actions = replace_term_case_insensitive(actions, action, blind_action)
+        init_states = replace_term_case_insensitive(init_states, action, blind_action)
+    
+    # Replace variables (assuming variables are prefixed with '?')
+    for i, var in enumerate(domain_data["variables"], start=1):
+        var_name = var[1:]  # Remove the '?' prefix
+        blind_var = f"?var{i}"
+        actions = replace_term_case_insensitive(actions, var_name, blind_var)
+        init_states = replace_term_case_insensitive(init_states, var_name, blind_var)
+    
+    return actions, init_states
 
-        fm.add_all(problem_name)
-        all_problems = fm.get_all()
-        all_init_states = all_problems[0][0]
-        all_actions = all_problems[0][1]
+def write_blind_files(output_dir, actions, init_states):
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "obs.dat"), 'w') as f:
+        f.write(actions)
+    with open(os.path.join(output_dir, "template.pddl"), 'w') as f:
+        f.write(init_states)
 
+def process_problem(problem_name, fm, processed_dir, output_dir):
+    fm.add_all(problem_name)
+    all_problems = fm.get_all()
+    if not all_problems or len(all_problems[0]) < 2:
+        return
+    
+    init_states, actions = all_problems[0][0], all_problems[0][1]
+    problem_dir = os.path.join(processed_dir, problem_name)
+    
+    if not os.path.isdir(problem_dir):
+        return
+    
+    domain_path = get_domain_path(problem_dir)
+    if not domain_path:
+        return
+    
+    domain_data = parse_domain(domain_path)
+    blind_actions, blind_init = replace_domain_terms(domain_data, actions, init_states)
+    
+    output_dir = os.path.join(output_dir, problem_name)
+    write_blind_files(output_dir, blind_actions, blind_init)
+    fm.flush()
 
-
-
-        # Get the first folder in the problem directory
-        problem_dir = os.path.join(PROCESSED_DIR, problem_name)
-        if not os.path.isdir(problem_dir):
-            continue
-            
-        subfolders = sorted([f for f in os.listdir(problem_dir) 
-                            if os.path.isdir(os.path.join(problem_dir, f))])
-        
-        if not subfolders:
-            continue
-            
-        first_subfolder = subfolders[0]
-        domain_path = os.path.join(problem_dir, first_subfolder, DOMAIN_FILENAME)
-        
-        if not os.path.exists(domain_path):
-            print(f"Domain file not found in {domain_path}")
-            continue
-            
-        parsed_data = parse(domain_path)
-        
-        with open(domain_path, 'r') as file:
-            domain_content = file.read()
-            
-        modified_content = domain_content
-        
-        for i, type_name in enumerate(parsed_data["types"]):
-            blind_type = f"type{i+1}"
-            modified_content = re.sub(r'\b' + re.escape(type_name) + r'\b', blind_type, modified_content)
-        
-        for i, predicate in enumerate(parsed_data["predicates"]):
-            blind_predicate = f"predicate{i+1}"
-            modified_content = re.sub(r'\b' + re.escape(predicate) + r'\b', blind_predicate, modified_content)
-        
-        for i, action in enumerate(parsed_data["actions"]):
-            blind_action = f"action{i+1}"
-            modified_content = re.sub(r'\b' + re.escape(action) + r'\b', blind_action, modified_content)
-        
-        for i, variable in enumerate(parsed_data["variables"]):
-            var_name = variable[1:]
-            blind_var = f"?var{i+1}"
-            modified_content = re.sub(r'\?' + re.escape(var_name) + r'\b', blind_var, modified_content)
-        
-        output_problem_dir = os.path.join(OUTPUT_DIR, problem_name)
-        os.makedirs(output_problem_dir, exist_ok=True)
-        
-        output_path = os.path.join(output_problem_dir, DOMAIN_FILENAME)
-        with open(output_path, 'w') as file:
-            file.write(modified_content)
-            
-        print(f"Processed {problem_name}: {len(parsed_data['actions'])} actions, "
-              f"{len(parsed_data['predicates'])} predicates, "
-              f"{len(parsed_data['types'])} types, "
-              f"{len(parsed_data['variables'])} variables")
-
+if __name__ == "__main__":
+    fm, problems, processed_dir, output_dir = setup_directories()
+    for problem in problems:
+        process_problem(problem, fm, processed_dir, output_dir)
