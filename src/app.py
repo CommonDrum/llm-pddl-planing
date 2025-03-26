@@ -18,16 +18,12 @@ problems_dataset = sorted(os.listdir(PROCESSED_DIR))
 
 for problem_name in problems_dataset:
     fm.add_all(problem_name)
-    all_problems = fm.get()
-    all_init_states = ""
-    all_actions = ""
+    all_problems = fm.get_all()
+    all_init_states = all_problems[0][0]
+    all_actions = all_problems[0][1]
 
-    #THIS shoud be in the method
-    for init_state, actions in all_problems:
-        all_init_states += init_state + "\n"
-        all_actions += actions + "\n"
 
-    output = generator.generate(all_actions, all_init_states)
+    output =generator.generate(all_actions, all_init_states)
 
     fm.save(output)
     fm.flush()
