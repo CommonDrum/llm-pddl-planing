@@ -114,7 +114,7 @@ def _extract_expressions(text: str) -> List[str]:
 
 def compare_actions(main_file: str, compare_file: str) -> Dict[str, Any]:
     """
-    Compare actions between two PDDL domain files
+    Compare actions between two PDDL domain files, prioritizing exact name matches
     
     Args:
         main_file: Path to the main PDDL domain file (baseline)
@@ -137,12 +137,17 @@ def compare_actions(main_file: str, compare_file: str) -> Dict[str, Any]:
     # Metrics for overall comparison
     action_count_similarity = min(len(main_actions), len(compare_actions)) / max(len(main_actions), len(compare_actions))
     
-    # Action by action comparison with optimal matching
-    # First, calculate similarity for all pairs
-    similarity_matrix = {}
+    # Prioritize exact name matches first
+    matched_compare_actions = set()
+    action_comparisons = {}
+    
+    # First pass: Try to match actions with identical names
     for main_name, main_action in main_actions.items():
-        similarity_matrix[main_name] = {}
-        for compare_name, compare_action in compare_actions.items():
+        if main_name in compare_actions:
+            # Found an exact name match
+            compare_action = compare_actions[main_name]
+            
+            # Calculate detailed comparison scores
             param_similarity = _compare_parameters(main_action.parameters, compare_action.parameters)
             precond_similarity = _compare_expressions(main_action.preconditions, compare_action.preconditions)
             effect_similarity = _compare_expressions(main_action.effects, compare_action.effects)
@@ -154,95 +159,198 @@ def compare_actions(main_file: str, compare_file: str) -> Dict[str, Any]:
                 0.4 * effect_similarity
             )
             
-            similarity_matrix[main_name][compare_name] = overall_similarity
-    
-    # Greedy matching algorithm - always pick the highest similarity pair
-    matched_compare_actions = set()
-    action_comparisons = {}
-    
-    # Sort actions by their best match score (highest first)
-    action_matches = []
-    for main_name in main_actions:
-        best_score = 0
-        best_match = None
-        for compare_name, score in similarity_matrix[main_name].items():
-            if score > best_score:
-                best_score = score
-                best_match = compare_name
-        action_matches.append((main_name, best_match, best_score))
-    
-    # Sort by score descending
-    action_matches.sort(key=lambda x: x[2], reverse=True)
-    
-    # Assign matches greedily
-    for main_name, compare_name, score in action_matches:
-        if compare_name is None or compare_name in matched_compare_actions:
-            # Find next best match that's not already matched
-            next_best = None
-            next_score = 0
-            for c_name, s in similarity_matrix[main_name].items():
-                if c_name not in matched_compare_actions and s > next_score:
-                    next_best = c_name
-                    next_score = s
+            action_comparisons[main_name] = {
+                "matched_action": main_name,  # Same name
+                "similarity_score": overall_similarity,
+                "parameter_count_match": _compare_list_length(
+                    main_action.parameters, 
+                    compare_action.parameters
+                ),
+                "parameter_similarity": param_similarity,
+                "precondition_count_match": _compare_list_length(
+                    main_action.preconditions, 
+                    compare_action.preconditions
+                ),
+                "precondition_similarity": precond_similarity,
+                "effect_count_match": _compare_list_length(
+                    main_action.effects, 
+                    compare_action.effects
+                ),
+                "effect_similarity": effect_similarity,
+                "name_match": True
+            }
             
-            if next_best is not None:
-                compare_name = next_best
-                score = next_score
-            else:
-                compare_name = None
-                score = 0
-        
-        if compare_name is not None:
-            matched_compare_actions.add(compare_name)
-        
-        # Now create the comparison entry
-        main_action = main_actions[main_name]
-        compare_action = compare_actions.get(compare_name) if compare_name else None
-        
-        action_comparisons[main_name] = {
-            "matched_action": compare_name,
-            "similarity_score": score,
-            "parameter_count_match": _compare_list_length(
-                main_action.parameters, 
-                compare_action.parameters if compare_action else []
-            ),
-            "precondition_count_match": _compare_list_length(
-                main_action.preconditions, 
-                compare_action.preconditions if compare_action else []
-            ),
-            "effect_count_match": _compare_list_length(
-                main_action.effects, 
-                compare_action.effects if compare_action else []
-            )
-        }
+            matched_compare_actions.add(main_name)
     
-    # Calculate unmatched actions in compare file
+    # Second pass: For actions without exact name matches, find similar actions
+    unmatched_main_actions = [name for name in main_actions.keys() if name not in action_comparisons]
+    unmatched_compare_actions = [name for name in compare_actions.keys() if name not in matched_compare_actions]
+    
+    # Calculate similarity for all unmatched pairs
+    if unmatched_main_actions and unmatched_compare_actions:
+        similarity_matrix = {}
+        for main_name in unmatched_main_actions:
+            main_action = main_actions[main_name]
+            similarity_matrix[main_name] = {}
+            
+            for compare_name in unmatched_compare_actions:
+                compare_action = compare_actions[compare_name]
+                
+                # Add name similarity to encourage matching similar named actions
+                name_similarity = _name_similarity(main_name, compare_name)
+                
+                param_similarity = _compare_parameters(main_action.parameters, compare_action.parameters)
+                precond_similarity = _compare_expressions(main_action.preconditions, compare_action.preconditions)
+                effect_similarity = _compare_expressions(main_action.effects, compare_action.effects)
+                
+                # Weighted average score with name similarity boost
+                overall_similarity = (
+                    0.2 * name_similarity +  # Add weight for name similarity
+                    0.2 * param_similarity + 
+                    0.3 * precond_similarity + 
+                    0.3 * effect_similarity
+                )
+                
+                similarity_matrix[main_name][compare_name] = {
+                    "score": overall_similarity,
+                    "param_similarity": param_similarity,
+                    "precond_similarity": precond_similarity,
+                    "effect_similarity": effect_similarity
+                }
+        
+        # Greedy matching algorithm for remaining actions
+        remaining_compare_actions = set(unmatched_compare_actions)
+        
+        # Sort main actions by their best match score (highest first)
+        action_matches = []
+        for main_name in unmatched_main_actions:
+            if not similarity_matrix[main_name]:
+                continue
+                
+            best_score = 0
+            best_match = None
+            best_details = None
+            
+            for compare_name, details in similarity_matrix[main_name].items():
+                if details["score"] > best_score:
+                    best_score = details["score"]
+                    best_match = compare_name
+                    best_details = details
+            
+            if best_match:
+                action_matches.append((main_name, best_match, best_score, best_details))
+        
+        # Sort by score descending
+        action_matches.sort(key=lambda x: x[2], reverse=True)
+        
+        # Assign matches greedily
+        for main_name, compare_name, score, details in action_matches:
+            if compare_name not in remaining_compare_actions:
+                # This compare action has already been matched to a higher scoring main action
+                # Find next best match
+                next_best = None
+                next_score = 0
+                next_details = None
+                
+                for c_name, c_details in similarity_matrix[main_name].items():
+                    if c_name in remaining_compare_actions and c_details["score"] > next_score:
+                        next_best = c_name
+                        next_score = c_details["score"]
+                        next_details = c_details
+                
+                if next_best:
+                    compare_name = next_best
+                    score = next_score
+                    details = next_details
+                else:
+                    compare_name = None
+                    score = 0
+                    details = None
+            
+            if compare_name:
+                remaining_compare_actions.remove(compare_name)
+            
+            # Create the comparison entry
+            main_action = main_actions[main_name]
+            compare_action = compare_actions.get(compare_name) if compare_name else None
+            
+            action_comparisons[main_name] = {
+                "matched_action": compare_name,
+                "similarity_score": score,
+                "parameter_count_match": _compare_list_length(
+                    main_action.parameters, 
+                    compare_action.parameters if compare_action else []
+                ),
+                "parameter_similarity": details["param_similarity"] if details else 0,
+                "precondition_count_match": _compare_list_length(
+                    main_action.preconditions, 
+                    compare_action.preconditions if compare_action else []
+                ),
+                "precondition_similarity": details["precond_similarity"] if details else 0,
+                "effect_count_match": _compare_list_length(
+                    main_action.effects, 
+                    compare_action.effects if compare_action else []
+                ),
+                "effect_similarity": details["effect_similarity"] if details else 0,
+                "name_match": False
+            }
+    
+    # Update unmatched actions list (some may have been matched in the second pass)
     matched_actions = {
         comp["matched_action"] for comp in action_comparisons.values() 
         if comp["matched_action"] is not None
     }
+    
     unmatched_compare_actions = [
         action for action in compare_actions.keys() 
         if action not in matched_actions
     ]
     
+    # Find actions in main file that didn't get matched
+    unmatched_main_actions = [
+        action for action in main_actions.keys()
+        if action not in action_comparisons
+    ]
+    
+    # For each unmatched main action, add a null comparison entry
+    for main_name in unmatched_main_actions:
+        main_action = main_actions[main_name]
+        action_comparisons[main_name] = {
+            "matched_action": None,
+            "similarity_score": 0,
+            "parameter_count_match": 0,
+            "parameter_similarity": 0,
+            "precondition_count_match": 0,
+            "precondition_similarity": 0,
+            "effect_count_match": 0,
+            "effect_similarity": 0,
+            "name_match": False
+        }
+    
     # Calculate overall similarity score
     action_similarities = [comp["similarity_score"] for comp in action_comparisons.values()]
     avg_action_similarity = sum(action_similarities) / len(action_similarities) if action_similarities else 0
     
-    # Overall score is weighted average of different metrics
+    # Calculate percentage of exact name matches
+    exact_name_matches = sum(1 for comp in action_comparisons.values() if comp.get("name_match", False))
+    name_match_percentage = exact_name_matches / len(main_actions) if main_actions else 0
+    
+    # Overall score is weighted average of different metrics with name matching bonus
     overall_score = (
         0.3 * action_count_similarity + 
-        0.7 * avg_action_similarity
+        0.5 * avg_action_similarity +
+        0.2 * name_match_percentage
     )
     
     return {
         "overall_similarity_score": overall_score,
         "action_count_similarity": action_count_similarity,
         "avg_action_similarity": avg_action_similarity,
+        "name_match_percentage": name_match_percentage,
         "main_action_count": len(main_actions),
         "compare_action_count": len(compare_actions),
         "unmatched_compare_actions": list(unmatched_compare_actions),
+        "unmatched_main_actions": list(unmatched_main_actions),
         "action_comparisons": action_comparisons
     }
 
@@ -338,6 +446,64 @@ def _normalize_expression(expr: str) -> str:
     normalized = re.sub(r'\?\w+', '?VAR', expr)
     return normalized
 
+def _name_similarity(name1: str, name2: str) -> float:
+    """
+    Calculate similarity between two action names
+    
+    Args:
+        name1: First action name
+        name2: Second action name
+        
+    Returns:
+        Similarity score between 0 and 1
+    """
+    # If either name is contained within the other, that's a strong signal
+    if name1 in name2 or name2 in name1:
+        # Longer common substring = higher similarity
+        return min(len(name1), len(name2)) / max(len(name1), len(name2))
+    
+    # Calculate Levenshtein distance (edit distance)
+    # For longer names, normalize by length
+    distance = _levenshtein_distance(name1, name2)
+    max_length = max(len(name1), len(name2))
+    
+    if max_length == 0:
+        return 1.0  # Both empty strings
+        
+    # Convert distance to similarity (0 distance = 1.0 similarity)
+    return 1.0 - (distance / max_length)
+
+def _levenshtein_distance(s1: str, s2: str) -> int:
+    """
+    Calculate Levenshtein distance (edit distance) between two strings
+    
+    Args:
+        s1: First string
+        s2: Second string
+        
+    Returns:
+        Edit distance as an integer
+    """
+    if len(s1) < len(s2):
+        return _levenshtein_distance(s2, s1)
+    
+    # len(s1) >= len(s2)
+    if len(s2) == 0:
+        return len(s1)
+    
+    previous_row = range(len(s2) + 1)
+    for i, c1 in enumerate(s1):
+        current_row = [i + 1]
+        for j, c2 in enumerate(s2):
+            # Calculate insertions, deletions and substitutions
+            insertions = previous_row[j + 1] + 1
+            deletions = current_row[j] + 1
+            substitutions = previous_row[j] + (c1 != c2)
+            current_row.append(min(insertions, deletions, substitutions))
+        previous_row = current_row
+    
+    return previous_row[-1]
+
 def format_comparison_results(results: Dict[str, Any]) -> str:
     """
     Format comparison results as a human-readable string
@@ -357,23 +523,65 @@ def format_comparison_results(results: Dict[str, Any]) -> str:
     output.append(f"Overall Similarity Score: {results['overall_similarity_score']:.2f}")
     output.append(f"Action Count Similarity: {results['action_count_similarity']:.2f}")
     output.append(f"Average Action Similarity: {results['avg_action_similarity']:.2f}")
+    output.append(f"Exact Name Matches: {results['name_match_percentage']:.2f}")
     output.append(f"Main File Actions: {results['main_action_count']}")
     output.append(f"Compare File Actions: {results['compare_action_count']}")
     
     # Unmatched actions in compare file
     if results['unmatched_compare_actions']:
         output.append("\nUnmatched Actions in Compare File:")
-        for action in results['unmatched_compare_actions']:
+        for action in sorted(results['unmatched_compare_actions']):
+            output.append(f"  - {action}")
+    
+    # Unmatched actions in main file
+    if results.get('unmatched_main_actions'):
+        output.append("\nUnmatched Actions in Main File:")
+        for action in sorted(results['unmatched_main_actions']):
             output.append(f"  - {action}")
     
     # Action by action comparison
     output.append("\nAction Comparisons:")
-    for action, comparison in results['action_comparisons'].items():
-        matched = comparison['matched_action'] if comparison['matched_action'] else "No match"
-        output.append(f"\n  {action} → {matched} (Score: {comparison['similarity_score']:.2f})")
-        output.append(f"    Parameter Match: {comparison['parameter_count_match']:.2f}")
-        output.append(f"    Precondition Match: {comparison['precondition_count_match']:.2f}")
-        output.append(f"    Effect Match: {comparison['effect_count_match']:.2f}")
+    
+    # First show exact name matches
+    exact_matches = {
+        action: comparison for action, comparison in results['action_comparisons'].items()
+        if comparison.get('name_match', False)
+    }
+    
+    if exact_matches:
+        output.append("\n  Exact Name Matches:")
+        for action, comparison in sorted(exact_matches.items()):
+            matched = comparison['matched_action']
+            output.append(f"    {action} → {matched} (Score: {comparison['similarity_score']:.2f})")
+            output.append(f"      Parameter Similarity: {comparison.get('parameter_similarity', 0):.2f}")
+            output.append(f"      Precondition Similarity: {comparison.get('precondition_similarity', 0):.2f}")
+            output.append(f"      Effect Similarity: {comparison.get('effect_similarity', 0):.2f}")
+    
+    # Then show non-exact matches
+    non_exact_matches = {
+        action: comparison for action, comparison in results['action_comparisons'].items()
+        if not comparison.get('name_match', False) and comparison['matched_action'] is not None
+    }
+    
+    if non_exact_matches:
+        output.append("\n  Similar Action Matches:")
+        for action, comparison in sorted(non_exact_matches.items()):
+            matched = comparison['matched_action']
+            output.append(f"    {action} → {matched} (Score: {comparison['similarity_score']:.2f})")
+            output.append(f"      Parameter Similarity: {comparison.get('parameter_similarity', 0):.2f}")
+            output.append(f"      Precondition Similarity: {comparison.get('precondition_similarity', 0):.2f}")
+            output.append(f"      Effect Similarity: {comparison.get('effect_similarity', 0):.2f}")
+    
+    # Finally show unmatched actions from main file
+    unmatched_actions = {
+        action: comparison for action, comparison in results['action_comparisons'].items()
+        if comparison['matched_action'] is None
+    }
+    
+    if unmatched_actions:
+        output.append("\n  Main File Actions Without Matches:")
+        for action in sorted(unmatched_actions.keys()):
+            output.append(f"    {action}")
     
     return "\n".join(output)
 
