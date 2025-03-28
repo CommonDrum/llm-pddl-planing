@@ -29,6 +29,7 @@
 		   (predicate1 ?var1)
 		   (predicate4)
 		   (predicate3 ?var1)))
+		   
   (:action action3
 	     :parameters (?var1 ?var2 - type1)
 	     :precondition (and (predicate5 ?var1) (predicate1 ?var2) (not (= ?var1 ?var2)))
@@ -38,6 +39,7 @@
 		   (predicate1 ?var1)
 		   (predicate4)
 		   (predicate2 ?var1 ?var2)))
+
   (:action action4
 	     :parameters (?var1 ?var2 - type1)
 	     :precondition (and (predicate2 ?var1 ?var2) (predicate1 ?var1) (predicate4) (not (= ?var1 ?var2)))

@@ -32,7 +32,7 @@ def parse(filepath: str) -> Dict[str, List[str]]:
     predicates_pattern = r'\(:predicates\s+(.*)\)'
     predicates_match = re.search(predicates_pattern, content, re.DOTALL)
     if predicates_match:
-        predicates_text = predicates_match.group(1).strip()
+        predicates_text = predicqqates_match.group(1).strip()
         predicate_lines = re.findall(r'\([^()]+\)', predicates_text)
         for line in predicate_lines:
             predicate_match = re.match(r'\(\s*(\w+)', line)
@@ -42,6 +42,7 @@ def parse(filepath: str) -> Dict[str, List[str]]:
 
     action_pattern = r'\(:action\s+(\w+(?:-\w+)*)'
     actions = re.findall(action_pattern, content)
+     
 
     variable_pattern = r'\?[a-zA-Z0-9_-]+'
     variables = list(set(re.findall(variable_pattern, content)))
