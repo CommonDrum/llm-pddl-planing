@@ -4,16 +4,17 @@
 # PDDL Action Comparison Tool
 # ---------------------------
 # This script compares two PDDL domain files by analyzing actions and their components.
-# It produces a similarity report showing how well actions match between the files.
+# It produces structured data for similarity analysis between the files.
 #
 # Key features:
 # - Case-insensitive comparison of PDDL elements (handles HANDEMPTY vs handempty)
 # - Detailed breakdown of similarity for parameters, preconditions, and effects
 # - Support for markdown-formatted PDDL files (like those produced by LLMs)
 # - Handling of action blocks with robust parsing of nested expressions
+# - Output as structured JSON data for further analysis
 #
 # Usage:
-#   python3 compare_actions.py baseline.pddl comparison.pddl [--output report.txt]
+#   python3 compare_actions.py baseline.pddl comparison.pddl [--output report.json] [--format json|text]
 #
 # Output includes:
 # - Overall action coverage percentage
@@ -21,8 +22,96 @@
 # - Per-action similarity scores for parameters, preconditions, and effects
 import re
 import os
+import json
 import argparse
-from typing import Dict, List, Tuple, Set
+import datetime
+from dataclasses import dataclass, field, asdict
+from typing import Dict, List, Tuple, Set, Optional, Any
+
+@dataclass
+class ElementComparison:
+    """Comparison metrics for a specific element type (parameters, preconditions, effects)"""
+    similarity: float
+    matches: int
+    total: int
+    unique_elements: List[str] = field(default_factory=list)
+    missing_elements: List[str] = field(default_factory=list)
+    extra_elements: List[str] = field(default_factory=list)
+    
+@dataclass
+class ActionComparison:
+    """Comparison metrics for a single action"""
+    overall_similarity: float
+    parameters: ElementComparison
+    preconditions: ElementComparison
+    effects: ElementComparison
+    baseline_action: Dict = field(default_factory=dict)
+    comparison_action: Dict = field(default_factory=dict)
+
+@dataclass
+class ComparisonResults:
+    """Root data structure for comparison results"""
+    # Overall metrics
+    action_coverage: float
+    matching_actions: int
+    total_baseline_actions: int
+    total_comparison_actions: int
+    
+    # Action lists
+    missing_actions: List[str]
+    extra_actions: List[str]
+    
+    # Action details
+    action_details: Dict[str, ActionComparison]
+    
+    # Metadata
+    baseline_file: str
+    comparison_file: str
+    timestamp: str = field(default_factory=lambda: datetime.datetime.now().isoformat())
+    
+    def to_dict(self) -> Dict:
+        """Convert to dictionary for serialization"""
+        return asdict(self)
+    
+    def to_json(self, pretty: bool = True) -> str:
+        """Convert to JSON string"""
+        if pretty:
+            return json.dumps(self.to_dict(), indent=2)
+        return json.dumps(self.to_dict())
+    
+    def save_json(self, output_path: str, pretty: bool = True) -> None:
+        """Save results to JSON file"""
+        with open(output_path, 'w') as f:
+            if pretty:
+                json.dump(self.to_dict(), f, indent=2)
+            else:
+                json.dump(self.to_dict(), f)
+    
+    def get_summary(self) -> Dict[str, Any]:
+        """Get a simplified summary of the comparison results"""
+        # Calculate average similarities
+        action_similarities = [details.overall_similarity for details in self.action_details.values()]
+        param_similarities = [details.parameters.similarity for details in self.action_details.values()]
+        precond_similarities = [details.preconditions.similarity for details in self.action_details.values()]
+        effect_similarities = [details.effects.similarity for details in self.action_details.values()]
+        
+        avg_action_similarity = sum(action_similarities) / len(action_similarities) if action_similarities else 0
+        avg_param_similarity = sum(param_similarities) / len(param_similarities) if param_similarities else 0 
+        avg_precond_similarity = sum(precond_similarities) / len(precond_similarities) if precond_similarities else 0
+        avg_effect_similarity = sum(effect_similarities) / len(effect_similarities) if effect_similarities else 0
+        
+        return {
+            "action_coverage_percent": self.action_coverage,
+            "matching_actions": self.matching_actions,
+            "total_baseline_actions": self.total_baseline_actions,
+            "total_comparison_actions": self.total_comparison_actions,
+            "missing_action_count": len(self.missing_actions),
+            "extra_action_count": len(self.extra_actions),
+            "avg_action_similarity": avg_action_similarity,
+            "avg_parameter_similarity": avg_param_similarity,
+            "avg_precondition_similarity": avg_precond_similarity,
+            "avg_effect_similarity": avg_effect_similarity
+        }
 
 def extract_actions(filepath: str) -> List[Dict]:
     """
@@ -167,7 +256,7 @@ def normalize_element(element: str) -> str:
     """
     return element.lower()
 
-def calculate_similarity(baseline_elements: List[str], comparison_elements: List[str]) -> Tuple[float, int, int]:
+def calculate_similarity(baseline_elements: List[str], comparison_elements: List[str]) -> ElementComparison:
     """
     Calculate similarity between two lists of elements, ignoring case.
     
@@ -176,7 +265,7 @@ def calculate_similarity(baseline_elements: List[str], comparison_elements: List
         comparison_elements: List of elements to compare against the baseline
         
     Returns:
-        Tuple of (similarity percentage, count of matching elements, total baseline elements)
+        ElementComparison object with similarity metrics
     """
     # Convert all elements to lowercase for case-insensitive comparison
     normalized_baseline = [normalize_element(elem) for elem in baseline_elements]
@@ -187,23 +276,45 @@ def calculate_similarity(baseline_elements: List[str], comparison_elements: List
     comparison_set = set(normalized_comparison)
     
     matching_elements = baseline_set.intersection(comparison_set)
+    missing_elements = baseline_set - comparison_set
+    extra_elements = comparison_set - baseline_set
     
     if not baseline_elements:
-        return 100.0, 0, 0
+        similarity = 100.0
+    else:
+        similarity = (len(matching_elements) / len(baseline_elements)) * 100
     
-    similarity = (len(matching_elements) / len(baseline_elements)) * 100
-    return similarity, len(matching_elements), len(baseline_elements)
+    # Map original elements to their normalized form for better reporting
+    baseline_map = {normalize_element(e): e for e in baseline_elements}
+    comparison_map = {normalize_element(e): e for e in comparison_elements}
+    
+    # Get original elements for matches, missing, and extra
+    unique_elements = [baseline_map.get(e, e) for e in matching_elements]
+    missing_original = [baseline_map.get(e, e) for e in missing_elements]
+    extra_original = [comparison_map.get(e, e) for e in extra_elements]
+    
+    return ElementComparison(
+        similarity=similarity,
+        matches=len(matching_elements),
+        total=len(baseline_elements),
+        unique_elements=unique_elements,
+        missing_elements=missing_original,
+        extra_elements=extra_original
+    )
 
-def compare_actions(baseline_actions: List[Dict], comparison_actions: List[Dict]) -> Dict:
+def compare_actions(baseline_actions: List[Dict], comparison_actions: List[Dict], 
+                 baseline_file: str = "", comparison_file: str = "") -> ComparisonResults:
     """
     Compare actions between baseline and comparison domain files.
     
     Args:
         baseline_actions: List of action dictionaries from the baseline file
         comparison_actions: List of action dictionaries from the comparison file
+        baseline_file: Path to the baseline file (for metadata)
+        comparison_file: Path to the comparison file (for metadata)
         
     Returns:
-        Dictionary with comparison results
+        ComparisonResults object with structured comparison data
     """
     # Create a mapping of action names to actions for easier lookup
     baseline_map = {action['name']: action for action in baseline_actions}
@@ -223,69 +334,60 @@ def compare_actions(baseline_actions: List[Dict], comparison_actions: List[Dict]
         comparison_action = comparison_map[action_name]
         
         # Compare parameters
-        param_similarity, param_matches, param_total = calculate_similarity(
+        param_comparison = calculate_similarity(
             baseline_action['parameters'],
             comparison_action['parameters']
         )
         
         # Compare preconditions
-        precond_similarity, precond_matches, precond_total = calculate_similarity(
+        precond_comparison = calculate_similarity(
             baseline_action['preconditions'],
             comparison_action['preconditions']
         )
         
         # Compare effects
-        effect_similarity, effect_matches, effect_total = calculate_similarity(
+        effect_comparison = calculate_similarity(
             baseline_action['effects'],
             comparison_action['effects']
         )
         
         # Calculate overall action similarity
         total_elements = len(baseline_action['parameters']) + len(baseline_action['preconditions']) + len(baseline_action['effects'])
-        total_matches = param_matches + precond_matches + effect_matches
+        total_matches = param_comparison.matches + precond_comparison.matches + effect_comparison.matches
         
         action_similarity = (total_matches / total_elements) * 100 if total_elements else 100
         
-        action_details[action_name] = {
-            'overall_similarity': action_similarity,
-            'parameters': {
-                'similarity': param_similarity,
-                'matches': param_matches,
-                'total': param_total
-            },
-            'preconditions': {
-                'similarity': precond_similarity,
-                'matches': precond_matches,
-                'total': precond_total
-            },
-            'effects': {
-                'similarity': effect_similarity,
-                'matches': effect_matches,
-                'total': effect_total
-            }
-        }
+        action_details[action_name] = ActionComparison(
+            overall_similarity=action_similarity,
+            parameters=param_comparison,
+            preconditions=precond_comparison,
+            effects=effect_comparison,
+            baseline_action=baseline_action,
+            comparison_action=comparison_action
+        )
     
     # Calculate missing and extra actions
-    missing_actions = baseline_action_names.difference(comparison_action_names)
-    extra_actions = comparison_action_names.difference(baseline_action_names)
+    missing_actions = list(baseline_action_names.difference(comparison_action_names))
+    extra_actions = list(comparison_action_names.difference(baseline_action_names))
     
-    return {
-        'action_coverage': action_coverage,
-        'matching_actions': len(matching_action_names),
-        'total_baseline_actions': len(baseline_action_names),
-        'missing_actions': list(missing_actions),
-        'extra_actions': list(extra_actions),
-        'action_details': action_details
-    }
+    return ComparisonResults(
+        action_coverage=action_coverage,
+        matching_actions=len(matching_action_names),
+        total_baseline_actions=len(baseline_action_names),
+        total_comparison_actions=len(comparison_actions),
+        missing_actions=missing_actions,
+        extra_actions=extra_actions,
+        action_details=action_details,
+        baseline_file=os.path.basename(baseline_file),
+        comparison_file=os.path.basename(comparison_file)
+    )
 
-def generate_report(comparison_results: Dict, baseline_file: str, comparison_file: str) -> str:
+def generate_report(comparison_results: ComparisonResults) -> str:
     """
     Generate a readable report from the comparison results.
     
     Args:
-        comparison_results: Dictionary with comparison results
-        baseline_file: Path to the baseline file
-        comparison_file: Path to the comparison file
+        comparison_results: ComparisonResults object with structured comparison data
         
     Returns:
         Formatted report string
@@ -293,20 +395,30 @@ def generate_report(comparison_results: Dict, baseline_file: str, comparison_fil
     report = []
     report.append(f"Action Comparison Report")
     report.append(f"=======================")
-    report.append(f"Baseline file: {os.path.basename(baseline_file)}")
-    report.append(f"Comparison file: {os.path.basename(comparison_file)}")
+    report.append(f"Baseline file: {comparison_results.baseline_file}")
+    report.append(f"Comparison file: {comparison_results.comparison_file}")
+    report.append(f"Generated at: {comparison_results.timestamp}")
     report.append(f"")
     
     # Overall statistics
     report.append(f"Overall Statistics:")
     report.append(f"------------------")
-    report.append(f"Action coverage: {comparison_results['action_coverage']:.2f}% ({comparison_results['matching_actions']}/{comparison_results['total_baseline_actions']})")
+    report.append(f"Action coverage: {comparison_results.action_coverage:.2f}% ({comparison_results.matching_actions}/{comparison_results.total_baseline_actions})")
     
-    if comparison_results['missing_actions']:
-        report.append(f"Missing actions: {', '.join(comparison_results['missing_actions'])}")
+    if comparison_results.missing_actions:
+        report.append(f"Missing actions: {', '.join(comparison_results.missing_actions)}")
     
-    if comparison_results['extra_actions']:
-        report.append(f"Extra actions: {', '.join(comparison_results['extra_actions'])}")
+    if comparison_results.extra_actions:
+        report.append(f"Extra actions: {', '.join(comparison_results.extra_actions)}")
+    
+    # Get summary metrics
+    summary = comparison_results.get_summary()
+    report.append(f"")
+    report.append(f"Average metrics:")
+    report.append(f"  Action similarity: {summary['avg_action_similarity']:.2f}%")
+    report.append(f"  Parameter similarity: {summary['avg_parameter_similarity']:.2f}%")
+    report.append(f"  Precondition similarity: {summary['avg_precondition_similarity']:.2f}%")
+    report.append(f"  Effect similarity: {summary['avg_effect_similarity']:.2f}%")
     
     report.append(f"")
     
@@ -314,13 +426,31 @@ def generate_report(comparison_results: Dict, baseline_file: str, comparison_fil
     report.append(f"Action Details:")
     report.append(f"--------------")
     
-    for action_name, details in comparison_results['action_details'].items():
+    for action_name, details in comparison_results.action_details.items():
         report.append(f"Action: {action_name}")
-        report.append(f"  Overall similarity: {details['overall_similarity']:.2f}%")
+        report.append(f"  Overall similarity: {details.overall_similarity:.2f}%")
         
-        report.append(f"  Parameters: {details['parameters']['similarity']:.2f}% ({details['parameters']['matches']}/{details['parameters']['total']})")
-        report.append(f"  Preconditions: {details['preconditions']['similarity']:.2f}% ({details['preconditions']['matches']}/{details['preconditions']['total']})")
-        report.append(f"  Effects: {details['effects']['similarity']:.2f}% ({details['effects']['matches']}/{details['effects']['total']})")
+        report.append(f"  Parameters: {details.parameters.similarity:.2f}% ({details.parameters.matches}/{details.parameters.total})")
+        if details.parameters.missing_elements:
+            report.append(f"    Missing parameters: {', '.join(details.parameters.missing_elements)}")
+        if details.parameters.extra_elements:
+            report.append(f"    Extra parameters: {', '.join(details.parameters.extra_elements)}")
+            
+        report.append(f"  Preconditions: {details.preconditions.similarity:.2f}% ({details.preconditions.matches}/{details.preconditions.total})")
+        if details.preconditions.missing_elements:
+            missing_count = len(details.preconditions.missing_elements)
+            if missing_count <= 3:
+                report.append(f"    Missing preconditions: {', '.join(details.preconditions.missing_elements)}")
+            else:
+                report.append(f"    Missing preconditions: {missing_count} preconditions")
+                
+        report.append(f"  Effects: {details.effects.similarity:.2f}% ({details.effects.matches}/{details.effects.total})")
+        if details.effects.missing_elements:
+            missing_count = len(details.effects.missing_elements)
+            if missing_count <= 3:
+                report.append(f"    Missing effects: {', '.join(details.effects.missing_elements)}")
+            else:
+                report.append(f"    Missing effects: {missing_count} effects")
         
         report.append(f"")
     
@@ -331,6 +461,10 @@ def main():
     parser.add_argument('baseline_file', help='Path to the baseline PDDL domain file')
     parser.add_argument('comparison_file', help='Path to the comparison PDDL domain file')
     parser.add_argument('--output', '-o', help='Output file for the report (default: stdout)')
+    parser.add_argument('--format', '-f', choices=['json', 'text'], default='text',
+                       help='Output format (json or text, default: text)')
+    parser.add_argument('--summary', '-s', action='store_true',
+                       help='Include only summary metrics in JSON output')
     
     args = parser.parse_args()
     
@@ -339,18 +473,75 @@ def main():
     comparison_actions = extract_actions(args.comparison_file)
     
     # Compare actions
-    comparison_results = compare_actions(baseline_actions, comparison_actions)
+    comparison_results = compare_actions(
+        baseline_actions, 
+        comparison_actions,
+        args.baseline_file,
+        args.comparison_file
+    )
     
-    # Generate report
-    report = generate_report(comparison_results, args.baseline_file, args.comparison_file)
+    # Generate output based on format choice
+    if args.format == 'json':
+        if args.summary:
+            output = json.dumps(comparison_results.get_summary(), indent=2)
+        else:
+            output = comparison_results.to_json()
+    else:  # text format
+        output = generate_report(comparison_results)
     
-    # Output report
+    # Output results
     if args.output:
         with open(args.output, 'w') as f:
-            f.write(report)
-        print(f"Report written to {args.output}")
+            f.write(output)
+        print(f"Results written to {args.output}")
     else:
-        print(report)
+        print(output)
+        
+    # Return structured data for programmatic use
+    return comparison_results
+
+# Function to make comparing actions easier from Python code
+def compare_pddl_files(baseline_file: str, comparison_file: str, 
+                     output_file: str = None, output_format: str = 'json',
+                     summary_only: bool = False) -> ComparisonResults:
+    """
+    Compare actions between two PDDL domain files and return structured results.
+    
+    Args:
+        baseline_file: Path to the baseline PDDL domain file
+        comparison_file: Path to the comparison PDDL domain file
+        output_file: Optional path to save the output
+        output_format: Format for saved output ('json' or 'text')
+        summary_only: Whether to only include summary metrics in JSON output
+        
+    Returns:
+        ComparisonResults object with structured comparison data
+    """
+    # Extract actions from both files
+    baseline_actions = extract_actions(baseline_file)
+    comparison_actions = extract_actions(comparison_file)
+    
+    # Compare actions
+    results = compare_actions(
+        baseline_actions, 
+        comparison_actions,
+        baseline_file,
+        comparison_file
+    )
+    
+    # Save output if requested
+    if output_file:
+        if output_format == 'json':
+            if summary_only:
+                with open(output_file, 'w') as f:
+                    json.dump(results.get_summary(), f, indent=2)
+            else:
+                results.save_json(output_file)
+        else:  # text format
+            with open(output_file, 'w') as f:
+                f.write(generate_report(results))
+    
+    return results
 
 if __name__ == "__main__":
     main()
