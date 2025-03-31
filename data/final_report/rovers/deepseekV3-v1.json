@@ -1,0 +1,861 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 9,
+  "total_baseline_actions": 9,
+  "total_comparison_actions": 9,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "drop": {
+      "overall_similarity": 50.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?y"
+        ],
+        "extra_elements": [
+          "?r - rover",
+          "?s - store"
+        ]
+      },
+      "preconditions": {
+        "similarity": 50.0,
+        "matches": 2,
+        "total": 4,
+        "unique_elements": [
+          "(full ?y)",
+          "(store_of ?y ?x)"
+        ],
+        "missing_elements": [
+          "(store ?y)",
+          "(rover ?x)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(not (full ?y))",
+          "(empty ?y)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "drop",
+        "parameters": [
+          "?x",
+          "?y"
+        ],
+        "preconditions": [
+          "(rover ?x)",
+          "(store ?y)",
+          "(store_of ?y ?x)",
+          "(full ?y)"
+        ],
+        "effects": [
+          "(empty ?y)",
+          "(not (full ?y))"
+        ]
+      },
+      "comparison_action": {
+        "name": "drop",
+        "parameters": [
+          "?r - rover",
+          "?s - store"
+        ],
+        "preconditions": [
+          "(store_of ?s ?r)",
+          "(full ?s)"
+        ],
+        "effects": [
+          "(empty ?s)",
+          "(not (full ?s))"
+        ]
+      }
+    },
+    "sample_soil": {
+      "overall_similarity": 60.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?p"
+        ],
+        "extra_elements": [
+          "?r - rover",
+          "?s - store",
+          "?w - waypoint"
+        ]
+      },
+      "preconditions": {
+        "similarity": 62.5,
+        "matches": 5,
+        "total": 8,
+        "unique_elements": [
+          "(equipped_for_soil_analysis ?x)",
+          "(empty ?s)",
+          "(at_soil_sample ?p)",
+          "(at ?x ?p)",
+          "(store_of ?s ?x)"
+        ],
+        "missing_elements": [
+          "(store ?s)",
+          "(rover ?x)",
+          "(waypoint ?p)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 4,
+        "total": 4,
+        "unique_elements": [
+          "(full ?s)",
+          "(not (empty ?s))",
+          "(not (at_soil_sample ?p))",
+          "(have_soil_analysis ?x ?p)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "sample_soil",
+        "parameters": [
+          "?x",
+          "?s",
+          "?p"
+        ],
+        "preconditions": [
+          "(rover ?x)",
+          "(store ?s)",
+          "(waypoint ?p)",
+          "(at ?x ?p)",
+          "(at_soil_sample ?p)",
+          "(equipped_for_soil_analysis ?x)",
+          "(store_of ?s ?x)",
+          "(empty ?s)"
+        ],
+        "effects": [
+          "(full ?s)",
+          "(have_soil_analysis ?x ?p)",
+          "(not (empty ?s))",
+          "(not (at_soil_sample ?p))"
+        ]
+      },
+      "comparison_action": {
+        "name": "sample_soil",
+        "parameters": [
+          "?r - rover",
+          "?s - store",
+          "?w - waypoint"
+        ],
+        "preconditions": [
+          "(at ?r ?w)",
+          "(at_soil_sample ?w)",
+          "(store_of ?s ?r)",
+          "(empty ?s)",
+          "(equipped_for_soil_analysis ?r)"
+        ],
+        "effects": [
+          "(not (empty ?s))",
+          "(full ?s)",
+          "(not (at_soil_sample ?w))",
+          "(have_soil_analysis ?r ?w)"
+        ]
+      }
+    },
+    "sample_rock": {
+      "overall_similarity": 60.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?p"
+        ],
+        "extra_elements": [
+          "?r - rover",
+          "?s - store",
+          "?w - waypoint"
+        ]
+      },
+      "preconditions": {
+        "similarity": 62.5,
+        "matches": 5,
+        "total": 8,
+        "unique_elements": [
+          "(equipped_for_rock_analysis ?x)",
+          "(empty ?s)",
+          "(at_rock_sample ?p)",
+          "(at ?x ?p)",
+          "(store_of ?s ?x)"
+        ],
+        "missing_elements": [
+          "(store ?s)",
+          "(rover ?x)",
+          "(waypoint ?p)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 4,
+        "total": 4,
+        "unique_elements": [
+          "(full ?s)",
+          "(not (at_rock_sample ?p))",
+          "(not (empty ?s))",
+          "(have_rock_analysis ?x ?p)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "sample_rock",
+        "parameters": [
+          "?x",
+          "?s",
+          "?p"
+        ],
+        "preconditions": [
+          "(rover ?x)",
+          "(store ?s)",
+          "(waypoint ?p)",
+          "(at ?x ?p)",
+          "(at_rock_sample ?p)",
+          "(equipped_for_rock_analysis ?x)",
+          "(store_of ?s ?x)",
+          "(empty ?s)"
+        ],
+        "effects": [
+          "(full ?s)",
+          "(have_rock_analysis ?x ?p)",
+          "(not (empty ?s))",
+          "(not (at_rock_sample ?p))"
+        ]
+      },
+      "comparison_action": {
+        "name": "sample_rock",
+        "parameters": [
+          "?r - rover",
+          "?s - store",
+          "?w - waypoint"
+        ],
+        "preconditions": [
+          "(at ?r ?w)",
+          "(at_rock_sample ?w)",
+          "(store_of ?s ?r)",
+          "(empty ?s)",
+          "(equipped_for_rock_analysis ?r)"
+        ],
+        "effects": [
+          "(not (empty ?s))",
+          "(full ?s)",
+          "(not (at_rock_sample ?w))",
+          "(have_rock_analysis ?r ?w)"
+        ]
+      }
+    },
+    "communicate_rock_data": {
+      "overall_similarity": 42.857142857142854,
+      "parameters": {
+        "similarity": 20.0,
+        "matches": 1,
+        "total": 5,
+        "unique_elements": [
+          "?y"
+        ],
+        "missing_elements": [],
+        "extra_elements": [
+          "?r - rover",
+          "?l - object",
+          "?w3 - waypoint"
+        ]
+      },
+      "preconditions": {
+        "similarity": 45.45454545454545,
+        "matches": 5,
+        "total": 11,
+        "unique_elements": [
+          "(have_rock_analysis ?r ?p)",
+          "(visible ?x ?y)",
+          "(at ?r ?x)",
+          "(at_lander ?l ?y)",
+          "(channel_free ?l)"
+        ],
+        "missing_elements": [
+          "(lander ?l)",
+          "(available ?r)",
+          "(rover ?r)",
+          "(waypoint ?y)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 60.0,
+        "matches": 3,
+        "total": 5,
+        "unique_elements": [
+          "(communicated_rock_data ?p)",
+          "(not (channel_free ?l))",
+          "(channel_free ?l)"
+        ],
+        "missing_elements": [
+          "(available ?r)",
+          "(not (available ?r))"
+        ],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "communicate_rock_data",
+        "parameters": [
+          "?r",
+          "?l",
+          "?p",
+          "?x",
+          "?y"
+        ],
+        "preconditions": [
+          "(rover ?r)",
+          "(lander ?l)",
+          "(waypoint ?p)",
+          "(waypoint ?x)",
+          "(waypoint ?y)",
+          "(at ?r ?x)",
+          "(at_lander ?l ?y)",
+          "(have_rock_analysis ?r ?p)",
+          "(visible ?x ?y)",
+          "(available ?r)",
+          "(channel_free ?l)"
+        ],
+        "effects": [
+          "(channel_free ?l)",
+          "(communicated_rock_data ?p)",
+          "(available ?r)",
+          "(not (available ?r))",
+          "(not (channel_free ?l))"
+        ]
+      },
+      "comparison_action": {
+        "name": "communicate_rock_data",
+        "parameters": [
+          "?r - rover",
+          "?l - object",
+          "?w1",
+          "?w2",
+          "?w3 - waypoint"
+        ],
+        "preconditions": [
+          "(at ?r ?w1)",
+          "(at_lander ?l ?w3)",
+          "(have_rock_analysis ?r ?w2)",
+          "(visible ?w1 ?w3)",
+          "(channel_free ?l)"
+        ],
+        "effects": [
+          "(communicated_rock_data ?w2)",
+          "(not (channel_free ?l))",
+          "(channel_free ?l)"
+        ]
+      }
+    },
+    "communicate_soil_data": {
+      "overall_similarity": 42.857142857142854,
+      "parameters": {
+        "similarity": 20.0,
+        "matches": 1,
+        "total": 5,
+        "unique_elements": [
+          "?y"
+        ],
+        "missing_elements": [],
+        "extra_elements": [
+          "?r - rover",
+          "?l - object",
+          "?w3 - waypoint"
+        ]
+      },
+      "preconditions": {
+        "similarity": 45.45454545454545,
+        "matches": 5,
+        "total": 11,
+        "unique_elements": [
+          "(visible ?x ?y)",
+          "(at ?r ?x)",
+          "(at_lander ?l ?y)",
+          "(channel_free ?l)",
+          "(have_soil_analysis ?r ?p)"
+        ],
+        "missing_elements": [
+          "(lander ?l)",
+          "(available ?r)",
+          "(rover ?r)",
+          "(waypoint ?y)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 60.0,
+        "matches": 3,
+        "total": 5,
+        "unique_elements": [
+          "(not (channel_free ?l))",
+          "(channel_free ?l)",
+          "(communicated_soil_data ?p)"
+        ],
+        "missing_elements": [
+          "(available ?r)",
+          "(not (available ?r))"
+        ],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "communicate_soil_data",
+        "parameters": [
+          "?r",
+          "?l",
+          "?p",
+          "?x",
+          "?y"
+        ],
+        "preconditions": [
+          "(rover ?r)",
+          "(lander ?l)",
+          "(waypoint ?p)",
+          "(waypoint ?x)",
+          "(waypoint ?y)",
+          "(at ?r ?x)",
+          "(at_lander ?l ?y)",
+          "(have_soil_analysis ?r ?p)",
+          "(visible ?x ?y)",
+          "(available ?r)",
+          "(channel_free ?l)"
+        ],
+        "effects": [
+          "(channel_free ?l)",
+          "(communicated_soil_data ?p)",
+          "(available ?r)",
+          "(not (available ?r))",
+          "(not (channel_free ?l))"
+        ]
+      },
+      "comparison_action": {
+        "name": "communicate_soil_data",
+        "parameters": [
+          "?r - rover",
+          "?l - object",
+          "?w1",
+          "?w2",
+          "?w3 - waypoint"
+        ],
+        "preconditions": [
+          "(at ?r ?w1)",
+          "(at_lander ?l ?w3)",
+          "(have_soil_analysis ?r ?w2)",
+          "(visible ?w1 ?w3)",
+          "(channel_free ?l)"
+        ],
+        "effects": [
+          "(communicated_soil_data ?w2)",
+          "(not (channel_free ?l))",
+          "(channel_free ?l)"
+        ]
+      }
+    },
+    "navigate": {
+      "overall_similarity": 50.0,
+      "parameters": {
+        "similarity": 33.33333333333333,
+        "matches": 1,
+        "total": 3,
+        "unique_elements": [
+          "?z"
+        ],
+        "missing_elements": [],
+        "extra_elements": [
+          "?r - rover",
+          "?to - waypoint"
+        ]
+      },
+      "preconditions": {
+        "similarity": 42.857142857142854,
+        "matches": 3,
+        "total": 7,
+        "unique_elements": [
+          "(can_traverse ?x ?y ?z)",
+          "(at ?x ?y)",
+          "(available ?x)"
+        ],
+        "missing_elements": [
+          "(visible ?y ?z)",
+          "(rover ?x)",
+          "(waypoint ?z)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(at ?x ?z)",
+          "(not (at ?x ?y))"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "navigate",
+        "parameters": [
+          "?x",
+          "?y",
+          "?z"
+        ],
+        "preconditions": [
+          "(rover ?x)",
+          "(waypoint ?y)",
+          "(waypoint ?z)",
+          "(can_traverse ?x ?y ?z)",
+          "(available ?x)",
+          "(at ?x ?y)",
+          "(visible ?y ?z)"
+        ],
+        "effects": [
+          "(at ?x ?z)",
+          "(not (at ?x ?y))"
+        ]
+      },
+      "comparison_action": {
+        "name": "navigate",
+        "parameters": [
+          "?r - rover",
+          "?from",
+          "?to - waypoint"
+        ],
+        "preconditions": [
+          "(at ?r ?from)",
+          "(can_traverse ?r ?from ?to)",
+          "(available ?r)"
+        ],
+        "effects": [
+          "(not (at ?r ?from))",
+          "(at ?r ?to)"
+        ]
+      }
+    },
+    "take_image": {
+      "overall_similarity": 33.33333333333333,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 5,
+        "unique_elements": [],
+        "missing_elements": [
+          "?m"
+        ],
+        "extra_elements": [
+          "?m - mode",
+          "?r - rover",
+          "?o - objective",
+          "?w - waypoint",
+          "?c - camera"
+        ]
+      },
+      "preconditions": {
+        "similarity": 54.54545454545454,
+        "matches": 6,
+        "total": 11,
+        "unique_elements": [
+          "(calibrated ?i ?r)",
+          "(on_board ?i ?r)",
+          "(supports ?i ?m)",
+          "(visible_from ?o ?p)",
+          "(at ?r ?p)",
+          "(equipped_for_imaging ?r)"
+        ],
+        "missing_elements": [
+          "(objective ?o)",
+          "(waypoint ?p)",
+          "(camera ?i)",
+          "(rover ?r)",
+          "(mode ?m)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(have_image ?r ?o ?m)",
+          "(not (calibrated ?i ?r))"
+        ],
+        "extra_elements": [
+          "have_image ?r ?o ?m)"
+        ]
+      },
+      "baseline_action": {
+        "name": "take_image",
+        "parameters": [
+          "?r",
+          "?p",
+          "?o",
+          "?i",
+          "?m"
+        ],
+        "preconditions": [
+          "(rover ?r)",
+          "(waypoint ?p)",
+          "(objective ?o)",
+          "(camera ?i)",
+          "(mode ?m)",
+          "(calibrated ?i ?r)",
+          "(on_board ?i ?r)",
+          "(equipped_for_imaging ?r)",
+          "(supports ?i ?m)",
+          "(visible_from ?o ?p)",
+          "(at ?r ?p)"
+        ],
+        "effects": [
+          "(have_image ?r ?o ?m)",
+          "(not (calibrated ?i ?r))"
+        ]
+      },
+      "comparison_action": {
+        "name": "take_image",
+        "parameters": [
+          "?r - rover",
+          "?w - waypoint",
+          "?o - objective",
+          "?c - camera",
+          "?m - mode"
+        ],
+        "preconditions": [
+          "(at ?r ?w)",
+          "(calibrated ?c ?r)",
+          "(on_board ?c ?r)",
+          "(supports ?c ?m)",
+          "(visible_from ?o ?w)",
+          "(equipped_for_imaging ?r)"
+        ],
+        "effects": [
+          "have_image ?r ?o ?m)"
+        ]
+      }
+    },
+    "calibrate": {
+      "overall_similarity": 35.714285714285715,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "?w"
+        ],
+        "extra_elements": [
+          "?c - camera",
+          "?r - rover",
+          "?o - objective",
+          "?w - waypoint"
+        ]
+      },
+      "preconditions": {
+        "similarity": 55.55555555555556,
+        "matches": 5,
+        "total": 9,
+        "unique_elements": [
+          "(calibration_target ?i ?t)",
+          "(on_board ?i ?r)",
+          "(visible_from ?t ?w)",
+          "(at ?r ?w)",
+          "(equipped_for_imaging ?r)"
+        ],
+        "missing_elements": [
+          "(objective ?t)",
+          "(rover ?r)",
+          "(waypoint ?w)",
+          "(camera ?i)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 1,
+        "unique_elements": [],
+        "missing_elements": [
+          "calibrated ?i ?r)"
+        ],
+        "extra_elements": [
+          "calibrated ?c ?r)"
+        ]
+      },
+      "baseline_action": {
+        "name": "calibrate",
+        "parameters": [
+          "?r",
+          "?i",
+          "?t",
+          "?w"
+        ],
+        "preconditions": [
+          "(rover ?r)",
+          "(camera ?i)",
+          "(objective ?t)",
+          "(waypoint ?w)",
+          "(equipped_for_imaging ?r)",
+          "(calibration_target ?i ?t)",
+          "(at ?r ?w)",
+          "(visible_from ?t ?w)",
+          "(on_board ?i ?r)"
+        ],
+        "effects": [
+          "calibrated ?i ?r)"
+        ]
+      },
+      "comparison_action": {
+        "name": "calibrate",
+        "parameters": [
+          "?r - rover",
+          "?c - camera",
+          "?o - objective",
+          "?w - waypoint"
+        ],
+        "preconditions": [
+          "(at ?r ?w)",
+          "(on_board ?c ?r)",
+          "(calibration_target ?c ?o)",
+          "(visible_from ?o ?w)",
+          "(equipped_for_imaging ?r)"
+        ],
+        "effects": [
+          "calibrated ?c ?r)"
+        ]
+      }
+    },
+    "communicate_image_data": {
+      "overall_similarity": 39.130434782608695,
+      "parameters": {
+        "similarity": 16.666666666666664,
+        "matches": 1,
+        "total": 6,
+        "unique_elements": [
+          "?y"
+        ],
+        "missing_elements": [],
+        "extra_elements": [
+          "?m - mode",
+          "?r - rover",
+          "?o - objective",
+          "?w2 - waypoint",
+          "?l - object"
+        ]
+      },
+      "preconditions": {
+        "similarity": 41.66666666666667,
+        "matches": 5,
+        "total": 12,
+        "unique_elements": [
+          "(have_image ?r ?o ?m)",
+          "(visible ?x ?y)",
+          "(at ?r ?x)",
+          "(at_lander ?l ?y)",
+          "(channel_free ?l)"
+        ],
+        "missing_elements": [
+          "(objective ?o)",
+          "(waypoint ?y)",
+          "(lander ?l)",
+          "(available ?r)",
+          "(rover ?r)",
+          "(mode ?m)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 60.0,
+        "matches": 3,
+        "total": 5,
+        "unique_elements": [
+          "(communicated_image_data ?o ?m)",
+          "(not (channel_free ?l))",
+          "(channel_free ?l)"
+        ],
+        "missing_elements": [
+          "(available ?r)",
+          "(not (available ?r))"
+        ],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "communicate_image_data",
+        "parameters": [
+          "?r",
+          "?l",
+          "?o",
+          "?m",
+          "?x",
+          "?y"
+        ],
+        "preconditions": [
+          "(rover ?r)",
+          "(lander ?l)",
+          "(objective ?o)",
+          "(mode ?m)",
+          "(waypoint ?x)",
+          "(waypoint ?y)",
+          "(at ?r ?x)",
+          "(at_lander ?l ?y)",
+          "(have_image ?r ?o ?m)",
+          "(visible ?x ?y)",
+          "(available ?r)",
+          "(channel_free ?l)"
+        ],
+        "effects": [
+          "(channel_free ?l)",
+          "(communicated_image_data ?o ?m)",
+          "(available ?r)",
+          "(not (available ?r))",
+          "(not (channel_free ?l))"
+        ]
+      },
+      "comparison_action": {
+        "name": "communicate_image_data",
+        "parameters": [
+          "?r - rover",
+          "?l - object",
+          "?o - objective",
+          "?m - mode",
+          "?w1",
+          "?w2 - waypoint"
+        ],
+        "preconditions": [
+          "(at ?r ?w1)",
+          "(at_lander ?l ?w2)",
+          "(have_image ?r ?o ?m)",
+          "(visible ?w1 ?w2)",
+          "(channel_free ?l)"
+        ],
+        "effects": [
+          "(communicated_image_data ?o ?m)",
+          "(not (channel_free ?l))",
+          "(channel_free ?l)"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:33:28.164216"
+}

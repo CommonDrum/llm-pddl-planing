@@ -1,0 +1,466 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 5,
+  "total_baseline_actions": 5,
+  "total_comparison_actions": 5,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "move": {
+      "overall_similarity": 100.0,
+      "parameters": {
+        "similarity": 100.0,
+        "matches": 3,
+        "total": 3,
+        "unique_elements": [
+          "?from",
+          "?to - location",
+          "?r - robot"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "preconditions": {
+        "similarity": 100.0,
+        "matches": 3,
+        "total": 3,
+        "unique_elements": [
+          "(at ?r ?from)",
+          "(not (occupied ?to))",
+          "(adjacent ?from ?to)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 4,
+        "total": 4,
+        "unique_elements": [
+          "(at ?r ?to)",
+          "(not (occupied ?from))",
+          "(not (at ?r ?from))",
+          "(occupied ?to)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "move",
+        "parameters": [
+          "?r - robot",
+          "?from",
+          "?to - location"
+        ],
+        "preconditions": [
+          "(adjacent ?from ?to)",
+          "(at ?r ?from)",
+          "(not (occupied ?to))"
+        ],
+        "effects": [
+          "(at ?r ?to)",
+          "(not (occupied ?from))",
+          "(occupied ?to)",
+          "(not (at ?r ?from))"
+        ]
+      },
+      "comparison_action": {
+        "name": "move",
+        "parameters": [
+          "?r - robot",
+          "?from",
+          "?to - location"
+        ],
+        "preconditions": [
+          "(at ?r ?from)",
+          "(adjacent ?from ?to)",
+          "(not (occupied ?to))"
+        ],
+        "effects": [
+          "(not (at ?r ?from))",
+          "(at ?r ?to)",
+          "(occupied ?to)",
+          "(not (occupied ?from))"
+        ]
+      }
+    },
+    "put": {
+      "overall_similarity": 73.33333333333333,
+      "parameters": {
+        "similarity": 80.0,
+        "matches": 4,
+        "total": 5,
+        "unique_elements": [
+          "?p - pile",
+          "?else - container",
+          "?k - crane",
+          "?l - location"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "preconditions": {
+        "similarity": 75.0,
+        "matches": 3,
+        "total": 4,
+        "unique_elements": [
+          "(top ?else ?p)",
+          "(belong ?k ?l)",
+          "(attached ?p ?l)"
+        ],
+        "missing_elements": [
+          "(holding ?k ?c)"
+        ],
+        "extra_elements": [
+          "(loaded ?k ?c)"
+        ]
+      },
+      "effects": {
+        "similarity": 66.66666666666666,
+        "matches": 4,
+        "total": 6,
+        "unique_elements": [
+          "(top ?c ?p)",
+          "(on ?c ?else)",
+          "(not (top ?else ?p))",
+          "(empty ?k)"
+        ],
+        "missing_elements": [
+          "(in ?c ?p)",
+          "(not (holding ?k ?c))"
+        ],
+        "extra_elements": [
+          "(not (loaded ?k ?c))"
+        ]
+      },
+      "baseline_action": {
+        "name": "put",
+        "parameters": [
+          "?k - crane",
+          "?c - container",
+          "?p - pile",
+          "?else - container",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(belong ?k ?l)",
+          "(attached ?p ?l)",
+          "(holding ?k ?c)",
+          "(top ?else ?p)"
+        ],
+        "effects": [
+          "(in ?c ?p)",
+          "(top ?c ?p)",
+          "(on ?c ?else)",
+          "(not (top ?else ?p))",
+          "(not (holding ?k ?c))",
+          "(empty ?k)"
+        ]
+      },
+      "comparison_action": {
+        "name": "put",
+        "parameters": [
+          "?k - crane",
+          "?c - container",
+          "?p - pile",
+          "?p2 - pile",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(belong ?k ?l)",
+          "(attached ?p ?l)",
+          "(loaded ?k ?c)",
+          "(top ?p2 ?p)"
+        ],
+        "effects": [
+          "(empty ?k)",
+          "(not (loaded ?k ?c))",
+          "(on ?c ?p2)",
+          "(top ?c ?p)",
+          "(not (top ?p2 ?p))"
+        ]
+      }
+    },
+    "take": {
+      "overall_similarity": 76.47058823529412,
+      "parameters": {
+        "similarity": 80.0,
+        "matches": 4,
+        "total": 5,
+        "unique_elements": [
+          "?p - pile",
+          "?else - container",
+          "?k - crane",
+          "?l - location"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "preconditions": {
+        "similarity": 100.0,
+        "matches": 6,
+        "total": 6,
+        "unique_elements": [
+          "(belong ?k ?l)",
+          "(in ?c ?p)",
+          "(attached ?p ?l)",
+          "(empty ?k)",
+          "(top ?c ?p)",
+          "(on ?c ?else)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 50.0,
+        "matches": 3,
+        "total": 6,
+        "unique_elements": [
+          "(not (top ?c ?p))",
+          "(not (empty ?k))",
+          "(not (on ?c ?else))"
+        ],
+        "missing_elements": [
+          "(top ?else ?p)",
+          "(holding ?k ?c)",
+          "(not (in ?c ?p))"
+        ],
+        "extra_elements": [
+          "(loaded ?k ?c)",
+          "(when (not (= ?p2 pallet)) (top ?p2 ?p))"
+        ]
+      },
+      "baseline_action": {
+        "name": "take",
+        "parameters": [
+          "?k - crane",
+          "?c - container",
+          "?p - pile",
+          "?else - container",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(belong ?k ?l)",
+          "(attached ?p ?l)",
+          "(empty ?k)",
+          "(in ?c ?p)",
+          "(top ?c ?p)",
+          "(on ?c ?else)"
+        ],
+        "effects": [
+          "(holding ?k ?c)",
+          "(top ?else ?p)",
+          "(not (in ?c ?p))",
+          "(not (top ?c ?p))",
+          "(not (on ?c ?else))",
+          "(not (empty ?k))"
+        ]
+      },
+      "comparison_action": {
+        "name": "take",
+        "parameters": [
+          "?k - crane",
+          "?c - container",
+          "?p - pile",
+          "?p2 - pile",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(belong ?k ?l)",
+          "(attached ?p ?l)",
+          "(in ?c ?p)",
+          "(on ?c ?p2)",
+          "(top ?c ?p)",
+          "(empty ?k)"
+        ],
+        "effects": [
+          "(not (empty ?k))",
+          "(loaded ?k ?c)",
+          "(not (on ?c ?p2))",
+          "(not (top ?c ?p))",
+          "(when (not (= ?p2 pallet)) (top ?p2 ?p))"
+        ]
+      }
+    },
+    "unload": {
+      "overall_similarity": 66.66666666666666,
+      "parameters": {
+        "similarity": 100.0,
+        "matches": 4,
+        "total": 4,
+        "unique_elements": [
+          "?k - crane",
+          "?c - container",
+          "?r - robot",
+          "?l - location"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "preconditions": {
+        "similarity": 75.0,
+        "matches": 3,
+        "total": 4,
+        "unique_elements": [
+          "(belong ?k ?l)",
+          "(at ?r ?l)",
+          "(empty ?k)"
+        ],
+        "missing_elements": [
+          "(loaded ?r ?c)"
+        ],
+        "extra_elements": [
+          "(not (unloaded ?r))"
+        ]
+      },
+      "effects": {
+        "similarity": 25.0,
+        "matches": 1,
+        "total": 4,
+        "unique_elements": [
+          "(unloaded ?r)"
+        ],
+        "missing_elements": [
+          "(holding ?k ?c)",
+          "(not (loaded ?r ?c))",
+          "(not (empty ?k))"
+        ],
+        "extra_elements": [
+          "(loaded ?k ?c)"
+        ]
+      },
+      "baseline_action": {
+        "name": "unload",
+        "parameters": [
+          "?k - crane",
+          "?c - container",
+          "?r - robot",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(belong ?k ?l)",
+          "(at ?r ?l)",
+          "(loaded ?r ?c)",
+          "(empty ?k)"
+        ],
+        "effects": [
+          "(unloaded ?r)",
+          "(holding ?k ?c)",
+          "(not (loaded ?r ?c))",
+          "(not (empty ?k))"
+        ]
+      },
+      "comparison_action": {
+        "name": "unload",
+        "parameters": [
+          "?k - crane",
+          "?c - container",
+          "?r - robot",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(belong ?k ?l)",
+          "(at ?r ?l)",
+          "(not (unloaded ?r))",
+          "(empty ?k)"
+        ],
+        "effects": [
+          "(unloaded ?r)",
+          "(loaded ?k ?c)"
+        ]
+      }
+    },
+    "load": {
+      "overall_similarity": 75.0,
+      "parameters": {
+        "similarity": 100.0,
+        "matches": 4,
+        "total": 4,
+        "unique_elements": [
+          "?k - crane",
+          "?c - container",
+          "?r - robot",
+          "?l - location"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "preconditions": {
+        "similarity": 75.0,
+        "matches": 3,
+        "total": 4,
+        "unique_elements": [
+          "(belong ?k ?l)",
+          "(at ?r ?l)",
+          "(unloaded ?r)"
+        ],
+        "missing_elements": [
+          "(holding ?k ?c)"
+        ],
+        "extra_elements": [
+          "(loaded ?k ?c)"
+        ]
+      },
+      "effects": {
+        "similarity": 50.0,
+        "matches": 2,
+        "total": 4,
+        "unique_elements": [
+          "(not (unloaded ?r))",
+          "(empty ?k)"
+        ],
+        "missing_elements": [
+          "(loaded ?r ?c)",
+          "(not (holding ?k ?c))"
+        ],
+        "extra_elements": [
+          "(not (loaded ?k ?c))"
+        ]
+      },
+      "baseline_action": {
+        "name": "load",
+        "parameters": [
+          "?k - crane",
+          "?c - container",
+          "?r - robot",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(at ?r ?l)",
+          "(belong ?k ?l)",
+          "(holding ?k ?c)",
+          "(unloaded ?r)"
+        ],
+        "effects": [
+          "(loaded ?r ?c)",
+          "(not (unloaded ?r))",
+          "(empty ?k)",
+          "(not (holding ?k ?c))"
+        ]
+      },
+      "comparison_action": {
+        "name": "load",
+        "parameters": [
+          "?k - crane",
+          "?c - container",
+          "?r - robot",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(belong ?k ?l)",
+          "(at ?r ?l)",
+          "(unloaded ?r)",
+          "(loaded ?k ?c)"
+        ],
+        "effects": [
+          "(not (unloaded ?r))",
+          "(not (loaded ?k ?c))",
+          "(empty ?k)"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:33:28.153284"
+}

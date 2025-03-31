@@ -1,0 +1,234 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 3,
+  "total_baseline_actions": 3,
+  "total_comparison_actions": 3,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "unlock": {
+      "overall_similarity": 91.66666666666666,
+      "parameters": {
+        "similarity": 75.0,
+        "matches": 3,
+        "total": 4,
+        "unique_elements": [
+          "?key - key",
+          "?lockpos - place",
+          "?shape - shape"
+        ],
+        "missing_elements": [
+          "?curpos"
+        ],
+        "extra_elements": []
+      },
+      "preconditions": {
+        "similarity": 100.0,
+        "matches": 6,
+        "total": 6,
+        "unique_elements": [
+          "(at-robot ?curpos)",
+          "(conn ?curpos ?lockpos)",
+          "(locked ?lockpos)",
+          "(lock-shape ?lockpos ?shape)",
+          "(key-shape ?key ?shape)",
+          "(carrying ?key)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(open ?lockpos)",
+          "(not (locked ?lockpos))"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "unlock",
+        "parameters": [
+          "?curpos",
+          "?lockpos - place",
+          "?key - key",
+          "?shape - shape"
+        ],
+        "preconditions": [
+          "(conn ?curpos ?lockpos)",
+          "(key-shape ?key ?shape)",
+          "(lock-shape ?lockpos ?shape)",
+          "(at-robot ?curpos)",
+          "(locked ?lockpos)",
+          "(carrying ?key)"
+        ],
+        "effects": [
+          "(open ?lockpos)",
+          "(not (locked ?lockpos))"
+        ]
+      },
+      "comparison_action": {
+        "name": "unlock",
+        "parameters": [
+          "?from - place",
+          "?to - place",
+          "?k - key",
+          "?s - shape"
+        ],
+        "preconditions": [
+          "(at-robot ?from)",
+          "(conn ?from ?to)",
+          "(locked ?to)",
+          "(lock-shape ?to ?s)",
+          "(carrying ?k)",
+          "(key-shape ?k ?s)"
+        ],
+        "effects": [
+          "(open ?to)",
+          "(not (locked ?to))"
+        ]
+      }
+    },
+    "move": {
+      "overall_similarity": 85.71428571428571,
+      "parameters": {
+        "similarity": 50.0,
+        "matches": 1,
+        "total": 2,
+        "unique_elements": [
+          "?nextpos - place"
+        ],
+        "missing_elements": [
+          "?curpos"
+        ],
+        "extra_elements": []
+      },
+      "preconditions": {
+        "similarity": 100.0,
+        "matches": 3,
+        "total": 3,
+        "unique_elements": [
+          "(open ?nextpos)",
+          "(at-robot ?curpos)",
+          "(conn ?curpos ?nextpos)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(at-robot ?nextpos)",
+          "(not (at-robot ?curpos))"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "move",
+        "parameters": [
+          "?curpos",
+          "?nextpos - place"
+        ],
+        "preconditions": [
+          "(at-robot ?curpos)",
+          "(conn ?curpos ?nextpos)",
+          "(open ?nextpos)"
+        ],
+        "effects": [
+          "(at-robot ?nextpos)",
+          "(not (at-robot ?curpos))"
+        ]
+      },
+      "comparison_action": {
+        "name": "move",
+        "parameters": [
+          "?from - place",
+          "?to - place"
+        ],
+        "preconditions": [
+          "(at-robot ?from)",
+          "(conn ?from ?to)",
+          "(open ?to)"
+        ],
+        "effects": [
+          "(not (at-robot ?from))",
+          "(at-robot ?to)"
+        ]
+      }
+    },
+    "pickup": {
+      "overall_similarity": 100.0,
+      "parameters": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "?curpos - place",
+          "?key - key"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "preconditions": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(at ?key ?curpos)",
+          "(at-robot ?curpos)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(carrying ?key)",
+          "(not (at ?key ?curpos))"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "pickup",
+        "parameters": [
+          "?curpos - place",
+          "?key - key"
+        ],
+        "preconditions": [
+          "(at-robot ?curpos)",
+          "(at ?key ?curpos)"
+        ],
+        "effects": [
+          "(carrying ?key)",
+          "(not (at ?key ?curpos))"
+        ]
+      },
+      "comparison_action": {
+        "name": "pickup",
+        "parameters": [
+          "?k - key",
+          "?p - place"
+        ],
+        "preconditions": [
+          "(at-robot ?p)",
+          "(at ?k ?p)"
+        ],
+        "effects": [
+          "(carrying ?k)",
+          "(not (at ?k ?p))"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:33:28.158469"
+}

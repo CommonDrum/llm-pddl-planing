@@ -1,6 +1,15 @@
 # LLM PDDL Planning
 
-This project uses various LLM models to generate PDDL domain files from observations and templates.
+This project uses various LLM models to generate PDDL domain files from observations and templates. It also includes tools for analyzing and comparing the generated PDDL domains against baseline domains.
+
+## Project Structure
+
+The project is organized into several components:
+
+- **PDDL Generation** (`src/`) - Core tools for generating PDDL domains using various LLM models
+- **PDDL Analysis** (`src/analysis/`) - Tools for analyzing and comparing generated PDDL domains
+- **Data** (`data/`) - Contains processed domains, generated outputs, and analysis results
+- **Scripts** - Helper scripts for running generation (`src/app.py`) and analysis (`run_analysis.py`)
 
 ## Supported Models
 
@@ -87,3 +96,30 @@ The default model is set to "DeepseekV3" in the `DomainGenerator` class. To use 
    ```
 
 2. For CLI, you can modify the default in `generation.py`
+
+## Running Analysis
+
+After generating PDDL domains, you can analyze and compare them with baseline domains using the analysis tools:
+
+```bash
+# Run the analysis script
+python3 run_analysis.py --processed data/processed --output data/output --results data/analysis/results
+
+# For help and options
+python3 run_analysis.py --help
+```
+
+You can also use the analysis module directly in your code:
+
+```python
+from src.analysis import compare_pddl_files
+
+# Compare two PDDL files
+results = compare_pddl_files(
+    'data/processed/blocks-world/block-words_p01_hyp-1_full/domain.pddl', 
+    'data/output/blocks-world/deepseekV3-v1.pddl'
+)
+
+print(f'Action coverage: {results.action_coverage:.2f}%')
+print(f'Action similarity: {results.get_summary()["avg_action_similarity"]:.2f}%')
+```
