@@ -1,0 +1,423 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 5,
+  "total_baseline_actions": 5,
+  "total_comparison_actions": 5,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "switch_on": {
+      "overall_similarity": 33.33333333333333,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?i",
+          "?s"
+        ],
+        "extra_elements": [
+          "?s - satellite",
+          "?i - instrument"
+        ]
+      },
+      "preconditions": {
+        "similarity": 50.0,
+        "matches": 2,
+        "total": 4,
+        "unique_elements": [
+          "(on_board ?i ?s)",
+          "(power_avail ?s)"
+        ],
+        "missing_elements": [
+          "(instrument ?i)",
+          "(satellite ?s)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 33.33333333333333,
+        "matches": 1,
+        "total": 3,
+        "unique_elements": [
+          "(not (power_avail ?s))"
+        ],
+        "missing_elements": [
+          "(not (calibrated ?i))",
+          "(power_on ?i)"
+        ],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "switch_on",
+        "parameters": [
+          "?i",
+          "?s"
+        ],
+        "preconditions": [
+          "(instrument ?i)",
+          "(satellite ?s)",
+          "(on_board ?i ?s)",
+          "(power_avail ?s)"
+        ],
+        "effects": [
+          "(power_on ?i)",
+          "(not (calibrated ?i))",
+          "(not (power_avail ?s))"
+        ]
+      },
+      "comparison_action": {
+        "name": "switch_on",
+        "parameters": [
+          "?i - instrument",
+          "?s - satellite"
+        ],
+        "preconditions": [
+          "(on_board ?i ?s)",
+          "(power_avail ?s)"
+        ],
+        "effects": [
+          "(not (power_avail ?s))"
+        ]
+      }
+    },
+    "turn_to": {
+      "overall_similarity": 33.33333333333333,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?d_new",
+          "?d_prev",
+          "?s"
+        ],
+        "extra_elements": [
+          "?s - satellite",
+          "?d_new - direction",
+          "?d_prev - direction"
+        ]
+      },
+      "preconditions": {
+        "similarity": 25.0,
+        "matches": 1,
+        "total": 4,
+        "unique_elements": [
+          "(pointing ?s ?d_prev)"
+        ],
+        "missing_elements": [
+          "(direction ?d_prev)",
+          "(satellite ?s)",
+          "(direction ?d_new)"
+        ],
+        "extra_elements": [
+          "(not (= ?d_new ?d_prev))"
+        ]
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(pointing ?s ?d_new)",
+          "(not (pointing ?s ?d_prev))"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "turn_to",
+        "parameters": [
+          "?s",
+          "?d_new",
+          "?d_prev"
+        ],
+        "preconditions": [
+          "(satellite ?s)",
+          "(direction ?d_new)",
+          "(direction ?d_prev)",
+          "(pointing ?s ?d_prev)"
+        ],
+        "effects": [
+          "(pointing ?s ?d_new)",
+          "(not (pointing ?s ?d_prev))"
+        ]
+      },
+      "comparison_action": {
+        "name": "turn_to",
+        "parameters": [
+          "?s - satellite",
+          "?d_new - direction",
+          "?d_prev - direction"
+        ],
+        "preconditions": [
+          "(pointing ?s ?d_prev)",
+          "(not (= ?d_new ?d_prev))"
+        ],
+        "effects": [
+          "(pointing ?s ?d_new)",
+          "(not (pointing ?s ?d_prev))"
+        ]
+      }
+    },
+    "calibrate": {
+      "overall_similarity": 27.27272727272727,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?i",
+          "?d",
+          "?s"
+        ],
+        "extra_elements": [
+          "?s - satellite",
+          "?d - direction",
+          "?i - instrument"
+        ]
+      },
+      "preconditions": {
+        "similarity": 42.857142857142854,
+        "matches": 3,
+        "total": 7,
+        "unique_elements": [
+          "(calibration_target ?i ?d)",
+          "(on_board ?i ?s)",
+          "(pointing ?s ?d)"
+        ],
+        "missing_elements": [
+          "(satellite ?s)",
+          "(instrument ?i)",
+          "(direction ?d)",
+          "(power_on ?i)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 1,
+        "unique_elements": [],
+        "missing_elements": [
+          "calibrated ?i)"
+        ],
+        "extra_elements": [
+          "(calibrated ?i)"
+        ]
+      },
+      "baseline_action": {
+        "name": "calibrate",
+        "parameters": [
+          "?s",
+          "?i",
+          "?d"
+        ],
+        "preconditions": [
+          "(satellite ?s)",
+          "(instrument ?i)",
+          "(direction ?d)",
+          "(on_board ?i ?s)",
+          "(calibration_target ?i ?d)",
+          "(pointing ?s ?d)",
+          "(power_on ?i)"
+        ],
+        "effects": [
+          "calibrated ?i)"
+        ]
+      },
+      "comparison_action": {
+        "name": "calibrate",
+        "parameters": [
+          "?s - satellite",
+          "?i - instrument",
+          "?d - direction"
+        ],
+        "preconditions": [
+          "(pointing ?s ?d)",
+          "(calibration_target ?i ?d)",
+          "(on_board ?i ?s)"
+        ],
+        "effects": [
+          "(calibrated ?i)"
+        ]
+      }
+    },
+    "switch_off": {
+      "overall_similarity": 25.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?i",
+          "?s"
+        ],
+        "extra_elements": [
+          "?s - satellite",
+          "?i - instrument"
+        ]
+      },
+      "preconditions": {
+        "similarity": 25.0,
+        "matches": 1,
+        "total": 4,
+        "unique_elements": [
+          "(on_board ?i ?s)"
+        ],
+        "missing_elements": [
+          "(instrument ?i)",
+          "(satellite ?s)",
+          "(power_on ?i)"
+        ],
+        "extra_elements": [
+          "(not (power_avail ?s))"
+        ]
+      },
+      "effects": {
+        "similarity": 50.0,
+        "matches": 1,
+        "total": 2,
+        "unique_elements": [
+          "(power_avail ?s)"
+        ],
+        "missing_elements": [
+          "(not (power_on ?i))"
+        ],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "switch_off",
+        "parameters": [
+          "?i",
+          "?s"
+        ],
+        "preconditions": [
+          "(instrument ?i)",
+          "(satellite ?s)",
+          "(on_board ?i ?s)",
+          "(power_on ?i)"
+        ],
+        "effects": [
+          "(power_avail ?s)",
+          "(not (power_on ?i))"
+        ]
+      },
+      "comparison_action": {
+        "name": "switch_off",
+        "parameters": [
+          "?i - instrument",
+          "?s - satellite"
+        ],
+        "preconditions": [
+          "(on_board ?i ?s)",
+          "(not (power_avail ?s))"
+        ],
+        "effects": [
+          "(power_avail ?s)"
+        ]
+      }
+    },
+    "take_image": {
+      "overall_similarity": 26.666666666666668,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "?i",
+          "?m",
+          "?d",
+          "?s"
+        ],
+        "extra_elements": [
+          "?s - satellite",
+          "?i - instrument",
+          "?d - direction",
+          "?m - mode"
+        ]
+      },
+      "preconditions": {
+        "similarity": 40.0,
+        "matches": 4,
+        "total": 10,
+        "unique_elements": [
+          "(calibrated ?i)",
+          "(on_board ?i ?s)",
+          "(pointing ?s ?d)",
+          "(supports ?i ?m)"
+        ],
+        "missing_elements": [
+          "(mode ?m)",
+          "(direction ?d)",
+          "(instrument ?i)",
+          "(power_on ?i)",
+          "(satellite ?s)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 1,
+        "unique_elements": [],
+        "missing_elements": [
+          "have_image ?d ?m)"
+        ],
+        "extra_elements": [
+          "(have_image ?d ?m)"
+        ]
+      },
+      "baseline_action": {
+        "name": "take_image",
+        "parameters": [
+          "?s",
+          "?d",
+          "?i",
+          "?m"
+        ],
+        "preconditions": [
+          "(satellite ?s)",
+          "(direction ?d)",
+          "(instrument ?i)",
+          "(mode ?m)",
+          "(calibrated ?i)",
+          "(on_board ?i ?s)",
+          "(supports ?i ?m)",
+          "(power_on ?i)",
+          "(pointing ?s ?d)",
+          "(power_on ?i)"
+        ],
+        "effects": [
+          "have_image ?d ?m)"
+        ]
+      },
+      "comparison_action": {
+        "name": "take_image",
+        "parameters": [
+          "?s - satellite",
+          "?d - direction",
+          "?i - instrument",
+          "?m - mode"
+        ],
+        "preconditions": [
+          "(pointing ?s ?d)",
+          "(calibrated ?i)",
+          "(on_board ?i ?s)",
+          "(supports ?i ?m)"
+        ],
+        "effects": [
+          "(have_image ?d ?m)"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:11:42.534241"
+}

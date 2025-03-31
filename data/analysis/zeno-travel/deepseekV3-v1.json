@@ -1,0 +1,496 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 5,
+  "total_baseline_actions": 5,
+  "total_comparison_actions": 5,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "fly": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 5,
+        "unique_elements": [],
+        "missing_elements": [
+          "?c2",
+          "?c1",
+          "?l2",
+          "?l1",
+          "?a"
+        ],
+        "extra_elements": [
+          "?f2 - flevel",
+          "?from - city",
+          "?to - city",
+          "?f1 - flevel",
+          "?a - aircraft"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 8,
+        "unique_elements": [],
+        "missing_elements": [
+          "(next ?l2 ?l1)",
+          "(flevel ?l1)",
+          "(city ?c1)",
+          "(fuellevel ?a ?l1)",
+          "(aircraft ?a)",
+          "(city ?c2)",
+          "(at ?a ?c1)",
+          "(flevel ?l2)"
+        ],
+        "extra_elements": [
+          "(at ?a ?from)",
+          "(next ?f2 ?f1)",
+          "(fuellevel ?a ?f1)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "(fuellevel ?a ?l2)",
+          "(not (at ?a ?c1))",
+          "(not (fuellevel ?a ?l1))",
+          "(at ?a ?c2)"
+        ],
+        "extra_elements": [
+          "(not (at ?a ?from))",
+          "(fuellevel ?a ?f2)",
+          "(not (fuellevel ?a ?f1))",
+          "(at ?a ?to)"
+        ]
+      },
+      "baseline_action": {
+        "name": "fly",
+        "parameters": [
+          "?a",
+          "?c1",
+          "?c2",
+          "?l1",
+          "?l2"
+        ],
+        "preconditions": [
+          "(aircraft ?a)",
+          "(city ?c1)",
+          "(city ?c2)",
+          "(flevel ?l1)",
+          "(flevel ?l2)",
+          "(at ?a ?c1)",
+          "(fuellevel ?a ?l1)",
+          "(next ?l2 ?l1)"
+        ],
+        "effects": [
+          "(at ?a ?c2)",
+          "(fuellevel ?a ?l2)",
+          "(not (at ?a ?c1))",
+          "(not (fuellevel ?a ?l1))"
+        ]
+      },
+      "comparison_action": {
+        "name": "fly",
+        "parameters": [
+          "?a - aircraft",
+          "?from - city",
+          "?to - city",
+          "?f1 - flevel",
+          "?f2 - flevel"
+        ],
+        "preconditions": [
+          "(at ?a ?from)",
+          "(fuellevel ?a ?f1)",
+          "(next ?f2 ?f1)"
+        ],
+        "effects": [
+          "(not (at ?a ?from))",
+          "(at ?a ?to)",
+          "(not (fuellevel ?a ?f1))",
+          "(fuellevel ?a ?f2)"
+        ]
+      }
+    },
+    "zoom": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 6,
+        "unique_elements": [],
+        "missing_elements": [
+          "?c2",
+          "?c1",
+          "?l2",
+          "?l3",
+          "?l1",
+          "?a"
+        ],
+        "extra_elements": [
+          "?f2 - flevel",
+          "?f3 - flevel",
+          "?from - city",
+          "?to - city",
+          "?f1 - flevel",
+          "?a - aircraft"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 10,
+        "unique_elements": [],
+        "missing_elements": [
+          "(next ?l2 ?l1)",
+          "(next ?l3 ?l2)",
+          "(flevel ?l1)",
+          "(city ?c1)",
+          "(fuellevel ?a ?l1)",
+          "(aircraft ?a)",
+          "(city ?c2)",
+          "(at ?a ?c1)",
+          "(flevel ?l2)",
+          "(flevel ?l3)"
+        ],
+        "extra_elements": [
+          "(at ?a ?from)",
+          "(next ?f3 ?f2)",
+          "(next ?f2 ?f1)",
+          "(fuellevel ?a ?f1)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (at ?a ?c1))",
+          "(fuellevel ?a ?l3)",
+          "(not (fuellevel ?a ?l1))",
+          "(at ?a ?c2)"
+        ],
+        "extra_elements": [
+          "(not (at ?a ?from))",
+          "(not (fuellevel ?a ?f1))",
+          "(at ?a ?to)",
+          "(fuellevel ?a ?f3)"
+        ]
+      },
+      "baseline_action": {
+        "name": "zoom",
+        "parameters": [
+          "?a",
+          "?c1",
+          "?c2",
+          "?l1",
+          "?l2",
+          "?l3"
+        ],
+        "preconditions": [
+          "(aircraft ?a)",
+          "(city ?c1)",
+          "(city ?c2)",
+          "(flevel ?l1)",
+          "(flevel ?l2)",
+          "(flevel ?l3)",
+          "(at ?a ?c1)",
+          "(fuellevel ?a ?l1)",
+          "(next ?l2 ?l1)",
+          "(next ?l3 ?l2)"
+        ],
+        "effects": [
+          "(at ?a ?c2)",
+          "(fuellevel ?a ?l3)",
+          "(not (at ?a ?c1))",
+          "(not (fuellevel ?a ?l1))"
+        ]
+      },
+      "comparison_action": {
+        "name": "zoom",
+        "parameters": [
+          "?a - aircraft",
+          "?from - city",
+          "?to - city",
+          "?f1 - flevel",
+          "?f2 - flevel",
+          "?f3 - flevel"
+        ],
+        "preconditions": [
+          "(at ?a ?from)",
+          "(fuellevel ?a ?f1)",
+          "(next ?f2 ?f1)",
+          "(next ?f3 ?f2)"
+        ],
+        "effects": [
+          "(not (at ?a ?from))",
+          "(at ?a ?to)",
+          "(not (fuellevel ?a ?f1))",
+          "(fuellevel ?a ?f3)"
+        ]
+      }
+    },
+    "refuel": {
+      "overall_similarity": 7.6923076923076925,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "?c",
+          "?l1",
+          "?l",
+          "?a"
+        ],
+        "extra_elements": [
+          "?f1 - flevel",
+          "?a - aircraft",
+          "?f2 - flevel",
+          "?c - city"
+        ]
+      },
+      "preconditions": {
+        "similarity": 14.285714285714285,
+        "matches": 1,
+        "total": 7,
+        "unique_elements": [
+          "(at ?a ?c)"
+        ],
+        "missing_elements": [
+          "(fuellevel ?a ?l)",
+          "(flevel ?l1)",
+          "(flevel ?l)",
+          "(city ?c)",
+          "(aircraft?a)",
+          "(next ?l ?l1)"
+        ],
+        "extra_elements": [
+          "(next ?f1 ?f2)",
+          "(fuellevel ?a ?f1)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (fuellevel ?a ?l))",
+          "(fuellevel ?a ?l1)"
+        ],
+        "extra_elements": [
+          "(not (fuellevel ?a ?f1))",
+          "(fuellevel ?a ?f2)"
+        ]
+      },
+      "baseline_action": {
+        "name": "refuel",
+        "parameters": [
+          "?a",
+          "?c",
+          "?l",
+          "?l1"
+        ],
+        "preconditions": [
+          "(aircraft?a)",
+          "(city ?c)",
+          "(flevel ?l)",
+          "(flevel ?l1)",
+          "(fuellevel ?a ?l)",
+          "(next ?l ?l1)",
+          "(at ?a ?c)"
+        ],
+        "effects": [
+          "(fuellevel ?a ?l1)",
+          "(not (fuellevel ?a ?l))"
+        ]
+      },
+      "comparison_action": {
+        "name": "refuel",
+        "parameters": [
+          "?a - aircraft",
+          "?c - city",
+          "?f1 - flevel",
+          "?f2 - flevel"
+        ],
+        "preconditions": [
+          "(at ?a ?c)",
+          "(fuellevel ?a ?f1)",
+          "(next ?f1 ?f2)"
+        ],
+        "effects": [
+          "(not (fuellevel ?a ?f1))",
+          "(fuellevel ?a ?f2)"
+        ]
+      }
+    },
+    "board": {
+      "overall_similarity": 40.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?c",
+          "?p",
+          "?a"
+        ],
+        "extra_elements": [
+          "?a - aircraft",
+          "?c - city",
+          "?p - person"
+        ]
+      },
+      "preconditions": {
+        "similarity": 40.0,
+        "matches": 2,
+        "total": 5,
+        "unique_elements": [
+          "(at ?a ?c)",
+          "(at ?p ?c)"
+        ],
+        "missing_elements": [
+          "(city ?c)",
+          "(person ?p)",
+          "(aircraft ?a)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(in ?p ?a)",
+          "(not (at ?p ?c))"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "board",
+        "parameters": [
+          "?p",
+          "?a",
+          "?c"
+        ],
+        "preconditions": [
+          "(person ?p)",
+          "(aircraft ?a)",
+          "(city ?c)",
+          "(at ?p ?c)",
+          "(at ?a ?c)"
+        ],
+        "effects": [
+          "(in ?p ?a)",
+          "(not (at ?p ?c))"
+        ]
+      },
+      "comparison_action": {
+        "name": "board",
+        "parameters": [
+          "?p - person",
+          "?a - aircraft",
+          "?c - city"
+        ],
+        "preconditions": [
+          "(at ?p ?c)",
+          "(at ?a ?c)"
+        ],
+        "effects": [
+          "(not (at ?p ?c))",
+          "(in ?p ?a)"
+        ]
+      }
+    },
+    "debark": {
+      "overall_similarity": 40.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?c",
+          "?p",
+          "?a"
+        ],
+        "extra_elements": [
+          "?a - aircraft",
+          "?c - city",
+          "?p - person"
+        ]
+      },
+      "preconditions": {
+        "similarity": 40.0,
+        "matches": 2,
+        "total": 5,
+        "unique_elements": [
+          "(in ?p ?a)",
+          "(at ?a ?c)"
+        ],
+        "missing_elements": [
+          "(city ?c)",
+          "(person ?p)",
+          "(aircraft ?a)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(not (in ?p ?a))",
+          "(at ?p ?c)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "debark",
+        "parameters": [
+          "?p",
+          "?a",
+          "?c"
+        ],
+        "preconditions": [
+          "(person ?p)",
+          "(aircraft ?a)",
+          "(city ?c)",
+          "(in ?p ?a)",
+          "(at ?a ?c)"
+        ],
+        "effects": [
+          "(at ?p ?c)",
+          "(not (in ?p ?a))"
+        ]
+      },
+      "comparison_action": {
+        "name": "debark",
+        "parameters": [
+          "?p - person",
+          "?a - aircraft",
+          "?c - city"
+        ],
+        "preconditions": [
+          "(in ?p ?a)",
+          "(at ?a ?c)"
+        ],
+        "effects": [
+          "(not (in ?p ?a))",
+          "(at ?p ?c)"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:08:08.610869"
+}

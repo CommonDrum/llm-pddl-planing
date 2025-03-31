@@ -1,0 +1,266 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 3,
+  "total_baseline_actions": 3,
+  "total_comparison_actions": 3,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "unlock": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "?curpos",
+          "?key - key",
+          "?shape - shape",
+          "?lockpos - place"
+        ],
+        "extra_elements": [
+          "?k - key",
+          "?from - place",
+          "?to - place",
+          "?s - shape"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 6,
+        "unique_elements": [],
+        "missing_elements": [
+          "(key-shape ?key ?shape)",
+          "(carrying ?key)",
+          "(at-robot ?curpos)",
+          "(locked ?lockpos)",
+          "(lock-shape ?lockpos ?shape)",
+          "(conn ?curpos ?lockpos)"
+        ],
+        "extra_elements": [
+          "(locked ?to)",
+          "(conn ?from ?to)",
+          "(carrying ?k)",
+          "(lock-shape ?to ?s)",
+          "(key-shape ?k ?s)",
+          "(at-robot ?from)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(open ?lockpos)",
+          "(not (locked ?lockpos))"
+        ],
+        "extra_elements": [
+          "(open ?to)",
+          "(not (locked ?to))"
+        ]
+      },
+      "baseline_action": {
+        "name": "unlock",
+        "parameters": [
+          "?curpos",
+          "?lockpos - place",
+          "?key - key",
+          "?shape - shape"
+        ],
+        "preconditions": [
+          "(conn ?curpos ?lockpos)",
+          "(key-shape ?key ?shape)",
+          "(lock-shape ?lockpos ?shape)",
+          "(at-robot ?curpos)",
+          "(locked ?lockpos)",
+          "(carrying ?key)"
+        ],
+        "effects": [
+          "(open ?lockpos)",
+          "(not (locked ?lockpos))"
+        ]
+      },
+      "comparison_action": {
+        "name": "unlock",
+        "parameters": [
+          "?from - place",
+          "?to - place",
+          "?k - key",
+          "?s - shape"
+        ],
+        "preconditions": [
+          "(at-robot ?from)",
+          "(conn ?from ?to)",
+          "(locked ?to)",
+          "(lock-shape ?to ?s)",
+          "(carrying ?k)",
+          "(key-shape ?k ?s)"
+        ],
+        "effects": [
+          "(open ?to)",
+          "(not (locked ?to))"
+        ]
+      }
+    },
+    "move": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?curpos",
+          "?nextpos - place"
+        ],
+        "extra_elements": [
+          "?from - place",
+          "?to - place"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "(open ?nextpos)",
+          "(conn ?curpos ?nextpos)",
+          "(at-robot ?curpos)"
+        ],
+        "extra_elements": [
+          "(at-robot ?from)",
+          "(conn ?from ?to)",
+          "(open ?to)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (at-robot ?curpos))",
+          "(at-robot ?nextpos)"
+        ],
+        "extra_elements": [
+          "(not (at-robot ?from))",
+          "(at-robot ?to)"
+        ]
+      },
+      "baseline_action": {
+        "name": "move",
+        "parameters": [
+          "?curpos",
+          "?nextpos - place"
+        ],
+        "preconditions": [
+          "(at-robot ?curpos)",
+          "(conn ?curpos ?nextpos)",
+          "(open ?nextpos)"
+        ],
+        "effects": [
+          "(at-robot ?nextpos)",
+          "(not (at-robot ?curpos))"
+        ]
+      },
+      "comparison_action": {
+        "name": "move",
+        "parameters": [
+          "?from - place",
+          "?to - place"
+        ],
+        "preconditions": [
+          "(at-robot ?from)",
+          "(conn ?from ?to)",
+          "(open ?to)"
+        ],
+        "effects": [
+          "(not (at-robot ?from))",
+          "(at-robot ?to)"
+        ]
+      }
+    },
+    "pickup": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?key - key",
+          "?curpos - place"
+        ],
+        "extra_elements": [
+          "?k - key",
+          "?p - place"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(at ?key ?curpos)",
+          "(at-robot ?curpos)"
+        ],
+        "extra_elements": [
+          "(at ?k ?p)",
+          "(at-robot ?p)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (at ?key ?curpos))",
+          "(carrying ?key)"
+        ],
+        "extra_elements": [
+          "(not (at ?k ?p))",
+          "(carrying ?k)"
+        ]
+      },
+      "baseline_action": {
+        "name": "pickup",
+        "parameters": [
+          "?curpos - place",
+          "?key - key"
+        ],
+        "preconditions": [
+          "(at-robot ?curpos)",
+          "(at ?key ?curpos)"
+        ],
+        "effects": [
+          "(carrying ?key)",
+          "(not (at ?key ?curpos))"
+        ]
+      },
+      "comparison_action": {
+        "name": "pickup",
+        "parameters": [
+          "?k - key",
+          "?p - place"
+        ],
+        "preconditions": [
+          "(at-robot ?p)",
+          "(at ?k ?p)"
+        ],
+        "effects": [
+          "(carrying ?k)",
+          "(not (at ?k ?p))"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:11:42.531159"
+}

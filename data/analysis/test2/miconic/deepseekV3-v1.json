@@ -1,0 +1,326 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 4,
+  "total_baseline_actions": 4,
+  "total_comparison_actions": 4,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "down": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?f1",
+          "?f2"
+        ],
+        "extra_elements": [
+          "?to - floor",
+          "?from - floor"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "(floor ?f2)",
+          "(floor ?f1)",
+          "(above ?f2 ?f1)",
+          "(lift-at ?f1)"
+        ],
+        "extra_elements": [
+          "(lift-at ?from)",
+          "(above ?to ?from)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (lift-at ?f1))",
+          "(lift-at ?f2)"
+        ],
+        "extra_elements": [
+          "(not (lift-at ?from))",
+          "(lift-at ?to)"
+        ]
+      },
+      "baseline_action": {
+        "name": "down",
+        "parameters": [
+          "?f1",
+          "?f2"
+        ],
+        "preconditions": [
+          "(floor ?f1)",
+          "(floor ?f2)",
+          "(lift-at ?f1)",
+          "(above ?f2 ?f1)"
+        ],
+        "effects": [
+          "(lift-at ?f2)",
+          "(not (lift-at ?f1))"
+        ]
+      },
+      "comparison_action": {
+        "name": "down",
+        "parameters": [
+          "?from - floor",
+          "?to - floor"
+        ],
+        "preconditions": [
+          "(lift-at ?from)",
+          "(above ?to ?from)"
+        ],
+        "effects": [
+          "(not (lift-at ?from))",
+          "(lift-at ?to)"
+        ]
+      }
+    },
+    "board": {
+      "overall_similarity": 42.857142857142854,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?f",
+          "?p"
+        ],
+        "extra_elements": [
+          "?f - floor",
+          "?p - passenger"
+        ]
+      },
+      "preconditions": {
+        "similarity": 75.0,
+        "matches": 3,
+        "total": 4,
+        "unique_elements": [
+          "(passenger ?p)",
+          "(origin ?p ?f)",
+          "(lift-at ?f)"
+        ],
+        "missing_elements": [
+          "(floor ?f)"
+        ],
+        "extra_elements": [
+          "(not (boarded ?p))"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 1,
+        "unique_elements": [],
+        "missing_elements": [
+          "boarded ?p)"
+        ],
+        "extra_elements": [
+          "(boarded ?p)"
+        ]
+      },
+      "baseline_action": {
+        "name": "board",
+        "parameters": [
+          "?f",
+          "?p"
+        ],
+        "preconditions": [
+          "(floor ?f)",
+          "(passenger ?p)",
+          "(lift-at ?f)",
+          "(origin ?p ?f)"
+        ],
+        "effects": [
+          "boarded ?p)"
+        ]
+      },
+      "comparison_action": {
+        "name": "board",
+        "parameters": [
+          "?p - passenger",
+          "?f - floor"
+        ],
+        "preconditions": [
+          "(passenger ?p)",
+          "(lift-at ?f)",
+          "(origin ?p ?f)",
+          "(not (boarded ?p))"
+        ],
+        "effects": [
+          "(boarded ?p)"
+        ]
+      }
+    },
+    "up": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?f1",
+          "?f2"
+        ],
+        "extra_elements": [
+          "?to - floor",
+          "?from - floor"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "(floor ?f2)",
+          "(above ?f1 ?f2)",
+          "(floor ?f1)",
+          "(lift-at ?f1)"
+        ],
+        "extra_elements": [
+          "(lift-at ?from)",
+          "(above ?from ?to)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (lift-at ?f1))",
+          "(lift-at ?f2)"
+        ],
+        "extra_elements": [
+          "(not (lift-at ?from))",
+          "(lift-at ?to)"
+        ]
+      },
+      "baseline_action": {
+        "name": "up",
+        "parameters": [
+          "?f1",
+          "?f2"
+        ],
+        "preconditions": [
+          "(floor ?f1)",
+          "(floor ?f2)",
+          "(lift-at ?f1)",
+          "(above ?f1 ?f2)"
+        ],
+        "effects": [
+          "(lift-at ?f2)",
+          "(not (lift-at ?f1))"
+        ]
+      },
+      "comparison_action": {
+        "name": "up",
+        "parameters": [
+          "?from - floor",
+          "?to - floor"
+        ],
+        "preconditions": [
+          "(lift-at ?from)",
+          "(above ?from ?to)"
+        ],
+        "effects": [
+          "(not (lift-at ?from))",
+          "(lift-at ?to)"
+        ]
+      }
+    },
+    "depart": {
+      "overall_similarity": 55.55555555555556,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "?f",
+          "?p"
+        ],
+        "extra_elements": [
+          "?f - floor",
+          "?p - passenger"
+        ]
+      },
+      "preconditions": {
+        "similarity": 80.0,
+        "matches": 4,
+        "total": 5,
+        "unique_elements": [
+          "(passenger ?p)",
+          "(lift-at ?f)",
+          "(boarded ?p)",
+          "(destin ?p ?f)"
+        ],
+        "missing_elements": [
+          "(floor ?f)"
+        ],
+        "extra_elements": []
+      },
+      "effects": {
+        "similarity": 50.0,
+        "matches": 1,
+        "total": 2,
+        "unique_elements": [
+          "(not (boarded ?p))"
+        ],
+        "missing_elements": [
+          "(served ?p)"
+        ],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "depart",
+        "parameters": [
+          "?f",
+          "?p"
+        ],
+        "preconditions": [
+          "(floor ?f)",
+          "(passenger ?p)",
+          "(lift-at ?f)",
+          "(destin ?p ?f)",
+          "(boarded ?p)"
+        ],
+        "effects": [
+          "(not (boarded ?p))",
+          "(served ?p)"
+        ]
+      },
+      "comparison_action": {
+        "name": "depart",
+        "parameters": [
+          "?p - passenger",
+          "?f - floor"
+        ],
+        "preconditions": [
+          "(passenger ?p)",
+          "(lift-at ?f)",
+          "(destin ?p ?f)",
+          "(boarded ?p)"
+        ],
+        "effects": [
+          "(not (boarded ?p))"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:11:42.540461"
+}

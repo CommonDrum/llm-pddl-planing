@@ -1,0 +1,495 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 6,
+  "total_baseline_actions": 6,
+  "total_comparison_actions": 6,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "LOAD-TRUCK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?pkg - package",
+          "?truck - truck",
+          "?loc - place"
+        ],
+        "extra_elements": [
+          "?t - truck",
+          "?p - package",
+          "?l - location"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(at ?truck ?loc)",
+          "(at ?pkg ?loc)"
+        ],
+        "extra_elements": [
+          "(at ?t ?l)",
+          "(at ?p ?l)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(in ?pkg ?truck)",
+          "(not (at ?pkg ?loc))"
+        ],
+        "extra_elements": [
+          "(in-truck ?p ?t)",
+          "(not (at ?p ?l))"
+        ]
+      },
+      "baseline_action": {
+        "name": "LOAD-TRUCK",
+        "parameters": [
+          "?pkg - package",
+          "?truck - truck",
+          "?loc - place"
+        ],
+        "preconditions": [
+          "(at ?truck ?loc)",
+          "(at ?pkg ?loc)"
+        ],
+        "effects": [
+          "(not (at ?pkg ?loc))",
+          "(in ?pkg ?truck)"
+        ]
+      },
+      "comparison_action": {
+        "name": "LOAD-TRUCK",
+        "parameters": [
+          "?p - package",
+          "?t - truck",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(at ?t ?l)",
+          "(at ?p ?l)"
+        ],
+        "effects": [
+          "(not (at ?p ?l))",
+          "(in-truck ?p ?t)"
+        ]
+      }
+    },
+    "UNLOAD-AIRPLANE": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?pkg - package",
+          "?loc - place",
+          "?airplane - airplane"
+        ],
+        "extra_elements": [
+          "?p - package",
+          "?apt - airport",
+          "?a - airplane"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(at ?airplane ?loc)",
+          "(in ?pkg ?airplane)"
+        ],
+        "extra_elements": [
+          "(at ?a ?apt)",
+          "(in-airplane ?p ?a)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (in ?pkg ?airplane))",
+          "(at ?pkg ?loc)"
+        ],
+        "extra_elements": [
+          "(not (in-airplane ?p ?a))",
+          "(at ?p ?apt)"
+        ]
+      },
+      "baseline_action": {
+        "name": "UNLOAD-AIRPLANE",
+        "parameters": [
+          "?pkg - package",
+          "?airplane - airplane",
+          "?loc - place"
+        ],
+        "preconditions": [
+          "(in ?pkg ?airplane)",
+          "(at ?airplane ?loc)"
+        ],
+        "effects": [
+          "(not (in ?pkg ?airplane))",
+          "(at ?pkg ?loc)"
+        ]
+      },
+      "comparison_action": {
+        "name": "UNLOAD-AIRPLANE",
+        "parameters": [
+          "?p - package",
+          "?a - airplane",
+          "?apt - airport"
+        ],
+        "preconditions": [
+          "(in-airplane ?p ?a)",
+          "(at ?a ?apt)"
+        ],
+        "effects": [
+          "(not (in-airplane ?p ?a))",
+          "(at ?p ?apt)"
+        ]
+      }
+    },
+    "UNLOAD-TRUCK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?pkg - package",
+          "?truck - truck",
+          "?loc - place"
+        ],
+        "extra_elements": [
+          "?t - truck",
+          "?p - package",
+          "?l - location"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(in ?pkg ?truck)",
+          "(at ?truck ?loc)"
+        ],
+        "extra_elements": [
+          "(in-truck ?p ?t)",
+          "(at ?t ?l)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (in ?pkg ?truck))",
+          "(at ?pkg ?loc)"
+        ],
+        "extra_elements": [
+          "(not (in-truck ?p ?t))",
+          "(at ?p ?l)"
+        ]
+      },
+      "baseline_action": {
+        "name": "UNLOAD-TRUCK",
+        "parameters": [
+          "?pkg - package",
+          "?truck - truck",
+          "?loc - place"
+        ],
+        "preconditions": [
+          "(at ?truck ?loc)",
+          "(in ?pkg ?truck)"
+        ],
+        "effects": [
+          "(not (in ?pkg ?truck))",
+          "(at ?pkg ?loc)"
+        ]
+      },
+      "comparison_action": {
+        "name": "UNLOAD-TRUCK",
+        "parameters": [
+          "?p - package",
+          "?t - truck",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(in-truck ?p ?t)",
+          "(at ?t ?l)"
+        ],
+        "effects": [
+          "(not (in-truck ?p ?t))",
+          "(at ?p ?l)"
+        ]
+      }
+    },
+    "FLY-AIRPLANE": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?loc_from - airport",
+          "?loc_to - airport",
+          "?airplane - airplane"
+        ],
+        "extra_elements": [
+          "?a - airplane",
+          "?from - airport",
+          "?to - airport"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (= ?loc_from ?loc_to))",
+          "(at ?airplane ?loc_from)"
+        ],
+        "extra_elements": [
+          "at ?a ?from"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(at ?airplane ?loc_to)",
+          "(not (at ?airplane ?loc_from))"
+        ],
+        "extra_elements": [
+          "(not (at ?a ?from))",
+          "(at ?a ?to)"
+        ]
+      },
+      "baseline_action": {
+        "name": "FLY-AIRPLANE",
+        "parameters": [
+          "?airplane - airplane",
+          "?loc_from - airport",
+          "?loc_to - airport"
+        ],
+        "preconditions": [
+          "(not (= ?loc_from ?loc_to))",
+          "(at ?airplane ?loc_from)"
+        ],
+        "effects": [
+          "(not (at ?airplane ?loc_from))",
+          "(at ?airplane ?loc_to)"
+        ]
+      },
+      "comparison_action": {
+        "name": "FLY-AIRPLANE",
+        "parameters": [
+          "?a - airplane",
+          "?from - airport",
+          "?to - airport"
+        ],
+        "preconditions": [
+          "at ?a ?from"
+        ],
+        "effects": [
+          "(not (at ?a ?from))",
+          "(at ?a ?to)"
+        ]
+      }
+    },
+    "LOAD-AIRPLANE": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?pkg - package",
+          "?loc - place",
+          "?airplane - airplane"
+        ],
+        "extra_elements": [
+          "?p - package",
+          "?apt - airport",
+          "?a - airplane"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(at ?airplane ?loc)",
+          "(at ?pkg ?loc)"
+        ],
+        "extra_elements": [
+          "(at ?a ?apt)",
+          "(at ?p ?apt)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (at ?pkg ?loc))",
+          "(in ?pkg ?airplane)"
+        ],
+        "extra_elements": [
+          "(not (at ?p ?apt))",
+          "(in-airplane ?p ?a)"
+        ]
+      },
+      "baseline_action": {
+        "name": "LOAD-AIRPLANE",
+        "parameters": [
+          "?pkg - package",
+          "?airplane - airplane",
+          "?loc - place"
+        ],
+        "preconditions": [
+          "(at ?pkg ?loc)",
+          "(at ?airplane ?loc)"
+        ],
+        "effects": [
+          "(not (at ?pkg ?loc))",
+          "(in ?pkg ?airplane)"
+        ]
+      },
+      "comparison_action": {
+        "name": "LOAD-AIRPLANE",
+        "parameters": [
+          "?p - package",
+          "?a - airplane",
+          "?apt - airport"
+        ],
+        "preconditions": [
+          "(at ?a ?apt)",
+          "(at ?p ?apt)"
+        ],
+        "effects": [
+          "(not (at ?p ?apt))",
+          "(in-airplane ?p ?a)"
+        ]
+      }
+    },
+    "DRIVE-TRUCK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "?loc_to - place",
+          "?city - city",
+          "?truck - truck",
+          "?loc_from - place"
+        ],
+        "extra_elements": [
+          "?t - truck",
+          "?c - city",
+          "?to - location",
+          "?from - location"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (= ?loc_from ?loc_to))",
+          "(at ?truck ?loc_from)",
+          "(in-city ?loc_to ?city)",
+          "(in-city ?loc_from ?city)"
+        ],
+        "extra_elements": [
+          "(at ?t ?from)",
+          "(in-city ?to ?c)",
+          "(in-city ?from ?c)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(at ?truck ?loc_to)",
+          "(not (at ?truck ?loc_from))"
+        ],
+        "extra_elements": [
+          "(not (at ?t ?from))",
+          "(at ?t ?to)"
+        ]
+      },
+      "baseline_action": {
+        "name": "DRIVE-TRUCK",
+        "parameters": [
+          "?truck - truck",
+          "?loc_from - place",
+          "?loc_to - place",
+          "?city - city"
+        ],
+        "preconditions": [
+          "(not (= ?loc_from ?loc_to))",
+          "(at ?truck ?loc_from)",
+          "(in-city ?loc_from ?city)",
+          "(in-city ?loc_to ?city)"
+        ],
+        "effects": [
+          "(not (at ?truck ?loc_from))",
+          "(at ?truck ?loc_to)"
+        ]
+      },
+      "comparison_action": {
+        "name": "DRIVE-TRUCK",
+        "parameters": [
+          "?t - truck",
+          "?from - location",
+          "?to - location",
+          "?c - city"
+        ],
+        "preconditions": [
+          "(at ?t ?from)",
+          "(in-city ?from ?c)",
+          "(in-city ?to ?c)"
+        ],
+        "effects": [
+          "(not (at ?t ?from))",
+          "(at ?t ?to)"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:11:42.538711"
+}

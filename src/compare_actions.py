@@ -161,7 +161,9 @@ def extract_actions(filepath: str) -> List[Dict]:
             # Match parameters including type information if present
             param_matches = re.finditer(r'\?[\w-]+(?:\s+-\s+[\w-]+)?', params_text)
             for param in param_matches:
-                parameters.append(param.group(0).strip())
+                # Store the original parameter with its type information
+                original_param = param.group(0).strip()
+                parameters.append(original_param)
         
         # Extract preconditions
         preconditions = []
@@ -252,24 +254,127 @@ def normalize_element(element: str) -> str:
         element: The element string to normalize
         
     Returns:
-        Normalized string (lowercase)
+        Normalized string with consistent casing and formatting
     """
-    return element.lower()
+    # Convert to lowercase for case-insensitive comparison
+    normalized = element.lower()
+    
+    # Additional normalization can be added here:
+    # - Remove extra whitespace
+    # - Standardize syntax for common predicates/functions
+    # - Handle other variations (could be expanded in the future)
+    
+    # Preserve the structure but normalize the keywords and identifiers
+    normalized = re.sub(r'\bAND\b|\band\b', 'and', normalized)  # normalize 'and' keyword
+    normalized = re.sub(r'\bOR\b|\bor\b', 'or', normalized)  # normalize 'or' keyword
+    normalized = re.sub(r'\bNOT\b|\bnot\b', 'not', normalized)  # normalize 'not' keyword
+    
+    return normalized.strip()
 
-def calculate_similarity(baseline_elements: List[str], comparison_elements: List[str]) -> ElementComparison:
+def normalize_predicate(predicate: str, abstract_vars: bool = False) -> str:
     """
-    Calculate similarity between two lists of elements, ignoring case.
+    Normalize a PDDL predicate for more comprehensive comparison.
+    
+    Args:
+        predicate: The predicate string to normalize
+        abstract_vars: Whether to abstract away variable names (replacing with positional markers)
+        
+    Returns:
+        Normalized predicate string with consistent formatting
+    """
+    # First apply basic normalization (lowercase, etc.)
+    normalized = normalize_element(predicate)
+    
+    # Remove extra spaces between elements inside predicates
+    # E.g., "(at  ?x  ?y)" -> "(at ?x ?y)"
+    if normalized.startswith('(') and normalized.endswith(')'):
+        parts = normalized[1:-1].split()
+        if parts:
+            predicate_name = parts[0]
+            args = parts[1:] if len(parts) > 1 else []
+            
+            # If abstracting variables, replace variable names with position markers
+            if abstract_vars:
+                new_args = []
+                for i, arg in enumerate(args):
+                    if arg.startswith('?'):
+                        # Extract type if present
+                        type_match = re.match(r'\?[\w-]+(?:\s+-\s+([\w-]+))?', arg)
+                        if type_match and type_match.group(1):
+                            new_args.append(f"?var{i} - {type_match.group(1)}")
+                        else:
+                            new_args.append(f"?var{i}")
+                    else:
+                        new_args.append(arg)
+                args = new_args
+            
+            normalized = f"({predicate_name} {' '.join(args)})"
+    
+    # Special handling for common predicate patterns
+    # e.g., "(not (predicate ...))" formatting
+    not_pattern = r'^\(not\s+\((.*?)\)\)$'
+    if re.match(not_pattern, normalized):
+        inner_pred = re.match(not_pattern, normalized).group(1)
+        inner_normalized = normalize_predicate(f"({inner_pred})", abstract_vars)
+        normalized = f"(not {inner_normalized})"
+    
+    return normalized
+
+
+def normalize_parameter(param: str) -> str:
+    """
+    Normalize a PDDL parameter for comparison, preserving type information.
+    
+    Args:
+        param: The parameter string to normalize (e.g., "?x - block", "?truck")
+        
+    Returns:
+        Normalized parameter with standardized format
+    """
+    # Convert to lowercase
+    normalized = param.lower()
+    
+    # Extract variable name and type
+    type_match = re.match(r'\?([\w-]+)(?:\s+-\s+([\w-]+))?', normalized)
+    if type_match:
+        var_name = type_match.group(1)
+        var_type = type_match.group(2)
+        
+        # Keep only the type information for comparison
+        if var_type:
+            return f"? - {var_type}"
+        else:
+            return "?"
+    
+    return normalized
+
+
+def calculate_similarity(baseline_elements: List[str], comparison_elements: List[str], 
+                         element_type: str = "parameter") -> ElementComparison:
+    """
+    Calculate similarity between two lists of elements, with enhanced case and format insensitivity.
     
     Args:
         baseline_elements: List of elements from the baseline
         comparison_elements: List of elements to compare against the baseline
+        element_type: Type of element being compared ('parameter', 'precondition', or 'effect')
         
     Returns:
         ElementComparison object with similarity metrics
     """
-    # Convert all elements to lowercase for case-insensitive comparison
-    normalized_baseline = [normalize_element(elem) for elem in baseline_elements]
-    normalized_comparison = [normalize_element(elem) for elem in comparison_elements]
+    # Apply appropriate normalization based on element type
+    if element_type == 'parameter':
+        # For parameters, focus on type matching rather than variable names
+        normalized_baseline = [normalize_parameter(elem) for elem in baseline_elements]
+        normalized_comparison = [normalize_parameter(elem) for elem in comparison_elements]
+    elif element_type in ['precondition', 'effect']:
+        # For preconditions and effects, use more comprehensive normalization
+        normalized_baseline = [normalize_predicate(elem, abstract_vars=True) for elem in baseline_elements]
+        normalized_comparison = [normalize_predicate(elem, abstract_vars=True) for elem in comparison_elements]
+    else:
+        # Default normalization
+        normalized_baseline = [normalize_element(elem) for elem in baseline_elements]
+        normalized_comparison = [normalize_element(elem) for elem in comparison_elements]
     
     # Create sets for comparison
     baseline_set = set(normalized_baseline)
@@ -285,8 +390,25 @@ def calculate_similarity(baseline_elements: List[str], comparison_elements: List
         similarity = (len(matching_elements) / len(baseline_elements)) * 100
     
     # Map original elements to their normalized form for better reporting
-    baseline_map = {normalize_element(e): e for e in baseline_elements}
-    comparison_map = {normalize_element(e): e for e in comparison_elements}
+    baseline_map = {}
+    for i, e in enumerate(baseline_elements):
+        if element_type == 'parameter':
+            normalized = normalize_parameter(e)
+        elif element_type in ['precondition', 'effect']:
+            normalized = normalize_predicate(e, abstract_vars=True)
+        else:
+            normalized = normalize_element(e)
+        baseline_map[normalized] = e
+    
+    comparison_map = {}
+    for i, e in enumerate(comparison_elements):
+        if element_type == 'parameter':
+            normalized = normalize_parameter(e)
+        elif element_type in ['precondition', 'effect']:
+            normalized = normalize_predicate(e, abstract_vars=True)
+        else:
+            normalized = normalize_element(e)
+        comparison_map[normalized] = e
     
     # Get original elements for matches, missing, and extra
     unique_elements = [baseline_map.get(e, e) for e in matching_elements]
@@ -316,11 +438,11 @@ def compare_actions(baseline_actions: List[Dict], comparison_actions: List[Dict]
     Returns:
         ComparisonResults object with structured comparison data
     """
-    # Create a mapping of action names to actions for easier lookup
-    baseline_map = {action['name']: action for action in baseline_actions}
-    comparison_map = {action['name']: action for action in comparison_actions}
+    # Create a mapping of action names to actions for easier lookup (case-insensitive)
+    baseline_map = {action['name'].lower(): action for action in baseline_actions}
+    comparison_map = {action['name'].lower(): action for action in comparison_actions}
     
-    # Calculate overall action coverage
+    # Calculate overall action coverage (case-insensitive)
     baseline_action_names = set(baseline_map.keys())
     comparison_action_names = set(comparison_map.keys())
     matching_action_names = baseline_action_names.intersection(comparison_action_names)
@@ -333,22 +455,28 @@ def compare_actions(baseline_actions: List[Dict], comparison_actions: List[Dict]
         baseline_action = baseline_map[action_name]
         comparison_action = comparison_map[action_name]
         
+        # Use the original action name from baseline for reporting
+        original_name = baseline_action['name']
+        
         # Compare parameters
         param_comparison = calculate_similarity(
             baseline_action['parameters'],
-            comparison_action['parameters']
+            comparison_action['parameters'],
+            element_type='parameter'
         )
         
         # Compare preconditions
         precond_comparison = calculate_similarity(
             baseline_action['preconditions'],
-            comparison_action['preconditions']
+            comparison_action['preconditions'],
+            element_type='precondition'
         )
         
         # Compare effects
         effect_comparison = calculate_similarity(
             baseline_action['effects'],
-            comparison_action['effects']
+            comparison_action['effects'],
+            element_type='effect'
         )
         
         # Calculate overall action similarity
@@ -357,7 +485,7 @@ def compare_actions(baseline_actions: List[Dict], comparison_actions: List[Dict]
         
         action_similarity = (total_matches / total_elements) * 100 if total_elements else 100
         
-        action_details[action_name] = ActionComparison(
+        action_details[original_name] = ActionComparison(
             overall_similarity=action_similarity,
             parameters=param_comparison,
             preconditions=precond_comparison,
@@ -366,9 +494,19 @@ def compare_actions(baseline_actions: List[Dict], comparison_actions: List[Dict]
             comparison_action=comparison_action
         )
     
-    # Calculate missing and extra actions
-    missing_actions = list(baseline_action_names.difference(comparison_action_names))
-    extra_actions = list(comparison_action_names.difference(baseline_action_names))
+    # Calculate missing and extra actions (preserving original case)
+    missing_action_keys = baseline_action_names.difference(comparison_action_names)
+    extra_action_keys = comparison_action_names.difference(baseline_action_names)
+    
+    # Get original cased names for missing actions
+    missing_actions = []
+    for action_key in missing_action_keys:
+        missing_actions.append(baseline_map[action_key]['name'])
+    
+    # Get original cased names for extra actions
+    extra_actions = []
+    for action_key in extra_action_keys:
+        extra_actions.append(comparison_map[action_key]['name'])
     
     return ComparisonResults(
         action_coverage=action_coverage,

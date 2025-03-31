@@ -1,0 +1,164 @@
+{
+  "action_coverage": 9.523809523809524,
+  "matching_actions": 2,
+  "total_baseline_actions": 21,
+  "total_comparison_actions": 2,
+  "missing_actions": [
+    "ACTIVITY-Leave-For-Work",
+    "ACTIVITY-Make-Salad",
+    "ACTIVITY-Make-Cheese-Sandwich",
+    "ACTIVITY-Drink-Juice",
+    "ACTIVITY-Make-Cereals",
+    "ACTIVITY-Boil-Water",
+    "ACTIVITY-Go-To-Bed",
+    "ACTIVITY-Watch-Movie",
+    "ACTIVITY-Make-Buttered-Toast",
+    "ACTIVITY-Pack-Lunch",
+    "ACTIVITY-Make-Peanut-Butter-Sandwich",
+    "ACTIVITY-Make-Toast",
+    "ACTIVITY-Tend-Plants",
+    "ACTIVITY-Make-Coffee",
+    "ACTIVITY-Make-Breakfast",
+    "ACTIVITY-Wipe-Counter",
+    "ACTIVITY-Make-Dinner",
+    "ACTIVITY-Take-Medicine",
+    "ACTIVITY-Make-Tea"
+  ],
+  "extra_actions": [],
+  "action_details": {
+    "USE": {
+      "overall_similarity": 25.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 1,
+        "unique_elements": [],
+        "missing_elements": [
+          "?obj - useable"
+        ],
+        "extra_elements": [
+          "?i - item"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 1,
+        "unique_elements": [],
+        "missing_elements": [
+          "(dummy)"
+        ],
+        "extra_elements": [
+          "not (taken ?i)"
+        ]
+      },
+      "effects": {
+        "similarity": 50.0,
+        "matches": 1,
+        "total": 2,
+        "unique_elements": [
+          "(increase (total-cost) 1)"
+        ],
+        "missing_elements": [
+          "(used ?obj)"
+        ],
+        "extra_elements": [
+          "(taken ?i)"
+        ]
+      },
+      "baseline_action": {
+        "name": "USE",
+        "parameters": [
+          "?obj - useable"
+        ],
+        "preconditions": [
+          "(dummy)"
+        ],
+        "effects": [
+          "(used ?obj)",
+          "(increase (total-cost) 1)"
+        ]
+      },
+      "comparison_action": {
+        "name": "use",
+        "parameters": [
+          "?i - item"
+        ],
+        "preconditions": [
+          "not (taken ?i)"
+        ],
+        "effects": [
+          "(taken ?i)",
+          "(increase (total-cost) 1)"
+        ]
+      }
+    },
+    "TAKE": {
+      "overall_similarity": 50.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 1,
+        "unique_elements": [],
+        "missing_elements": [
+          "?obj - object"
+        ],
+        "extra_elements": [
+          "?i - item"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 1,
+        "unique_elements": [],
+        "missing_elements": [
+          "(dummy)"
+        ],
+        "extra_elements": [
+          "not (taken ?i)"
+        ]
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(increase (total-cost) 1)",
+          "(taken ?obj)"
+        ],
+        "missing_elements": [],
+        "extra_elements": []
+      },
+      "baseline_action": {
+        "name": "TAKE",
+        "parameters": [
+          "?obj - object"
+        ],
+        "preconditions": [
+          "(dummy)"
+        ],
+        "effects": [
+          "(taken ?obj)",
+          "(increase (total-cost) 1)"
+        ]
+      },
+      "comparison_action": {
+        "name": "take",
+        "parameters": [
+          "?i - item"
+        ],
+        "preconditions": [
+          "not (taken ?i)"
+        ],
+        "effects": [
+          "(taken ?i)",
+          "(increase (total-cost) 1)"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:13:06.255135"
+}

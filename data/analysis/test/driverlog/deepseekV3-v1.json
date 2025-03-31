@@ -1,0 +1,551 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 6,
+  "total_baseline_actions": 6,
+  "total_comparison_actions": 6,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "DRIVE-TRUCK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 4,
+        "unique_elements": [],
+        "missing_elements": [
+          "?loc-to",
+          "?driver",
+          "?loc-from",
+          "?truck"
+        ],
+        "extra_elements": [
+          "?from - location",
+          "?to - location",
+          "?t - truck",
+          "?d - driver"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 7,
+        "unique_elements": [],
+        "missing_elements": [
+          "(at ?truck ?loc-from)",
+          "(TRUCK ?truck)",
+          "(LOCATION ?loc-from)",
+          "(DRIVER ?driver)",
+          "(link ?loc-from ?loc-to)",
+          "(driving ?driver ?truck)",
+          "(LOCATION ?loc-to)"
+        ],
+        "extra_elements": [
+          "(at ?t ?from)",
+          "(DRIVER ?d)",
+          "(TRUCK ?t)",
+          "(link ?from ?to)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (at ?truck ?loc-from))",
+          "(at ?truck ?loc-to)"
+        ],
+        "extra_elements": [
+          "(at ?t ?to)",
+          "(not (at ?t ?from))"
+        ]
+      },
+      "baseline_action": {
+        "name": "DRIVE-TRUCK",
+        "parameters": [
+          "?truck",
+          "?loc-from",
+          "?loc-to",
+          "?driver"
+        ],
+        "preconditions": [
+          "(TRUCK ?truck)",
+          "(LOCATION ?loc-from)",
+          "(LOCATION ?loc-to)",
+          "(DRIVER ?driver)",
+          "(at ?truck ?loc-from)",
+          "(driving ?driver ?truck)",
+          "(link ?loc-from ?loc-to)"
+        ],
+        "effects": [
+          "(not (at ?truck ?loc-from))",
+          "(at ?truck ?loc-to)"
+        ]
+      },
+      "comparison_action": {
+        "name": "drive-truck",
+        "parameters": [
+          "?t - truck",
+          "?from - location",
+          "?to - location",
+          "?d - driver"
+        ],
+        "preconditions": [
+          "(at ?t ?from)",
+          "(link ?from ?to)",
+          "(DRIVER ?d)",
+          "(TRUCK ?t)"
+        ],
+        "effects": [
+          "(not (at ?t ?from))",
+          "(at ?t ?to)"
+        ]
+      }
+    },
+    "DISEMBARK-TRUCK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?driver",
+          "?truck",
+          "?loc"
+        ],
+        "extra_elements": [
+          "?d - driver",
+          "?l - location",
+          "?t - truck"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 5,
+        "unique_elements": [],
+        "missing_elements": [
+          "(TRUCK ?truck)",
+          "(at ?truck ?loc)",
+          "(DRIVER ?driver)",
+          "(LOCATION ?loc)",
+          "(driving ?driver ?truck)"
+        ],
+        "extra_elements": [
+          "(TRUCK ?t)",
+          "(at ?t ?l)",
+          "(DRIVER ?d)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (driving ?driver ?truck))",
+          "(empty ?truck)",
+          "(at ?driver ?loc)"
+        ],
+        "extra_elements": [
+          "(at ?d ?l)"
+        ]
+      },
+      "baseline_action": {
+        "name": "DISEMBARK-TRUCK",
+        "parameters": [
+          "?driver",
+          "?truck",
+          "?loc"
+        ],
+        "preconditions": [
+          "(DRIVER ?driver)",
+          "(TRUCK ?truck)",
+          "(LOCATION ?loc)",
+          "(at ?truck ?loc)",
+          "(driving ?driver ?truck)"
+        ],
+        "effects": [
+          "(not (driving ?driver ?truck))",
+          "(at ?driver ?loc)",
+          "(empty ?truck)"
+        ]
+      },
+      "comparison_action": {
+        "name": "disembark-truck",
+        "parameters": [
+          "?d - driver",
+          "?t - truck",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(DRIVER ?d)",
+          "(TRUCK ?t)",
+          "(at ?t ?l)"
+        ],
+        "effects": [
+          "(at ?d ?l)"
+        ]
+      }
+    },
+    "UNLOAD-TRUCK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?loc",
+          "?truck",
+          "?obj"
+        ],
+        "extra_elements": [
+          "?l - location",
+          "?p - obj",
+          "?t - truck"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 5,
+        "unique_elements": [],
+        "missing_elements": [
+          "(OBJ ?obj)",
+          "(TRUCK ?truck)",
+          "(at ?truck ?loc)",
+          "(LOCATION ?loc)",
+          "(in ?obj ?truck)"
+        ],
+        "extra_elements": [
+          "(TRUCK ?t)",
+          "(not (empty ?t))",
+          "(at ?t ?l)",
+          "(OBJ ?p)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(at ?obj ?loc)",
+          "(not (in ?obj ?truck))"
+        ],
+        "extra_elements": [
+          "(empty ?t)",
+          "(at ?p ?l)"
+        ]
+      },
+      "baseline_action": {
+        "name": "UNLOAD-TRUCK",
+        "parameters": [
+          "?obj",
+          "?truck",
+          "?loc"
+        ],
+        "preconditions": [
+          "(OBJ ?obj)",
+          "(TRUCK ?truck)",
+          "(LOCATION ?loc)",
+          "(at ?truck ?loc)",
+          "(in ?obj ?truck)"
+        ],
+        "effects": [
+          "(not (in ?obj ?truck))",
+          "(at ?obj ?loc)"
+        ]
+      },
+      "comparison_action": {
+        "name": "unload-truck",
+        "parameters": [
+          "?p - obj",
+          "?t - truck",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(OBJ ?p)",
+          "(TRUCK ?t)",
+          "(at ?t ?l)",
+          "(not (empty ?t))"
+        ],
+        "effects": [
+          "(at ?p ?l)",
+          "(empty ?t)"
+        ]
+      }
+    },
+    "WALK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?loc-to",
+          "?driver",
+          "?loc-from"
+        ],
+        "extra_elements": [
+          "?from - location",
+          "?to - location",
+          "?d - driver"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 5,
+        "unique_elements": [],
+        "missing_elements": [
+          "(path ?loc-from ?loc-to)",
+          "(at ?driver ?loc-from)",
+          "(LOCATION ?loc-from)",
+          "(DRIVER ?driver)",
+          "(LOCATION ?loc-to)"
+        ],
+        "extra_elements": [
+          "(path ?from ?to)",
+          "(at ?d ?from)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (at ?driver ?loc-from))",
+          "(at ?driver ?loc-to)"
+        ],
+        "extra_elements": [
+          "(not (at ?d ?from))",
+          "(at ?d ?to)"
+        ]
+      },
+      "baseline_action": {
+        "name": "WALK",
+        "parameters": [
+          "?driver",
+          "?loc-from",
+          "?loc-to"
+        ],
+        "preconditions": [
+          "(DRIVER ?driver)",
+          "(LOCATION ?loc-from)",
+          "(LOCATION ?loc-to)",
+          "(at ?driver ?loc-from)",
+          "(path ?loc-from ?loc-to)"
+        ],
+        "effects": [
+          "(not (at ?driver ?loc-from))",
+          "(at ?driver ?loc-to)"
+        ]
+      },
+      "comparison_action": {
+        "name": "walk",
+        "parameters": [
+          "?d - driver",
+          "?from - location",
+          "?to - location"
+        ],
+        "preconditions": [
+          "(at ?d ?from)",
+          "(path ?from ?to)"
+        ],
+        "effects": [
+          "(not (at ?d ?from))",
+          "(at ?d ?to)"
+        ]
+      }
+    },
+    "LOAD-TRUCK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?loc",
+          "?truck",
+          "?obj"
+        ],
+        "extra_elements": [
+          "?l - location",
+          "?p - obj",
+          "?t - truck"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 5,
+        "unique_elements": [],
+        "missing_elements": [
+          "(OBJ ?obj)",
+          "(TRUCK ?truck)",
+          "(at ?truck ?loc)",
+          "(LOCATION ?loc)",
+          "(at ?obj ?loc)"
+        ],
+        "extra_elements": [
+          "(at ?t ?l)",
+          "(TRUCK ?t)",
+          "(OBJ ?p)",
+          "(at ?p ?l)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 2,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (at ?obj ?loc))",
+          "(in ?obj ?truck)"
+        ],
+        "extra_elements": [
+          "(not (at ?p ?l))",
+          "(not (empty ?t))"
+        ]
+      },
+      "baseline_action": {
+        "name": "LOAD-TRUCK",
+        "parameters": [
+          "?obj",
+          "?truck",
+          "?loc"
+        ],
+        "preconditions": [
+          "(OBJ ?obj)",
+          "(TRUCK ?truck)",
+          "(LOCATION ?loc)",
+          "(at ?truck ?loc)",
+          "(at ?obj ?loc)"
+        ],
+        "effects": [
+          "(not (at ?obj ?loc))",
+          "(in ?obj ?truck)"
+        ]
+      },
+      "comparison_action": {
+        "name": "load-truck",
+        "parameters": [
+          "?p - obj",
+          "?t - truck",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(at ?p ?l)",
+          "(at ?t ?l)",
+          "(OBJ ?p)",
+          "(TRUCK ?t)"
+        ],
+        "effects": [
+          "(not (at ?p ?l))",
+          "(not (empty ?t))"
+        ]
+      }
+    },
+    "BOARD-TRUCK": {
+      "overall_similarity": 0.0,
+      "parameters": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "?driver",
+          "?truck",
+          "?loc"
+        ],
+        "extra_elements": [
+          "?d - driver",
+          "?l - location",
+          "?t - truck"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 6,
+        "unique_elements": [],
+        "missing_elements": [
+          "(empty ?truck)",
+          "(at ?driver ?loc)",
+          "(TRUCK ?truck)",
+          "(at ?truck ?loc)",
+          "(LOCATION ?loc)",
+          "(DRIVER ?driver)"
+        ],
+        "extra_elements": [
+          "(at ?d ?l)",
+          "(at ?t ?l)",
+          "(TRUCK ?t)",
+          "(DRIVER ?d)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 3,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (at ?driver ?loc))",
+          "(not (empty ?truck))",
+          "(driving ?driver ?truck)"
+        ],
+        "extra_elements": [
+          "(not (at ?d ?l))"
+        ]
+      },
+      "baseline_action": {
+        "name": "BOARD-TRUCK",
+        "parameters": [
+          "?driver",
+          "?truck",
+          "?loc"
+        ],
+        "preconditions": [
+          "(DRIVER ?driver)",
+          "(TRUCK ?truck)",
+          "(LOCATION ?loc)",
+          "(at ?truck ?loc)",
+          "(at ?driver ?loc)",
+          "(empty ?truck)"
+        ],
+        "effects": [
+          "(not (at ?driver ?loc))",
+          "(driving ?driver ?truck)",
+          "(not (empty ?truck))"
+        ]
+      },
+      "comparison_action": {
+        "name": "board-truck",
+        "parameters": [
+          "?d - driver",
+          "?t - truck",
+          "?l - location"
+        ],
+        "preconditions": [
+          "(at ?d ?l)",
+          "(at ?t ?l)",
+          "(DRIVER ?d)",
+          "(TRUCK ?t)"
+        ],
+        "effects": [
+          "(not (at ?d ?l))"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:07:18.035883"
+}

@@ -1,0 +1,212 @@
+{
+  "action_coverage": 100.0,
+  "matching_actions": 2,
+  "total_baseline_actions": 2,
+  "total_comparison_actions": 2,
+  "missing_actions": [],
+  "extra_actions": [],
+  "action_details": {
+    "push": {
+      "overall_similarity": 6.25,
+      "parameters": {
+        "similarity": 20.0,
+        "matches": 1,
+        "total": 5,
+        "unique_elements": [
+          "?b - BOX"
+        ],
+        "missing_elements": [
+          "?bloc - LOC",
+          "?rloc - LOC",
+          "?floc - LOC",
+          "?dir - DIR"
+        ],
+        "extra_elements": [
+          "?from",
+          "?robot",
+          "?to - LOC",
+          "?d - DIR"
+        ]
+      },
+      "preconditions": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 5,
+        "unique_elements": [],
+        "missing_elements": [
+          "(adjacent ?bloc ?floc ?dir)",
+          "(at ?b ?bloc)",
+          "(clear ?floc)",
+          "(adjacent ?rloc ?bloc ?dir)",
+          "(at-robot ?rloc)"
+        ],
+        "extra_elements": [
+          "(adjacent ?robot ?from ?d)",
+          "(at ?b ?from)",
+          "(at-robot ?robot)",
+          "(clear ?to)",
+          "(adjacent ?from ?to ?d)"
+        ]
+      },
+      "effects": {
+        "similarity": 0.0,
+        "matches": 0,
+        "total": 6,
+        "unique_elements": [],
+        "missing_elements": [
+          "(not (clear ?floc))",
+          "(not (at-robot ?rloc))",
+          "(at ?b ?floc)",
+          "(at-robot ?bloc)",
+          "(clear ?bloc)",
+          "(not (at ?b ?bloc))"
+        ],
+        "extra_elements": [
+          "(at-robot ?from)",
+          "(clear ?robot)",
+          "(not (at-robot ?robot))",
+          "(not (clear ?to))",
+          "(not (at ?b ?from))",
+          "(at ?b ?to)"
+        ]
+      },
+      "baseline_action": {
+        "name": "push",
+        "parameters": [
+          "?rloc - LOC",
+          "?bloc - LOC",
+          "?floc - LOC",
+          "?dir - DIR",
+          "?b - BOX"
+        ],
+        "preconditions": [
+          "(at-robot ?rloc)",
+          "(at ?b ?bloc)",
+          "(clear ?floc)",
+          "(adjacent ?rloc ?bloc ?dir)",
+          "(adjacent ?bloc ?floc ?dir)"
+        ],
+        "effects": [
+          "(at-robot ?bloc)",
+          "(at ?b ?floc)",
+          "(clear ?bloc)",
+          "(not (at-robot ?rloc))",
+          "(not (at ?b ?bloc))",
+          "(not (clear ?floc))"
+        ]
+      },
+      "comparison_action": {
+        "name": "push",
+        "parameters": [
+          "?robot",
+          "?from",
+          "?to - LOC",
+          "?d - DIR",
+          "?b - BOX"
+        ],
+        "preconditions": [
+          "(at-robot ?robot)",
+          "(adjacent ?robot ?from ?d)",
+          "(adjacent ?from ?to ?d)",
+          "(at ?b ?from)",
+          "(clear ?to)"
+        ],
+        "effects": [
+          "(not (at-robot ?robot))",
+          "(at-robot ?from)",
+          "(not (at ?b ?from))",
+          "(at ?b ?to)",
+          "(clear ?robot)",
+          "(not (clear ?to))"
+        ]
+      }
+    },
+    "move": {
+      "overall_similarity": 62.5,
+      "parameters": {
+        "similarity": 33.33333333333333,
+        "matches": 1,
+        "total": 3,
+        "unique_elements": [
+          "?to - LOC"
+        ],
+        "missing_elements": [
+          "?dir - DIR",
+          "?from - LOC"
+        ],
+        "extra_elements": [
+          "?d - DIR",
+          "?from"
+        ]
+      },
+      "preconditions": {
+        "similarity": 66.66666666666666,
+        "matches": 2,
+        "total": 3,
+        "unique_elements": [
+          "(clear ?to)",
+          "(at-robot ?from)"
+        ],
+        "missing_elements": [
+          "(adjacent ?from ?to ?dir)"
+        ],
+        "extra_elements": [
+          "(adjacent ?from ?to ?d)"
+        ]
+      },
+      "effects": {
+        "similarity": 100.0,
+        "matches": 2,
+        "total": 2,
+        "unique_elements": [
+          "(at-robot ?to)",
+          "(not (at-robot ?from))"
+        ],
+        "missing_elements": [],
+        "extra_elements": [
+          "(clear ?from)",
+          "(not (clear ?to))"
+        ]
+      },
+      "baseline_action": {
+        "name": "move",
+        "parameters": [
+          "?from - LOC",
+          "?to - LOC",
+          "?dir - DIR"
+        ],
+        "preconditions": [
+          "(clear ?to)",
+          "(at-robot ?from)",
+          "(adjacent ?from ?to ?dir)"
+        ],
+        "effects": [
+          "(at-robot ?to)",
+          "(not (at-robot ?from))"
+        ]
+      },
+      "comparison_action": {
+        "name": "move",
+        "parameters": [
+          "?from",
+          "?to - LOC",
+          "?d - DIR"
+        ],
+        "preconditions": [
+          "(at-robot ?from)",
+          "(adjacent ?from ?to ?d)",
+          "(clear ?to)"
+        ],
+        "effects": [
+          "(not (at-robot ?from))",
+          "(at-robot ?to)",
+          "(clear ?from)",
+          "(not (clear ?to))"
+        ]
+      }
+    }
+  },
+  "baseline_file": "domain.pddl",
+  "comparison_file": "deepseekV3-v1.pddl",
+  "timestamp": "2025-03-31T12:07:18.049343"
+}
