@@ -1,13 +1,13 @@
 (define (domain zenotravel)
 (:requirements :strips)
 (:predicates
-	(at ?var1 ?c)
+	(at ?x ?c)
 	(in ?p ?a)
 	(next ?l1 ?l2)
 	(aircraft ?p)
-	(person ?var1)
-	(city ?var1)
-	(flevel ?var1)
+	(person ?x)
+	(city ?x)
+	(flevel ?x)
 	(fuellevel ?a ?l)
 )
 (:action board

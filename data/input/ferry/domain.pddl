@@ -1,11 +1,11 @@
 (define (domain ferry)
-   (:predicates (not-eq ?var1 ?var2)
+   (:predicates (not-eq ?x ?y)
 		(car ?c)
 		(location ?l)
 		(at-ferry ?l)
 		(at ?c ?l)
 		(empty-ferry)
-		(predicate1 ?c))
+		(on ?c))
 
    (:action sail
        :parameters  (?from ?to)
@@ -19,14 +19,14 @@
        :parameters (?car ?loc)
        :precondition  (and  (car ?car) (location ?loc)
 			    (at ?car ?loc) (at-ferry ?loc) (empty-ferry))
-       :effect (and (predicate1 ?car)
+       :effect (and (on ?car)
 		    (not (at ?car ?loc)) 
 		    (not (empty-ferry))))
 
    (:action debark
        :parameters  (?car  ?loc)
        :precondition  (and  (car ?car) (location ?loc)
-			    (predicate1 ?car) (at-ferry ?loc))
+			    (on ?car) (at-ferry ?loc))
        :effect (and (at ?car ?loc)
 		    (empty-ferry)
-		    (not (predicate1 ?car)))))
+		    (not (on ?car)))))
