@@ -1,0 +1,11 @@
+(define (domain blocks)
+  (:requirements :strips :typing :equality)
+  (:types type1)
+  (:predicates 
+    (predicate1 ?var1 ?var2 - type1)
+    (ontable ?var1 - type1)
+    (predicate2 ?var1 - type1)
+    (handempty)
+    (holding ?var1 - type1)
+  )
+)
