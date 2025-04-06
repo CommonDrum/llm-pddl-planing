@@ -27,7 +27,7 @@
   )
   (:action CLEAN
     :parameters (?h - host)
-    :precondition (or (break-into ?h) (modify-files ?h) (gain-root ?h))
+    :precondition (or (break-into ?h) (modify-files ?h) (gain-root ?h) (download-files ?h))
     :effect (clean ?h)
   )
   (:action GAIN-ROOT

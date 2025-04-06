@@ -1,35 +1,32 @@
+```pddl
 (define (domain blocks)
-  (:requirements :strips :typing :equality)
+  (:requirements :strips :typing)
   (:types block)
   (:predicates 
-    (on ?x ?y - block)
-    (ontable ?x - block)
-    (clear ?x - block)
-    (handempty)
-    (holding ?x - block)
+    (HANDEMPTY)
+    (CLEAR ?x - block)
+    (ON ?x ?y - block)
+    (ONTABLE ?x - block)
   )
-
   (:action pick-up
     :parameters (?x - block)
-    :precondition (and (clear ?x) (ontable ?x) (handempty))
-    :effect (and (not (ontable ?x)) (not (clear ?x)) (not (handempty)) (holding ?x))
+    :precondition (and (ONTABLE ?x) (CLEAR ?x) (HANDEMPTY))
+    :effect (and (not (ONTABLE ?x)) (not (CLEAR ?x)) (not (HANDEMPTY)))
   )
-
   (:action put-down
     :parameters (?x - block)
-    :precondition (holding ?x)
-    :effect (and (not (holding ?x)) (clear ?x) (handempty) (ontable ?x))
+    :precondition (and (not (HANDEMPTY)))
+    :effect (and (ONTABLE ?x) (CLEAR ?x) (HANDEMPTY))
   )
-
   (:action stack
     :parameters (?x ?y - block)
-    :precondition (and (holding ?x) (clear ?y) (not (= ?x ?y)))
-    :effect (and (not (holding ?x)) (not (clear ?y)) (clear ?x) (handempty) (on ?x ?y))
+    :precondition (and (not (HANDEMPTY) (CLEAR ?y))
+    :effect (and (ON ?x ?y) (not (CLEAR ?y)) (CLEAR ?x) (HANDEMPTY))
   )
-
   (:action unstack
     :parameters (?x ?y - block)
-    :precondition (and (on ?x ?y) (clear ?x) (handempty) (not (= ?x ?y)))
-    :effect (and (holding ?x) (clear ?y) (not (clear ?x)) (not (handempty)) (not (on ?x ?y)))
+    :precondition (and (ON ?x ?y) (CLEAR ?x) (HANDEMPTY))
+    :effect (and (not (ON ?x ?y)) (CLEAR ?y) (not (CLEAR ?x)) (not (HANDEMPTY)))
   )
 )
+```
