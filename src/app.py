@@ -1,10 +1,10 @@
 from generation import *
-from file_management import *
+from core import *
 import os
 import sys
 from pathlib import Path
 
-PROCESSED_DIR = "data/processed"
+PROCESSED_DIR = "data/input"
 OUTPUT_DIR = "data/output"
 
 generator = DomainGenerator()

@@ -23,12 +23,12 @@
   )
   (:action board
     :parameters (?p - passenger ?f - floor)
-    :precondition (and (passenger ?p) (lift-at ?f) (origin ?p ?f) (not (boarded ?p)))
+    :precondition (and (lift-at ?f) (origin ?p ?f) (not (boarded ?p)))
     :effect (and (boarded ?p))
   )
   (:action depart
     :parameters (?p - passenger ?f - floor)
-    :precondition (and (passenger ?p) (lift-at ?f) (destin ?p ?f) (boarded ?p))
+    :precondition (and (lift-at ?f) (destin ?p ?f) (boarded ?p))
     :effect (and (not (boarded ?p)))
   )
 )

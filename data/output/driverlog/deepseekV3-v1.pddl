@@ -15,33 +15,76 @@
   )
   (:action walk
     :parameters (?d - driver ?from - location ?to - location)
-    :precondition (and (at ?d ?from) (path ?from ?to))
-    :effect (and (not (at ?d ?from)) (at ?d ?to))
+    :precondition (and
+      (at ?d ?from)
+      (path ?from ?to)
+    )
+    :effect (and
+      (not (at ?d ?from))
+      (at ?d ?to)
+    )
   )
   (:action board-truck
     :parameters (?d - driver ?t - truck ?l - location)
-    :precondition (and (at ?d ?l) (at ?t ?l) (DRIVER ?d) (TRUCK ?t))
-    :effect (and (not (at ?d ?l))
+    :precondition (and
+      (at ?d ?l)
+      (at ?t ?l)
+      (DRIVER ?d)
+      (TRUCK ?t)
+    )
+    :effect (and
+      (not (at ?d ?l))
+    )
   )
   (:action disembark-truck
     :parameters (?d - driver ?t - truck ?l - location)
-    :precondition (and (DRIVER ?d) (TRUCK ?t) (at ?t ?l))
-    :effect (and (at ?d ?l))
+    :precondition (and
+      (at ?t ?l)
+      (DRIVER ?d)
+      (TRUCK ?t)
+    )
+    :effect (and
+      (at ?d ?l)
+    )
   )
   (:action drive-truck
     :parameters (?t - truck ?from - location ?to - location ?d - driver)
-    :precondition (and (at ?t ?from) (link ?from ?to) (DRIVER ?d) (TRUCK ?t))
-    :effect (and (not (at ?t ?from)) (at ?t ?to))
+    :precondition (and
+      (at ?t ?from)
+      (link ?from ?to)
+      (DRIVER ?d)
+      (TRUCK ?t)
+    )
+    :effect (and
+      (not (at ?t ?from))
+      (at ?t ?to)
+    )
   )
   (:action load-truck
-    :parameters (?p - obj ?t - truck ?l - location)
-    :precondition (and (at ?p ?l) (at ?t ?l) (OBJ ?p) (TRUCK ?t))
-    :effect (and (not (at ?p ?l)) (not (empty ?t)))
+    :parameters (?o - obj ?t - truck ?l - location)
+    :precondition (and
+      (at ?o ?l)
+      (at ?t ?l)
+      (OBJ ?o)
+      (TRUCK ?t)
+    )
+    :effect (and
+      (not (at ?o ?l))
+      (not (empty ?t))
+    )
   )
   (:action unload-truck
-    :parameters (?p - obj ?t - truck ?l - location)
-    :precondition (and (OBJ ?p) (TRUCK ?t) (at ?t ?l) (not (empty ?t)))
-    :effect (and (at ?p ?l) (empty ?t))
+    :parameters (?o - obj ?t - truck ?l - location)
+    :precondition (and
+      (at ?t ?l)
+      (OBJ ?o)
+      (TRUCK ?t)
+      (not (empty ?t))
+    )
+    :effect (and
+      (at ?o ?l)
+      (empty ?t)
+    )
   )
 )
 ```

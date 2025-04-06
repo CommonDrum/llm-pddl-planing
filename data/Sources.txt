@@ -1,1 +1,0 @@
-https://github.com/pucrs-automated-planning/goal-plan-recognition-dataset/tree/master

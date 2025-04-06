@@ -10,21 +10,23 @@
   )
   (:action pick-up
     :parameters (?x - block)
-    :precondition (and (HANDEMPTY) (CLEAR ?x) (ONTABLE ?x))
-    :effect (and (not (HANDEMPTY)) (not (CLEAR ?x)) (not (ONTABLE ?x)))
+    :precondition (and (ONTABLE ?x) (CLEAR ?x) (HANDEMPTY))
+    :effect (and (not (ONTABLE ?x)) (not (CLEAR ?x)) (not (HANDEMPTY)))
   )
   (:action put-down
     :parameters (?x - block)
     :precondition (and (not (HANDEMPTY)))
-    :effect (and (HANDEMPTY) (CLEAR ?x) (ONTABLE ?x))
+    :effect (and (ONTABLE ?x) (CLEAR ?x) (HANDEMPTY))
   )
   (:action stack
     :parameters (?x ?y - block)
-    :precondition (and (not (HANDEMPTY))
-    :effect (and (HANDEMPTY) (ON ?x ?y) (CLEAR ?x) (not (CLEAR ?y)))
+    :precondition (and (not (HANDEMPTY) (CLEAR ?y))
+    :effect (and (ON ?x ?y) (not (CLEAR ?y)) (CLEAR ?x) (HANDEMPTY))
+  )
   (:action unstack
     :parameters (?x ?y - block)
-    :precondition (and (HANDEMPTY) (ON ?x ?y) (CLEAR ?x))
-    :effect (and (not (HANDEMPTY)) (not (ON ?x ?y)) (CLEAR ?y)))
+    :precondition (and (ON ?x ?y) (CLEAR ?x) (HANDEMPTY))
+    :effect (and (not (ON ?x ?y)) (CLEAR ?y) (not (CLEAR ?x)) (not (HANDEMPTY)))
+  )
 )
 ```
