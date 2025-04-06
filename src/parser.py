@@ -1,4 +1,3 @@
-# I hate classes lets go with functional approach.
 import re
 from typing import Dict, List
 import os
