@@ -133,31 +133,3 @@ def deanonymize_domain(anonymized_file: str, output_file: str, mapping_file: str
     with open(output_file, 'w') as file:
         file.write(deanonymized_content)
 
-def process_domain(original_domain: str, domain_name: str, generated_domain: str = None) -> Tuple[str, str]:
-    """
-    Process a domain by anonymizing it, then de-anonymizing the generated domain if provided
-    
-    Args:
-        original_domain: Path to the original domain file
-        domain_name: Name identifier for the domain (used in filenames)
-        generated_domain: Path to the generated domain file (if available)
-        
-    Returns:
-        Tuple of (anonymized_path, deanonymized_path)
-    """
-    # Create output directories
-    output_dir = os.path.join("data", "output", domain_name)
-    os.makedirs(output_dir, exist_ok=True)
-    
-    # Anonymize original domain
-    anonymized_path = os.path.join(output_dir, f"anonymized-{domain_name}.pddl")
-    mapping_path = os.path.join(output_dir, f"mapping-{domain_name}.json")
-    anonymize_domain(original_domain, anonymized_path, mapping_path)
-    
-    # De-anonymize generated domain if provided
-    deanonymized_path = None
-    if generated_domain:
-        deanonymized_path = os.path.join(output_dir, f"deanonymized-{domain_name}.pddl")
-        deanonymize_domain(generated_domain, deanonymized_path, mapping_path)
-    
-    return anonymized_path, deanonymized_path
