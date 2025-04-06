@@ -1,1 +1,0 @@
-; Domain file for depots
