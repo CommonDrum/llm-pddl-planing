@@ -4,6 +4,8 @@
     "DIR": "type2",
     "BOX": "type3"
   },
+
+  Objects might be better to skip here
   "predicates": {
     "at-robot": "predicate1",
     "at": "predicate2",

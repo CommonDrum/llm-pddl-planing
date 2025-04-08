@@ -6,6 +6,24 @@
     "crane": "type4",
     "container": "type5"
   },
+  "objects": {
+    "r1": "object1",
+    "l1": "object2",
+    "l2": "object3",
+    "k1": "object4",
+    "k2": "object5",
+    "p1": "object6",
+    "q1": "object7",
+    "p2": "object8",
+    "q2": "object9",
+    "ca": "object10",
+    "cb": "object11",
+    "cc": "object12",
+    "cd": "object13",
+    "ce": "object14",
+    "cf": "object15",
+    "pallet": "object16"
+  },
   "predicates": {
     "adjacent": "predicate1",
     "attached": "predicate2",

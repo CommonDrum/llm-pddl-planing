@@ -11,6 +11,24 @@
     "pallet": "type9",
     "crate": "type10"
   },
+  "objects": {
+    "depot0": "object1",
+    "distributor0": "object2",
+    "truck0": "object3",
+    "truck1": "object4",
+    "pallet0": "object5",
+    "pallet1": "object6",
+    "crate0": "object7",
+    "crate1": "object8",
+    "crate2": "object9",
+    "crate3": "object10",
+    "crate4": "object11",
+    "crate5": "object12",
+    "crate6": "object13",
+    "crate7": "object14",
+    "hoist0": "object15",
+    "hoist1": "object16"
+  },
   "predicates": {
     "at": "predicate1",
     "on": "predicate2",

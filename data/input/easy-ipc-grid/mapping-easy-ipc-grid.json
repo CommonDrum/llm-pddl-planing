@@ -4,6 +4,18 @@
     "shape": "type2",
     "key": "type3"
   },
+  "objects": {
+    "place_0_0": "object1",
+    "place_0_1": "object2",
+    "place_0_2": "object3",
+    "place_9_9": "object100",
+    "key_0": "object101",
+    "key_1": "object102",
+    "key_15": "object116",
+    "shape_0": "object117",
+    "shape_1": "object118",
+    "shape_15": "object132"
+  },
   "predicates": {
     "conn": "predicate1",
     "key-shape": "predicate2",
@@ -29,11 +41,6 @@
     "?lockpos": "var7",
     "?key": "var8",
     "?shape": "var9",
-    "?shape": "var5",
-    "?r": "var6",
-    "?curpos": "var7",
-    "?y": "var8",
-    "?x": "var9",
-    "?lockpos": "var10"
+    "?nextpos": "var10"
   }
 }

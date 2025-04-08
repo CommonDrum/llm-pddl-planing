@@ -3,6 +3,22 @@
     "car": "type1",
     "location": "type2"
   },
+  "objects": {
+    "l0": "object1",
+    "l1": "object2",
+    "l2": "object3",
+    "c0": "object4",
+    "c1": "object5",
+    "c2": "object6",
+    "c3": "object7",
+    "c4": "object8",
+    "c5": "object9",
+    "c6": "object10",
+    "c7": "object11",
+    "c8": "object12",
+    "c9": "object13",
+    "c10": "object14"
+  },
   "predicates": {
     "not-eq": "predicate1",
     "car": "predicate2",

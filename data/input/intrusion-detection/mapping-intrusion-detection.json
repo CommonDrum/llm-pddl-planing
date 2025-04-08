@@ -2,6 +2,18 @@
   "types": {
     "host": "type1"
   },
+  "objects": {
+    "perseus": "object1",
+    "cassiopea": "object2",
+    "andromeda": "object3",
+    "sagittarius": "object4",
+    "scorpio": "object5",
+    "virgo": "object6",
+    "aries": "object7",
+    "leo": "object8",
+    "libra": "object9",
+    "taurus": "object10"
+  },
   "predicates": {
     "recon-performed": "predicate1",
     "broke-into": "predicate2",

@@ -5,6 +5,26 @@
     "city": "type3",
     "flevel": "type4"
   },
+  "objects": {
+    "plane1": "object1",
+    "plane2": "object2",
+    "person1": "object3",
+    "person2": "object4",
+    "person3": "object5",
+    "person4": "object6",
+    "person5": "object7",
+    "city0": "object8",
+    "city1": "object9",
+    "city2": "object10",
+    "city3": "object11",
+    "fl0": "object12",
+    "fl1": "object13",
+    "fl2": "object14",
+    "fl3": "object15",
+    "fl4": "object16",
+    "fl5": "object17",
+    "fl6": "object18"
+  },
   "predicates": {
     "at": "predicate1",
     "in": "predicate2",

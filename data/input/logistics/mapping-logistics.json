@@ -11,6 +11,27 @@
     "airport": "type9",
     "location": "type10"
   },
+  "objects": {
+    "apn1": "object1",
+    "apt1": "object2",
+    "apt2": "object3",
+    "pos21": "object4",
+    "pos22": "object5",
+    "pos23": "object6",
+    "pos11": "object7",
+    "pos12": "object8",
+    "pos13": "object9",
+    "cit2": "object10",
+    "cit1": "object11",
+    "tru2": "object12",
+    "tru1": "object13",
+    "obj23": "object14",
+    "obj22": "object15",
+    "obj21": "object16",
+    "obj13": "object17",
+    "obj12": "object18",
+    "obj11": "object19"
+  },
   "predicates": {
     "in-city": "predicate1",
     "at": "predicate2",

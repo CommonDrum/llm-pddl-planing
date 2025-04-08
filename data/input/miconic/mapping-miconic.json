@@ -3,6 +3,17 @@
     "floor": "type1",
     "passenger": "type2"
   },
+  WRONG
+  "objects": {
+    "p0": "object1",
+    "p1": "object2",
+    "p2": "object3",
+    "p13": "object14",
+    "f0": "object15",
+    "f1": "object16",
+    "f2": "object17",
+    "f27": "object42"
+  },
   "predicates": {
     "origin": "predicate1",
     "floor": "predicate2",
