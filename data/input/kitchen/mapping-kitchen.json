@@ -1,36 +1,60 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {
+    "objects": "type1",
+    "useable": "type2"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "predicates": {
+    "going_to_bed": "predicate1",
+    "watching_movie": "predicate2",
+    "made_cereals": "predicate3",
+    "made_coffee": "predicate4",
+    "total": "predicate5",
+    "taken": "predicate6",
+    "made_salad": "predicate7",
+    "made_breakfast": "predicate8",
+    "made_cheese_sandwich": "predicate9",
+    "used": "predicate10",
+    "leaving_for_work": "predicate11",
+    "made_dinner": "predicate12",
+    "taken_medicine": "predicate13",
+    "dummy": "predicate14",
+    "counter_wiped": "predicate15",
+    "total-cost": "predicate16",
+    "made_toast": "predicate17",
+    "water_boiled": "predicate18",
+    "phone_call_tended": "predicate19",
+    "drank_juice": "predicate20",
+    "made_peanut_butter_sandwich": "predicate21",
+    "lunch_packed": "predicate22",
+    "made_buttered_toast": "predicate23",
+    "plants_tended": "predicate24",
+    "made_tea": "predicate25"
+  },
+  "actions": {
+    "TAKE": "action1",
+    "USE": "action2",
+    "ACTIVITY-Boil-Water": "action3",
+    "ACTIVITY-Make-Tea": "action6",
+    "ACTIVITY-Make-Cereals": "action7",
+    "ACTIVITY-Make-Coffee": "action9",
+    "ACTIVITY-Make-Cheese-Sandwich": "action10",
+    "ACTIVITY-Make-Toast": "action11",
+    "ACTIVITY-Make-Buttered-Toast": "action12",
+    "ACTIVITY-Make-Peanut-Butter-Sandwich": "action13",
+    "ACTIVITY-Pack-Lunch": "action15",
+    "ACTIVITY-Make-Breakfast": "action17",
+    "ACTIVITY-Make-Salad": "action19",
+    "ACTIVITY-Make-Dinner": "action22",
+    "ACTIVITY-Take-Medicine": "action23",
+    "ACTIVITY-Watch-Movie": "action24",
+    "ACTIVITY-Wipe-Counter": "action25",
+    "ACTIVITY-Tend-Plants": "action26",
+    "ACTIVITY-Drink-Juice": "action27",
+    "ACTIVITY-Leave-For-Work": "action28",
+    "ACTIVITY-Go-To-Bed": "action29"
+  },
+  "variables": {
+    "?o": "var1",
+    "?obj": "var2"
   }
 }

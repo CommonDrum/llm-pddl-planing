@@ -1,36 +1,32 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {
+    "host": "type1"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "predicates": {
+    "information": "predicate1",
+    "deleted": "predicate2",
+    "broke": "predicate3",
+    "access": "predicate4",
+    "files": "predicate5",
+    "modified": "predicate6",
+    "recon": "predicate7",
+    "dummy": "predicate8",
+    "vandalized": "predicate9",
+    "root": "predicate10",
+    "data": "predicate11"
+  },
+  "actions": {
+    "recon": "action1",
+    "information-gathering": "action2",
+    "break-into": "action3",
+    "modify-files": "action4",
+    "clean": "action5",
+    "vandalize": "action6",
+    "gain-root": "action7",
+    "download-files": "action8",
+    "steal-data": "action9"
+  },
+  "variables": {
+    "?h": "var1"
   }
 }

@@ -1,36 +1,39 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {
+    "city": "type1",
+    "place": "type17",
+    "physobj": "type9",
+    "-": "type16",
+    "object": "type5",
+    "package": "type6",
+    "vehicle": "type13",
+    "truck": "type10",
+    "airplane": "type11",
+    "airport": "type14",
+    "location": "type15"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "predicates": {
+    "in": "predicate1",
+    "at": "predicate2",
+    "in-city": "predicate3"
+  },
+  "actions": {
+    "LOAD-TRUCK": "action1",
+    "LOAD-AIRPLANE": "action2",
+    "UNLOAD-TRUCK": "action3",
+    "UNLOAD-AIRPLANE": "action4",
+    "DRIVE-TRUCK": "action5",
+    "FLY-AIRPLANE": "action6"
+  },
+  "variables": {
+    "?loc": "var1",
+    "?loc_from": "var2",
+    "?city": "var3",
+    "?truck": "var4",
+    "?obj": "var5",
+    "?airplane": "var6",
+    "?pkg": "var7",
+    "?loc_to": "var8",
+    "?veh": "var9"
   }
 }

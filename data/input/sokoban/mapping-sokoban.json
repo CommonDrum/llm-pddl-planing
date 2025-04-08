@@ -1,36 +1,31 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {
+    "LOC": "type1",
+    "DIR": "type2",
+    "BOX": "type3"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "predicates": {
+    "at-robot": "predicate1",
+    "clear": "predicate2",
+    "adjacent": "predicate3",
+    "at": "predicate4"
+  },
+  "actions": {
+    "move": "action1",
+    "push": "action2"
+  },
+  "variables": {
+    "?d": "var1",
+    "?l2": "var2",
+    "?dir": "var3",
+    "?o": "var4",
+    "?to": "var5",
+    "?floc": "var6",
+    "?l": "var7",
+    "?l1": "var8",
+    "?from": "var9",
+    "?b": "var10",
+    "?rloc": "var11",
+    "?bloc": "var12"
   }
 }

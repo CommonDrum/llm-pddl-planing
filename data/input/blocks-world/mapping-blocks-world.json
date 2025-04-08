@@ -1,36 +1,22 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {
+    "block": "type1"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "predicates": {
+    "clear": "predicate1",
+    "handempty": "predicate2",
+    "holding": "predicate3",
+    "ontable": "predicate4",
+    "on": "predicate5"
+  },
+  "actions": {
+    "pick-up": "action1",
+    "put-down": "action2",
+    "stack": "action3",
+    "unstack": "action4"
+  },
+  "variables": {
+    "?x": "var1",
+    "?y": "var2"
   }
 }

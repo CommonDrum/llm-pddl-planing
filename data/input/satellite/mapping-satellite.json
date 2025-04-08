@@ -1,36 +1,36 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {},
+  "predicates": {
+    "on": "predicate1",
+    "on_board": "predicate2",
+    "satellite": "predicate3",
+    "calibrated": "predicate4",
+    "mode": "predicate5",
+    "pointing": "predicate6",
+    "supports": "predicate7",
+    "calibration": "predicate8",
+    "have_image": "predicate9",
+    "power": "predicate10",
+    "power_avail": "predicate11",
+    "calibration_target": "predicate12",
+    "power_on": "predicate13",
+    "direction": "predicate14",
+    "instrument": "predicate15"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "actions": {
+    "turn_to": "action1",
+    "switch_on": "action2",
+    "switch_off": "action3",
+    "calibrate": "action4",
+    "take_image": "action5"
+  },
+  "variables": {
+    "?d": "var1",
+    "?d_new": "var2",
+    "?d_prev": "var3",
+    "?s": "var4",
+    "?m": "var5",
+    "?i": "var6",
+    "?x": "var7"
   }
 }

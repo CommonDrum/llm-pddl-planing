@@ -1,36 +1,29 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {},
+  "predicates": {
+    "location": "predicate1",
+    "car": "predicate2",
+    "empty-ferry": "predicate3",
+    "not-eq": "predicate4",
+    "not": "predicate5",
+    "at": "predicate6",
+    "empty": "predicate7",
+    "at-ferry": "predicate8",
+    "on": "predicate9"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "actions": {
+    "sail": "action1",
+    "board": "action2",
+    "debark": "action3"
+  },
+  "variables": {
+    "?loc": "var1",
+    "?y": "var2",
+    "?to": "var3",
+    "?l": "var4",
+    "?c": "var5",
+    "?car": "var6",
+    "?from": "var7",
+    "?x": "var8"
   }
 }

@@ -4,6 +4,8 @@ import os
 import sys
 from pathlib import Path
 
+from anonymization.anonymize import anonymize_file, deanonymize_file
+
 PROCESSED_DIR = "data/input"
 OUTPUT_DIR = "data/output"
 

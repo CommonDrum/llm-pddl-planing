@@ -1,36 +1,32 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {},
+  "predicates": {
+    "person": "predicate1",
+    "aircraft": "predicate2",
+    "next": "predicate3",
+    "at": "predicate4",
+    "flevel": "predicate5",
+    "in": "predicate6",
+    "fuellevel": "predicate7",
+    "city": "predicate8"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "actions": {
+    "board": "action1",
+    "debark": "action2",
+    "fly": "action3",
+    "zoom": "action4",
+    "refuel": "action5"
+  },
+  "variables": {
+    "?l2": "var1",
+    "?l1": "var2",
+    "?l": "var3",
+    "?c1": "var4",
+    "?c": "var5",
+    "?c2": "var6",
+    "?p": "var7",
+    "?l3": "var8",
+    "?x": "var9",
+    "?a": "var10"
   }
 }

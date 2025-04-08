@@ -1,36 +1,36 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {
+    "place": "type8",
+    "locatable": "type13",
+    "-": "type16",
+    "object": "type4",
+    "depot": "type5",
+    "distributor": "type6",
+    "truck": "type9",
+    "hoist": "type10",
+    "surface": "type17",
+    "pallet": "type14",
+    "crate": "type15"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "predicates": {
+    "available": "predicate1",
+    "clear": "predicate2",
+    "lifting": "predicate3",
+    "at": "predicate4",
+    "in": "predicate5",
+    "on": "predicate6"
+  },
+  "actions": {
+    "Drive": "action1",
+    "Lift": "action2",
+    "Drop": "action3",
+    "Load": "action4",
+    "Unload": "action5"
+  },
+  "variables": {
+    "?p": "var1",
+    "?x": "var2",
+    "?z": "var3",
+    "?y": "var4"
   }
 }

@@ -1,36 +1,36 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {
+    "place": "type1",
+    "shape": "type2",
+    "key": "type3"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "predicates": {
+    "lock": "predicate1",
+    "at-robot": "predicate2",
+    "lock-shape": "predicate3",
+    "key": "predicate4",
+    "conn": "predicate5",
+    "key-shape": "predicate6",
+    "locked": "predicate7",
+    "at": "predicate8",
+    "open": "predicate9",
+    "carrying": "predicate10"
+  },
+  "actions": {
+    "unlock": "action1",
+    "move": "action2",
+    "pickup": "action3"
+  },
+  "variables": {
+    "?nextpos": "var1",
+    "?key": "var2",
+    "?k": "var3",
+    "?s": "var4",
+    "?shape": "var5",
+    "?r": "var6",
+    "?curpos": "var7",
+    "?y": "var8",
+    "?x": "var9",
+    "?lockpos": "var10"
   }
 }

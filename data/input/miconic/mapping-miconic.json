@@ -1,36 +1,31 @@
 {
-  "mapping": {
-    "types": {
-      "block": "type1"
-    },
-    "predicates": {
-      "on": "predicate1",
-      "clear": "predicate2"
-    },
-    "actions": {
-      "pick-up": "action1",
-      "stack": "action2"
-    },
-    "variables": {
-      "?x": "?var1",
-      "?y": "?var2"
-    }
+  "types": {},
+  "predicates": {
+    "served": "predicate1",
+    "boarded": "predicate2",
+    "origin": "predicate3",
+    "floor": "predicate4",
+    "above": "predicate5",
+    "lift": "predicate6",
+    "passenger": "predicate7",
+    "lift-at": "predicate8",
+    "destin": "predicate9"
   },
-  "reverse_mapping": {
-    "types": {
-      "type1": "block"
-    },
-    "predicates": {
-      "predicate1": "on",
-      "predicate2": "clear"
-    },
-    "actions": {
-      "action1": "pick-up",
-      "action2": "stack"
-    },
-    "variables": {
-      "?var1": "?x",
-      "?var2": "?y"
-    }
+  "actions": {
+    "board": "action1",
+    "depart": "action2",
+    "up": "action3",
+    "down": "action4"
+  },
+  "variables": {
+    "?passenger": "var1",
+    "?person": "var2",
+    "?f2": "var3",
+    "?floor1": "var4",
+    "?floor2": "var5",
+    "?f1": "var6",
+    "?p": "var7",
+    "?f": "var8",
+    "?floor": "var9"
   }
 }

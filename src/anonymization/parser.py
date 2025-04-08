@@ -2,14 +2,15 @@ import re
 from typing import Dict, List
 import os
 
-from file_management import *
+# Just for testing, we'll comment out the file_management import
+# from file_management import *
 
 def parse(filepath: str) -> Dict[str, List[str]]:
     """
-    Parse a PDDL domain file to extract actions, predicates, variables, and types.
+    Parse a PDDL domain or problem file to extract actions, predicates, variables, and types.
     
     Args:
-        filepath: Path to the PDDL domain file
+        filepath: Path to the PDDL file
         
     Returns:
         Dictionary containing lists of actions, predicates, variables, and types
@@ -22,27 +23,40 @@ def parse(filepath: str) -> Dict[str, List[str]]:
     with open(filepath, 'r') as file:
         content = file.read()
     
+    # Extract types from domain definition
     types_pattern = r'\(:types\s+(.*?)\)'
     types_match = re.search(types_pattern, content, re.DOTALL)
     if types_match:
         types_text = types_match.group(1).strip()
         types = [t.strip() for t in types_text.split()]
     
+    # Extract predicates from domain definition
     predicates_pattern = r'\(:predicates\s+(.*)\)'
     predicates_match = re.search(predicates_pattern, content, re.DOTALL)
     if predicates_match:
-        predicates_text = predicqqates_match.group(1).strip()
+        predicates_text = predicates_match.group(1).strip()
         predicate_lines = re.findall(r'\([^()]+\)', predicates_text)
         for line in predicate_lines:
             predicate_match = re.match(r'\(\s*(\w+)', line)
             if predicate_match:
                 predicate_name = predicate_match.group(1)
                 predicates.add(predicate_name)   
+    
+    # Extract predicates from problem file init section
+    init_pattern = r'\(:init\s+(.*?)\)(?=\s*\(:goal|\s*\))'
+    init_match = re.search(init_pattern, content, re.DOTALL)
+    if init_match:
+        init_text = init_match.group(1).strip()
+        # Find all predicate instances in the init section
+        pred_instances = re.findall(r'\(\s*([A-Za-z-]+)', init_text)
+        for pred in pred_instances:
+            predicates.add(pred.lower())
 
+    # Extract actions from domain definition
     action_pattern = r'\(:action\s+(\w+(?:-\w+)*)'
     actions = re.findall(action_pattern, content)
      
-
+    # Extract variables
     variable_pattern = r'\?[a-zA-Z0-9_-]+'
     variables = list(set(re.findall(variable_pattern, content)))
     predicates = list(predicates)
