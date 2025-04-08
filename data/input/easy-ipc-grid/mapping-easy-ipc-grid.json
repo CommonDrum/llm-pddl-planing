@@ -5,16 +5,14 @@
     "key": "type3"
   },
   "predicates": {
-    "lock": "predicate1",
-    "at-robot": "predicate2",
+    "conn": "predicate1",
+    "key-shape": "predicate2",
     "lock-shape": "predicate3",
-    "key": "predicate4",
-    "conn": "predicate5",
-    "key-shape": "predicate6",
-    "locked": "predicate7",
-    "at": "predicate8",
-    "open": "predicate9",
-    "carrying": "predicate10"
+    "at": "predicate4",
+    "at-robot": "predicate5",
+    "locked": "predicate6",
+    "carrying": "predicate7",
+    "open": "predicate8"
   },
   "actions": {
     "unlock": "action1",
@@ -22,10 +20,15 @@
     "pickup": "action3"
   },
   "variables": {
-    "?nextpos": "var1",
-    "?key": "var2",
+    "?x": "var1",
+    "?y": "var2",
     "?k": "var3",
     "?s": "var4",
+    "?r": "var5",
+    "?curpos": "var6",
+    "?lockpos": "var7",
+    "?key": "var8",
+    "?shape": "var9",
     "?shape": "var5",
     "?r": "var6",
     "?curpos": "var7",

@@ -7,17 +7,17 @@
     "container": "type5"
   },
   "predicates": {
-    "attached": "predicate1",
-    "empty": "predicate2",
-    "loaded": "predicate3",
-    "top": "predicate4",
-    "belong": "predicate5",
-    "adjacent": "predicate6",
+    "adjacent": "predicate1",
+    "attached": "predicate2",
+    "belong": "predicate3",
+    "at": "predicate4",
+    "occupied": "predicate5",
+    "loaded": "predicate6",
     "unloaded": "predicate7",
     "holding": "predicate8",
-    "at": "predicate9",
-    "occupied": "predicate10",
-    "in": "predicate11",
+    "empty": "predicate9",
+    "in": "predicate10",
+    "top": "predicate11",
     "on": "predicate12"
   },
   "actions": {
@@ -28,17 +28,15 @@
     "put": "action5"
   },
   "variables": {
-    "?l2": "var1",
-    "?k1": "var2",
-    "?else": "var3",
-    "?k": "var4",
-    "?to": "var5",
-    "?k2": "var6",
-    "?l1": "var7",
-    "?l": "var8",
-    "?r": "var9",
-    "?c": "var10",
-    "?from": "var11",
-    "?p": "var12"
+    "?l": "var1",
+    "?l1": "var2",
+    "?l2": "var3",
+    "?p": "var4",
+    "?r": "var5",
+    "?k": "var6",
+    "?c": "var7",
+    "?from": "var8",
+    "?to": "var9",
+    "?else": "var10"
   }
 }

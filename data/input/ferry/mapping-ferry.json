@@ -1,15 +1,16 @@
 {
-  "types": {},
+  "types": {
+    "car": "type1",
+    "location": "type2"
+  },
   "predicates": {
-    "location": "predicate1",
+    "not-eq": "predicate1",
     "car": "predicate2",
-    "empty-ferry": "predicate3",
-    "not-eq": "predicate4",
-    "not": "predicate5",
-    "at": "predicate6",
-    "empty": "predicate7",
-    "at-ferry": "predicate8",
-    "on": "predicate9"
+    "location": "predicate3",
+    "at-ferry": "predicate4",
+    "at": "predicate5",
+    "empty-ferry": "predicate6",
+    "on": "predicate7"
   },
   "actions": {
     "sail": "action1",
@@ -17,13 +18,13 @@
     "debark": "action3"
   },
   "variables": {
-    "?loc": "var1",
+    "?x": "var1",
     "?y": "var2",
-    "?to": "var3",
+    "?c": "var3",
     "?l": "var4",
-    "?c": "var5",
-    "?car": "var6",
-    "?from": "var7",
-    "?x": "var8"
+    "?from": "var5",
+    "?to": "var6",
+    "?car": "var7",
+    "?loc": "var8"
   }
 }

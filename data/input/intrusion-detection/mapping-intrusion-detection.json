@@ -3,17 +3,17 @@
     "host": "type1"
   },
   "predicates": {
-    "information": "predicate1",
-    "deleted": "predicate2",
-    "broke": "predicate3",
-    "access": "predicate4",
-    "files": "predicate5",
-    "modified": "predicate6",
-    "recon": "predicate7",
-    "dummy": "predicate8",
+    "recon-performed": "predicate1",
+    "broke-into": "predicate2",
+    "deleted-logs": "predicate3",
+    "modified-files": "predicate4",
+    "access-obtained": "predicate5",
+    "root-access-obtained": "predicate6",
+    "files-downloaded": "predicate7",
+    "information-gathered": "predicate8",
     "vandalized": "predicate9",
-    "root": "predicate10",
-    "data": "predicate11"
+    "data-stolen-from": "predicate10",
+    "dummy": "predicate11"
   },
   "actions": {
     "recon": "action1",

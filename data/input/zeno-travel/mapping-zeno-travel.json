@@ -1,14 +1,19 @@
 {
-  "types": {},
+  "types": {
+    "aircraft": "type1",
+    "person": "type2",
+    "city": "type3",
+    "flevel": "type4"
+  },
   "predicates": {
-    "person": "predicate1",
-    "aircraft": "predicate2",
+    "at": "predicate1",
+    "in": "predicate2",
     "next": "predicate3",
-    "at": "predicate4",
-    "flevel": "predicate5",
-    "in": "predicate6",
-    "fuellevel": "predicate7",
-    "city": "predicate8"
+    "aircraft": "predicate4",
+    "person": "predicate5",
+    "city": "predicate6",
+    "flevel": "predicate7",
+    "fuellevel": "predicate8"
   },
   "actions": {
     "board": "action1",
@@ -18,15 +23,15 @@
     "refuel": "action5"
   },
   "variables": {
-    "?l2": "var1",
-    "?l1": "var2",
-    "?l": "var3",
-    "?c1": "var4",
-    "?c": "var5",
-    "?c2": "var6",
-    "?p": "var7",
-    "?l3": "var8",
-    "?x": "var9",
-    "?a": "var10"
+    "?x": "var1",
+    "?c": "var2",
+    "?p": "var3",
+    "?a": "var4",
+    "?l1": "var5",
+    "?l2": "var6",
+    "?c1": "var7",
+    "?c2": "var8",
+    "?l": "var9",
+    "?l3": "var10"
   }
 }

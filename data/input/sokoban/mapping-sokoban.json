@@ -6,26 +6,26 @@
   },
   "predicates": {
     "at-robot": "predicate1",
-    "clear": "predicate2",
+    "at": "predicate2",
     "adjacent": "predicate3",
-    "at": "predicate4"
+    "clear": "predicate4"
   },
   "actions": {
     "move": "action1",
     "push": "action2"
   },
   "variables": {
-    "?d": "var1",
-    "?l2": "var2",
-    "?dir": "var3",
-    "?o": "var4",
-    "?to": "var5",
-    "?floc": "var6",
-    "?l": "var7",
-    "?l1": "var8",
-    "?from": "var9",
-    "?b": "var10",
-    "?rloc": "var11",
-    "?bloc": "var12"
+    "?l": "var1",
+    "?o": "var2",
+    "?l1": "var3",
+    "?l2": "var4",
+    "?d": "var5",
+    "?from": "var6",
+    "?to": "var7",
+    "?dir": "var8",
+    "?rloc": "var9",
+    "?bloc": "var10",
+    "?floc": "var11",
+    "?b": "var12"
   }
 }

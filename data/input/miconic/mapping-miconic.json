@@ -1,15 +1,17 @@
 {
-  "types": {},
+  "types": {
+    "floor": "type1",
+    "passenger": "type2"
+  },
   "predicates": {
-    "served": "predicate1",
-    "boarded": "predicate2",
-    "origin": "predicate3",
-    "floor": "predicate4",
+    "origin": "predicate1",
+    "floor": "predicate2",
+    "passenger": "predicate3",
+    "destin": "predicate4",
     "above": "predicate5",
-    "lift": "predicate6",
-    "passenger": "predicate7",
-    "lift-at": "predicate8",
-    "destin": "predicate9"
+    "boarded": "predicate6",
+    "served": "predicate7",
+    "lift-at": "predicate8"
   },
   "actions": {
     "board": "action1",
@@ -18,14 +20,14 @@
     "down": "action4"
   },
   "variables": {
-    "?passenger": "var1",
-    "?person": "var2",
-    "?f2": "var3",
+    "?person": "var1",
+    "?floor": "var2",
+    "?passenger": "var3",
     "?floor1": "var4",
     "?floor2": "var5",
-    "?f1": "var6",
+    "?f": "var6",
     "?p": "var7",
-    "?f": "var8",
-    "?floor": "var9"
+    "?f1": "var8",
+    "?f2": "var9"
   }
 }

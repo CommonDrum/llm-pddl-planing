@@ -1,21 +1,23 @@
 {
-  "types": {},
+  "types": {
+    "satellite": "type1",
+    "direction": "type2",
+    "instrument": "type3",
+    "mode": "type4"
+  },
   "predicates": {
-    "on": "predicate1",
-    "on_board": "predicate2",
-    "satellite": "predicate3",
-    "calibrated": "predicate4",
-    "mode": "predicate5",
-    "pointing": "predicate6",
-    "supports": "predicate7",
-    "calibration": "predicate8",
-    "have_image": "predicate9",
-    "power": "predicate10",
-    "power_avail": "predicate11",
-    "calibration_target": "predicate12",
-    "power_on": "predicate13",
-    "direction": "predicate14",
-    "instrument": "predicate15"
+    "on_board": "predicate1",
+    "supports": "predicate2",
+    "pointing": "predicate3",
+    "power_avail": "predicate4",
+    "power_on": "predicate5",
+    "calibrated": "predicate6",
+    "have_image": "predicate7",
+    "calibration_target": "predicate8",
+    "satellite": "predicate9",
+    "direction": "predicate10",
+    "instrument": "predicate11",
+    "mode": "predicate12"
   },
   "actions": {
     "turn_to": "action1",
@@ -25,12 +27,12 @@
     "take_image": "action5"
   },
   "variables": {
-    "?d": "var1",
-    "?d_new": "var2",
-    "?d_prev": "var3",
-    "?s": "var4",
-    "?m": "var5",
-    "?i": "var6",
+    "?i": "var1",
+    "?s": "var2",
+    "?d": "var3",
+    "?m": "var4",
+    "?d_new": "var5",
+    "?d_prev": "var6",
     "?x": "var7"
   }
 }

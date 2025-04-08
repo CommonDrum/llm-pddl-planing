@@ -1,21 +1,20 @@
 {
   "types": {
-    "city": "type1",
-    "place": "type17",
-    "physobj": "type9",
-    "-": "type16",
-    "object": "type5",
-    "package": "type6",
-    "vehicle": "type13",
-    "truck": "type10",
-    "airplane": "type11",
-    "airport": "type14",
-    "location": "type15"
+    "object": "type1",
+    "city": "type2",
+    "place": "type3",
+    "physobj": "type4",
+    "package": "type5",
+    "vehicle": "type6",
+    "truck": "type7",
+    "airplane": "type8",
+    "airport": "type9",
+    "location": "type10"
   },
   "predicates": {
-    "in": "predicate1",
+    "in-city": "predicate1",
     "at": "predicate2",
-    "in-city": "predicate3"
+    "in": "predicate3"
   },
   "actions": {
     "LOAD-TRUCK": "action1",
@@ -27,13 +26,13 @@
   },
   "variables": {
     "?loc": "var1",
-    "?loc_from": "var2",
-    "?city": "var3",
-    "?truck": "var4",
-    "?obj": "var5",
-    "?airplane": "var6",
-    "?pkg": "var7",
-    "?loc_to": "var8",
-    "?veh": "var9"
+    "?city": "var2",
+    "?obj": "var3",
+    "?pkg": "var4",
+    "?veh": "var5",
+    "?truck": "var6",
+    "?airplane": "var7",
+    "?loc_from": "var8",
+    "?loc_to": "var9"
   }
 }

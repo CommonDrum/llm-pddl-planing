@@ -1,24 +1,23 @@
 {
   "types": {
-    "place": "type8",
-    "locatable": "type13",
-    "-": "type16",
-    "object": "type4",
-    "depot": "type5",
-    "distributor": "type6",
-    "truck": "type9",
-    "hoist": "type10",
-    "surface": "type17",
-    "pallet": "type14",
-    "crate": "type15"
+    "object": "type1",
+    "place": "type2",
+    "locatable": "type3",
+    "depot": "type4",
+    "distributor": "type5",
+    "truck": "type6",
+    "hoist": "type7",
+    "surface": "type8",
+    "pallet": "type9",
+    "crate": "type10"
   },
   "predicates": {
-    "available": "predicate1",
-    "clear": "predicate2",
-    "lifting": "predicate3",
-    "at": "predicate4",
-    "in": "predicate5",
-    "on": "predicate6"
+    "at": "predicate1",
+    "on": "predicate2",
+    "in": "predicate3",
+    "lifting": "predicate4",
+    "available": "predicate5",
+    "clear": "predicate6"
   },
   "actions": {
     "Drive": "action1",
@@ -28,9 +27,9 @@
     "Unload": "action5"
   },
   "variables": {
-    "?p": "var1",
-    "?x": "var2",
+    "?x": "var1",
+    "?y": "var2",
     "?z": "var3",
-    "?y": "var4"
+    "?p": "var4"
   }
 }

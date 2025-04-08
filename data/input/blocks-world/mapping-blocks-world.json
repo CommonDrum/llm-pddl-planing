@@ -3,11 +3,11 @@
     "block": "type1"
   },
   "predicates": {
-    "clear": "predicate1",
-    "handempty": "predicate2",
-    "holding": "predicate3",
-    "ontable": "predicate4",
-    "on": "predicate5"
+    "on": "predicate1",
+    "ontable": "predicate2",
+    "clear": "predicate3",
+    "handempty": "predicate4",
+    "holding": "predicate5"
   },
   "actions": {
     "pick-up": "action1",

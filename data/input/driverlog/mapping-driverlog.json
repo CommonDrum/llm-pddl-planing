@@ -1,43 +1,37 @@
 {
   "types": {
-    "place": "type8",
-    "locatable": "type13",
-    "-": "type16",
-    "object": "type4",
-    "depot": "type5",
-    "distributor": "type6",
-    "truck": "type9",
-    "hoist": "type10",
-    "surface": "type17",
-    "pallet": "type14",
-    "crate": "type15"
+    "driver": "type1",
+    "truck": "type2",
+    "obj": "type3",
+    "location": "type4"
   },
   "predicates": {
-    "available": "predicate1",
-    "clear": "predicate2",
-    "location": "predicate3",
-    "empty": "predicate4",
-    "driver": "predicate5",
-    "lifting": "predicate6",
-    "truck": "predicate7",
-    "link": "predicate8",
-    "at": "predicate9",
-    "obj": "predicate10",
-    "in": "predicate11",
-    "path": "predicate12",
-    "on": "predicate13"
+    "at": "predicate1",
+    "DRIVER": "predicate2",
+    "TRUCK": "predicate3",
+    "OBJ": "predicate4",
+    "LOCATION": "predicate5",
+    "empty": "predicate6",
+    "path": "predicate7",
+    "link": "predicate8"
   },
   "actions": {
-    "Drive": "action1",
-    "Lift": "action2",
-    "Drop": "action3",
-    "Load": "action4",
-    "Unload": "action5"
+    "walk": "action1",
+    "board-truck": "action2",
+    "disembark-truck": "action3",
+    "drive-truck": "action4",
+    "load-truck": "action5",
+    "unload-truck": "action6"
   },
   "variables": {
-    "?p": "var1",
-    "?x": "var2",
+    "?x": "var1",
+    "?y": "var2",
     "?z": "var3",
-    "?y": "var4"
+    "?d": "var4",
+    "?from": "var5",
+    "?to": "var6",
+    "?t": "var7",
+    "?l": "var8",
+    "?o": "var9"
   }
 }
