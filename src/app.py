@@ -1,12 +1,11 @@
 from generation import *
-from core import *
 import os
 import sys
 from pathlib import Path
 
 from anonymization.anonymize import anonymize_file, deanonymize_file
 
-PROCESSED_DIR = "data/input"
+PROCESSED_DIR = "data/anonymized"
 OUTPUT_DIR = "data/output"
 
 generator = DomainGenerator()
@@ -18,15 +17,21 @@ model = generator.get_model_name()
 
 problems_dataset = sorted(os.listdir(PROCESSED_DIR))
 
+# Anon version
 for problem_name in problems_dataset:
-    fm.add_all(problem_name)
-    all_problems = fm.get_all()
-    all_init_states = all_problems[0][0]
-    all_actions = all_problems[0][1]
+    try:
+        with open(os.path.join(PROCESSED_DIR, problem_name, "anon-input-obs.dat"), "r") as f:
+            obs = f.read()
+        with open(os.path.join(PROCESSED_DIR, problem_name, "anon-input-template.pddl"), "r") as f:
+            template = f.read()
 
+        output = generator.generate(obs, template)
 
-    output =generator.generate(all_actions, all_init_states)
+        print(output)
 
-    fm.save(output)
-    fm.flush()
-
+        file_name = f"anon-{output.model_name}-{output.prompt}.pddl"
+        with open(os.path.join(OUTPUT_DIR, problem_name, file_name), "w") as f:
+            f.write(output.answer)
+    except Exception as e:
+        print(f"Error processing {problem_name}: {str(e)}")
+        continue
