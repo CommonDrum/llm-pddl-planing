@@ -1,52 +1,52 @@
 (define (problem driverLogProblem)
 	(:domain driverlog)
 	(:objects
-	driver1
-	driver2
-	truck1
-	truck2
-	package1
-	package2
-	s0
-	s1
-	s2
-	p1type160
-	p1type162
+	object1
+	object2
+	object3
+	object4
+	object5
+	object6
+	object7
+	object8
+	object9
+	object10
+	object11
 	)
 	(:init
-	(predicate9 driver1 s2)
-	(predicate5 driver1)
-	(predicate9 driver2 s2)
-	(predicate5 driver2)
-	(predicate9 truck1 s0)
-	(predicate4 truck1)
-	(type9 truck1)
-	(predicate9 truck2 s0)
-	(predicate4 truck2)
-	(type9 truck2)
-	(predicate9 package1 s0)
-	(predicate10 package1)
-	(predicate9 package2 s0)
-	(predicate10 package2)
-	(predicate3 s0)
-	(predicate3 s1)
-	(predicate3 s2)
-	(predicate3 p1type160)
-	(predicate3 p1type162)
-	(predicate12 s1 p1type160)
-	(predicate12 p1type160 s1)
-	(predicate12 s0 p1type160)
-	(predicate12 p1type160 s0)
-	(predicate12 s1 p1type162)
-	(predicate12 p1type162 s1)
-	(predicate12 s2 p1type162)
-	(predicate12 p1type162 s2)
-	(predicate8 s0 s1)
-	(predicate8 s1 s0)
-	(predicate8 s0 s2)
-	(predicate8 s2 s0)
-	(predicate8 s2 s1)
-	(predicate8 s1 s2)
+	(predicate5 object1 object9)
+	(type4 object1)
+	(predicate5 object2 object9)
+	(type4 object2)
+	(predicate5 object3 object7)
+	(predicate10 object3)
+	(type2 object3)
+	(predicate5 object4 object7)
+	(predicate10 object4)
+	(type2 object4)
+	(predicate5 object5 object7)
+	(type1 object5)
+	(predicate5 object6 object7)
+	(type1 object6)
+	(type3 object7)
+	(type3 object8)
+	(type3 object9)
+	(type3 object10)
+	(type3 object11)
+	(predicate9 object8 object10)
+	(predicate9 object10 object8)
+	(predicate9 object7 object10)
+	(predicate9 object10 object7)
+	(predicate9 object8 object11)
+	(predicate9 object11 object8)
+	(predicate9 object9 object11)
+	(predicate9 object11 object9)
+	(predicate8 object7 object8)
+	(predicate8 object8 object7)
+	(predicate8 object7 object9)
+	(predicate8 object9 object7)
+	(predicate8 object9 object8)
+	(predicate8 object8 object9)
 )
 	(:goal (and
 		<HYPOTHESIS>

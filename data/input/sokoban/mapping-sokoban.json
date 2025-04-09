@@ -4,14 +4,16 @@
     "DIR": "type2",
     "BOX": "type3"
   },
-
-  Objects might be better to skip here
   "predicates": {
     "at-robot": "predicate1",
     "at": "predicate2",
     "adjacent": "predicate3",
     "clear": "predicate4"
   },
+
+  "objects": {
+  },
+  
   "actions": {
     "move": "action1",
     "push": "action2"
