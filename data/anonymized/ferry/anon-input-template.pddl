@@ -1,7 +1,7 @@
 (define (problem ferryProblem)
 (:domain ferry)
 (:objects object1 object2 object3 
-          object4 object5 object6 object7 object8 object9 object10 object11 object12 object13 object14 
+          object4 object5 object6 object7 object8 object9 object10 object11 object12 object13 object50 
 )
 (:init
 (predicate3 object1)
@@ -17,7 +17,7 @@
 (predicate2 object11)
 (predicate2 object12)
 (predicate2 object13)
-(predicate2 object14)
+(predicate2 object50)
 (predicate1 object1 object2)
 (predicate1 object2 object1)
 (predicate1 object1 object3)
@@ -35,7 +35,7 @@
 (predicate5 object11 object2)
 (predicate5 object12 object2)
 (predicate5 object13 object2)
-(predicate5 object14 object3)
+(predicate5 object50 object3)
 (predicate4 object3)
 )
 (:goal

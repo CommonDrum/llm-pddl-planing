@@ -47,7 +47,6 @@ def anonymize_file(input_file, mapping_file, output_file=None):
     
     # Process objects last and without word boundaries
     for obj, anon_obj in mapping["objects"].items():
-        # Replace all occurrences of the object name, even if it's a substring
         anonymized_content = anonymized_content.replace(obj, anon_obj)
     
     os.makedirs(os.path.dirname(output_file), exist_ok=True)

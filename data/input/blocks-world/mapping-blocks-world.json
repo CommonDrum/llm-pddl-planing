@@ -3,14 +3,6 @@
     "block": "type1"
   },
   "objects": {
-    "M": "object1",
-    "O": "object2",
-    "T": "object3",
-    "H": "object4",
-    "E": "object5",
-    "R": "object6",
-    "W": "object7",
-    "A": "object8"
   },
   "predicates": {
     "on": "predicate1",

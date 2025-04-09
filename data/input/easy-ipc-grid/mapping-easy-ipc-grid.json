@@ -5,9 +5,9 @@
     "key": "type3"
   },
   "objects": {
-    "place": "object",
-    "key": "object",
-    "shape": "object"
+    "place": "objectA",
+    "key": "objectB",
+    "shape": "objectC"
   },
   
   "predicates": {

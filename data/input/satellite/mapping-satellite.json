@@ -2,13 +2,13 @@
   "types": {
   },
   "objects": {
-    "GroundStation": "object",
-    "image": "object",
-    "instrument": "object",
-    "Phenomenon": "object",
-    "Planet": "object",
-    "satellite": "object",
-    "Star": "object"
+    "GroundStation": "objectA",
+    "image": "objectB",
+    "instrument": "objectC",
+    "Phenomenon": "objectD",
+    "Planet": "objectE",
+    "satellite": "objectF",
+    "Star": "objectG"
   },
   "predicates": {
     "on_board": "predicate1",
