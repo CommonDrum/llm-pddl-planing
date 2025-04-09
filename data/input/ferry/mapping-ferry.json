@@ -1,7 +1,5 @@
 {
   "types": {
-    "car": "type1",
-    "location": "type2"
   },
   "objects": {
     "l0": "object1",

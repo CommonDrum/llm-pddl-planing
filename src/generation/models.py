@@ -20,6 +20,7 @@ MODELS = {
         model="deepseek-chat",
         temperature=0,
         max_retries=2),
+
     "deepseekR1": ChatDeepSeek(
         model="deepseek-reasoner",
         temperature=0,

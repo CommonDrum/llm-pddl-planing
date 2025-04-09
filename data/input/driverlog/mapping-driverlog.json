@@ -1,9 +1,5 @@
 {
   "types": {
-    "obj": "type1",
-    "truck": "type2",
-    "location": "type3",
-    "driver": "type4"
   },
   "objects": {
     "driver1": "object1",

@@ -5,17 +5,11 @@
     "key": "type3"
   },
   "objects": {
-    "place_0_0": "object1",
-    "place_0_1": "object2",
-    "place_0_2": "object3",
-    "place_9_9": "object100",
-    "key_0": "object101",
-    "key_1": "object102",
-    "key_15": "object116",
-    "shape_0": "object117",
-    "shape_1": "object118",
-    "shape_15": "object132"
+    "place": "object",
+    "key": "object",
+    "shape": "object"
   },
+  
   "predicates": {
     "conn": "predicate1",
     "key-shape": "predicate2",

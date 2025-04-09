@@ -1,9 +1,5 @@
 {
   "types": {
-    "satellite": "type1",
-    "direction": "type2",
-    "instrument": "type3",
-    "mode": "type4"
   },
   "objects": {
     "satellite0": "object1",

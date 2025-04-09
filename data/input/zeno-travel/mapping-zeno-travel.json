@@ -1,9 +1,5 @@
 {
   "types": {
-    "aircraft": "type1",
-    "person": "type2",
-    "city": "type3",
-    "flevel": "type4"
   },
   "objects": {
     "plane1": "object1",
