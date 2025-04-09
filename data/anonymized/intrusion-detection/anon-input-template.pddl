@@ -1,10 +1,10 @@
 (define (problem intrusion-detection-10-hosts)
 	(:domain intrusion-detection)
 	(:objects
-		perseus cassiopea andromeda sagittarius scorpio
-		virgo aries leo libra taurus - type1 )
+		object1 object2 object3 object4 object5
+		object6 object7 object8 object9 object10 - type1 )
 	(:init
-		(predicate8)
+		(predicate11)
 	)
 	(:goal
 		(and

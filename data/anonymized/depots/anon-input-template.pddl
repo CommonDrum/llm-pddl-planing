@@ -1,38 +1,38 @@
 (define (problem depotprob0) (:domain depots)
 (:objects
-  depot0 - type5
-  distributor0 - type6
-  truck0 truck1 - type9
-  pallet0 pallet1 - type14
-  crate0 crate1 crate2 crate3 crate4 crate5 crate6 crate7 - type15
-  hoist0 hoist1 - type10)
+  object1 - type4
+  object2 - type5
+  object3 object4 - type6
+  object5 object6 - type9
+  object7 object8 object9 object10 object11 object12 object13 object14 - type10
+  object15 object16 - type7)
 (:init
-  (predicate4 pallet0 depot0)
-  (predicate2 crate5)
-  (predicate4 pallet1 distributor0)
-  (predicate2 crate7)
-  (predicate4 truck0 distributor0)
-  (predicate4 truck1 distributor0)
-  (predicate4 hoist0 depot0)
-  (predicate1 hoist0)
-  (predicate4 hoist1 distributor0)
-  (predicate1 hoist1)
-  (predicate4 crate0 distributor0)
-  (predicate6 crate0 pallet1)
-  (predicate4 crate1 distributor0)
-  (predicate6 crate1 crate0)
-  (predicate4 crate2 depot0)
-  (predicate6 crate2 pallet0)
-  (predicate4 crate3 distributor0)
-  (predicate6 crate3 crate1)
-  (predicate4 crate4 depot0)
-  (predicate6 crate4 crate2)
-  (predicate4 crate5 depot0)
-  (predicate6 crate5 crate4)
-  (predicate4 crate6 distributor0)
-  (predicate6 crate6 crate3)
-  (predicate4 crate7 distributor0)
-  (predicate6 crate7 crate6)
+  (predicate1 object5 object1)
+  (predicate6 object12)
+  (predicate1 object6 object2)
+  (predicate6 object14)
+  (predicate1 object3 object2)
+  (predicate1 object4 object2)
+  (predicate1 object15 object1)
+  (predicate5 object15)
+  (predicate1 object16 object2)
+  (predicate5 object16)
+  (predicate1 object7 object2)
+  (predicate2 object7 object6)
+  (predicate1 object8 object2)
+  (predicate2 object8 object7)
+  (predicate1 object9 object1)
+  (predicate2 object9 object5)
+  (predicate1 object10 object2)
+  (predicate2 object10 object8)
+  (predicate1 object11 object1)
+  (predicate2 object11 object9)
+  (predicate1 object12 object1)
+  (predicate2 object12 object11)
+  (predicate1 object13 object2)
+  (predicate2 object13 object10)
+  (predicate1 object14 object2)
+  (predicate2 object14 object13)
 )
 
 (:goal (and

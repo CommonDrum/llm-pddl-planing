@@ -1,59 +1,59 @@
 (define (problem zenotravelProblem)
 (:domain zenotravel)
 (:objects
-    plane1
-    plane2
-    person1
-    person2
-    person3
-    person4
-    person5
-    city0
-    city1
-    city2
-    city3
-    fl0
-    fl1
-    fl2
-    fl3
-    fl4
-    fl5
-    fl6
+    object1
+    object2
+    object3
+    object4
+    object5
+    object6
+    object7
+    object8
+    object9
+    object10
+    object11
+    object12
+    object13
+    object14
+    object15
+    object16
+    object17
+    object18
     )
 (:init
-    (predicate4 plane1 city2)
-    (predicate2 plane1)
-    (predicate7 plane1 fl5)
-    (predicate4 plane2 city1)
-    (predicate2 plane2)
-    (predicate7 plane2 fl3)
-    (predicate4 person1 city0)
-    (predicate1 person1)
-    (predicate4 person2 city0)
-    (predicate1 person2)
-    (predicate4 person3 city3)
-    (predicate1 person3)
-    (predicate4 person4 city1)
-    (predicate1 person4)
-    (predicate4 person5 city2)
-    (predicate1 person5)
-    (predicate8 city0)
-    (predicate8 city1)
-    (predicate8 city2)
-    (predicate8 city3)
-    (predicate3 fl0 fl1)
-    (predicate3 fl1 fl2)
-    (predicate3 fl2 fl3)
-    (predicate3 fl3 fl4)
-    (predicate3 fl4 fl5)
-    (predicate3 fl5 fl6)
-    (predicate5 fl0)
-    (predicate5 fl1)
-    (predicate5 fl2)
-    (predicate5 fl3)
-    (predicate5 fl4)
-    (predicate5 fl5)
-    (predicate5 fl6)
+    (predicate1 object1 object10)
+    (type1 object1)
+    (predicate8 object1 object17)
+    (predicate1 object2 object9)
+    (type1 object2)
+    (predicate8 object2 object15)
+    (predicate1 object3 object8)
+    (type2 object3)
+    (predicate1 object4 object8)
+    (type2 object4)
+    (predicate1 object5 object11)
+    (type2 object5)
+    (predicate1 object6 object9)
+    (type2 object6)
+    (predicate1 object7 object10)
+    (type2 object7)
+    (type3 object8)
+    (type3 object9)
+    (type3 object10)
+    (type3 object11)
+    (predicate3 object12 object13)
+    (predicate3 object13 object14)
+    (predicate3 object14 object15)
+    (predicate3 object15 object16)
+    (predicate3 object16 object17)
+    (predicate3 object17 object18)
+    (type4 object12)
+    (type4 object13)
+    (type4 object14)
+    (type4 object15)
+    (type4 object16)
+    (type4 object17)
+    (type4 object18)
 )
 (:goal (and
     <HYPOTHESIS>

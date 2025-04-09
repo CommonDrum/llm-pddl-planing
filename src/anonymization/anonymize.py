@@ -54,6 +54,10 @@ def anonymize_file(input_file, mapping_file, output_file=None):
     for var, anon_var in mapping["variables"].items():
         anonymized_content = replace_term(anonymized_content, var, anon_var)
     
+    # Replace objects
+    for obj, anon_obj in mapping["objects"].items():
+        anonymized_content = replace_term(anonymized_content, obj, anon_obj)
+    
     # Write the anonymized content to the output file
     os.makedirs(os.path.dirname(output_file), exist_ok=True)
     with open(output_file, 'w') as f:
@@ -90,29 +94,27 @@ def deanonymize_file(input_file, mapping_file, output_file=None):
         "types": {v: k for k, v in mapping["types"].items()},
         "predicates": {v: k for k, v in mapping["predicates"].items()},
         "actions": {v: k for k, v in mapping["actions"].items()},
+        "objects": {v: k for k, v in mapping["objects"].items()},
         "variables": {v: k for k, v in mapping["variables"].items()}
     }
     
-    # Apply each type of reverse mapping
     deanonymized_content = content
     
-    # Replace anonymized types
     for anon_type, type_name in reverse_mapping["types"].items():
         deanonymized_content = replace_term(deanonymized_content, anon_type, type_name)
     
-    # Replace anonymized predicates
     for anon_pred, predicate in reverse_mapping["predicates"].items():
         deanonymized_content = replace_term(deanonymized_content, anon_pred, predicate)
     
-    # Replace anonymized actions
     for anon_action, action in reverse_mapping["actions"].items():
         deanonymized_content = replace_term(deanonymized_content, anon_action, action)
     
-    # Replace anonymized variables
     for anon_var, var in reverse_mapping["variables"].items():
         deanonymized_content = replace_term(deanonymized_content, anon_var, var)
     
-    # Write the deanonymized content to the output file
+    for anon_obj, obj in reverse_mapping["objects"].items():
+        deanonymized_content = replace_term(deanonymized_content, anon_obj, obj)
+
     os.makedirs(os.path.dirname(output_file), exist_ok=True)
     with open(output_file, 'w') as f:
         f.write(deanonymized_content)

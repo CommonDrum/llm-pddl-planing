@@ -3,13 +3,13 @@
 (:type1
 )
 (:init
-(= (predicate5-cost) 0)
-(predicate14)
+(= (total-cost) 0)
+(predicate23)
 )
 (:goal
 (and
 <HYPOTHESIS>
 )
 )
-(:metric minimize (predicate5-cost))
+(:metric minimize (total-cost))
 )

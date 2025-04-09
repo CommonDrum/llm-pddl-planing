@@ -1,109 +1,109 @@
 (define (problem pb7)
-(:domain predicate3)
+(:domain type1)
 (:objects
-        satellite0
-        instrument0
-        instrument1
-        instrument2
-        satellite1
-        instrument3
-        satellite2
-        instrument4
-        instrument5
-        satellite3
-        instrument6
-        instrument7
-        image2
-        image1
-        image0
-        image3
-        Star3
-        GroundStation2
-        Star1
-        GroundStation4
-        GroundStation0
-        Phenomenon5
-        Star6
-        Star7
-        Star8
-        Planet8
-        Planet9
-        Planet10
-        Planet11
-        Planet12
+        object1
+        object2
+        object3
+        object4
+        object5
+        object6
+        object7
+        object8
+        object9
+        object10
+        object11
+        object12
+        object13
+        object14
+        object15
+        object16
+        object17
+        object18
+        object19
+        object20
+        object21
+        object22
+        object23
+        object24
+        object25
+        object26
+        object27
+        object28
+        object29
+        object30
 )
 (:init
-        (predicate3 satellite0)
-        (predicate15 instrument0)
-        (predicate7 instrument7 image1)
-        (predicate7 instrument0 image3)
-        (predicate12 instrument0 Star1)
-        (predicate15 instrument1)
-        (predicate7 instrument1 image3)
-        (predicate12 instrument6 GroundStation0)
-        (predicate15 instrument2)
-        (predicate7 instrument2 image0)
-        (predicate12 instrument2 GroundStation2)
-        (predicate2 instrument0 satellite0)
-        (predicate2 instrument1 satellite0)
-        (predicate2 instrument2 satellite0)
-        (predicate11 satellite0)
-        (predicate6 satellite0 Star6)
-        (predicate3 satellite1)
-        (predicate15 instrument3)
-        (predicate7 instrument3 image0)
-        (predicate7 instrument3 image2)
-        (predicate12 instrument3 GroundStation4)
-        (predicate2 instrument3 satellite1)
-        (predicate11 satellite1)
-        (predicate6 satellite1 GroundStation4)
-        (predicate3 satellite2)
-        (predicate15 instrument4)
-        (predicate7 instrument4 image1)
-        (predicate7 instrument4 image3)
-        (predicate12 instrument4 Star1)
-        (predicate15 instrument5)
-        (predicate7 instrument5 image2)
-        (predicate7 instrument5 image0)
-        (predicate7 instrument5 image1)
-        (predicate12 instrument5 Star1)
-        (predicate2 instrument4 satellite2)
-        (predicate2 instrument5 satellite2)
-        (predicate11 satellite2)
-        (predicate6 satellite2 Star6)
-        (predicate3 satellite3)
-        (predicate15 instrument6)
-        (predicate7 instrument6 image2)
-        (predicate7 instrument6 image1)
-        (predicate7 instrument6 image0)
-        (predicate12 instrument6 GroundStation4)
-        (predicate15 instrument7)
-        (predicate7 instrument7 image3)
-        (predicate7 instrument7 image0)
-        (predicate7 instrument7 image1)
-        (predicate12 instrument7 GroundStation0)
-        (predicate2 instrument5 satellite3)
-        (predicate2 instrument7 satellite3)
-        (predicate11 satellite3)
-        (predicate6 satellite3 GroundStation2)
-        (predicate5 image0)
-        (predicate5 image1)
-        (predicate5 image2)
-        (predicate5 image3)
-        (predicate14 Star3)
-        (predicate14 GroundStation2)
-        (predicate14 Star1)
-        (predicate14 GroundStation4)
-        (predicate14 GroundStation0)
-        (predicate14 Phenomenon5)
-        (predicate14 Star6)
-        (predicate14 Star7)
-        (predicate14 Star8)
-        (predicate14 Planet8)
-        (predicate14 Planet9)
-        (predicate14 Planet10)
-        (predicate14 Planet11)
-        (predicate14 Planet12)
+        (type1 object1)
+        (type3 object2)
+        (predicate2 object12 object14)
+        (predicate2 object2 object16)
+        (predicate8 object2 object19)
+        (type3 object3)
+        (predicate2 object3 object16)
+        (predicate8 object11 object21)
+        (type3 object4)
+        (predicate2 object4 object15)
+        (predicate8 object4 object18)
+        (predicate1 object2 object1)
+        (predicate1 object3 object1)
+        (predicate1 object4 object1)
+        (predicate4 object1)
+        (predicate3 object1 object23)
+        (type1 object5)
+        (type3 object6)
+        (predicate2 object6 object15)
+        (predicate2 object6 object13)
+        (predicate8 object6 object20)
+        (predicate1 object6 object5)
+        (predicate4 object5)
+        (predicate3 object5 object20)
+        (type1 object7)
+        (type3 object8)
+        (predicate2 object8 object14)
+        (predicate2 object8 object16)
+        (predicate8 object8 object19)
+        (type3 object9)
+        (predicate2 object9 object13)
+        (predicate2 object9 object15)
+        (predicate2 object9 object14)
+        (predicate8 object9 object19)
+        (predicate1 object8 object7)
+        (predicate1 object9 object7)
+        (predicate4 object7)
+        (predicate3 object7 object23)
+        (type1 object10)
+        (type3 object11)
+        (predicate2 object11 object13)
+        (predicate2 object11 object14)
+        (predicate2 object11 object15)
+        (predicate8 object11 object20)
+        (type3 object12)
+        (predicate2 object12 object16)
+        (predicate2 object12 object15)
+        (predicate2 object12 object14)
+        (predicate8 object12 object21)
+        (predicate1 object9 object10)
+        (predicate1 object12 object10)
+        (predicate4 object10)
+        (predicate3 object10 object18)
+        (type4 object15)
+        (type4 object14)
+        (type4 object13)
+        (type4 object16)
+        (type2 object17)
+        (type2 object18)
+        (type2 object19)
+        (type2 object20)
+        (type2 object21)
+        (type2 object22)
+        (type2 object23)
+        (type2 object24)
+        (type2 object25)
+        (type2 object26)
+        (type2 object27)
+        (type2 object28)
+        (type2 object29)
+        (type2 object30)
 )
 (:goal (and
 <HYPOTHESIS>
