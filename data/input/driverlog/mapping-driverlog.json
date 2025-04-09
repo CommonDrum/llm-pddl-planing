@@ -1,0 +1,49 @@
+{
+  "types": {
+    "obj": "type1",
+    "truck": "type2",
+    "location": "type3",
+    "driver": "type4"
+  },
+  "objects": {
+    "driver1": "object1",
+    "driver2": "object2",
+    "truck1": "object3",
+    "truck2": "object4",
+    "package1": "object5",
+    "package2": "object6",
+    "s0": "object7",
+    "s1": "object8",
+    "s2": "object9",
+    "p1-0": "object10",
+    "p1-2": "object11"
+  },
+  "predicates": {
+    "OBJ": "predicate1",
+    "TRUCK": "predicate2",
+    "LOCATION": "predicate3",
+    "DRIVER": "predicate4",
+    "at": "predicate5",
+    "in": "predicate6",
+    "driving": "predicate7",
+    "link": "predicate8",
+    "path": "predicate9",
+    "empty": "predicate10"
+  },
+  "actions": {
+    "LOAD-TRUCK": "action1",
+    "UNLOAD-TRUCK": "action2",
+    "BOARD-TRUCK": "action3",
+    "DISEMBARK-TRUCK": "action4",
+    "DRIVE-TRUCK": "action5",
+    "WALK": "action6"
+  },
+  "variables": {
+    "?obj": "var1",
+    "?truck": "var2",
+    "?loc": "var3",
+    "?driver": "var4",
+    "?loc-from": "var5",
+    "?loc-to": "var6"
+  }
+}
