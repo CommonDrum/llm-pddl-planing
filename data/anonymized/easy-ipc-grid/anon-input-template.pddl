@@ -2,9 +2,9 @@
 
 (:domain grid)
 (:objects
-object1
-object2
-object3
+place_0_0
+place_0_1
+place_0_2
 place_0_3
 place_0_4
 place_0_5
@@ -101,10 +101,10 @@ place_9_5
 place_9_6
 place_9_7
 place_9_8
-object100
+place_9_9
 - type1
-object101
-object102
+key_0
+key_1
 key_2
 key_3
 key_4
@@ -118,10 +118,10 @@ key_11
 key_12
 key_13
 key_14
-object116
+key_15
 - type3
-object117
-object118
+shape_0
+shape_1
 shape_2
 shape_3
 shape_4
@@ -135,24 +135,24 @@ shape_11
 shape_12
 shape_13
 shape_14
-object132
+shape_15
 - type2
 )
 (:init
-(predicate4-robot object1)
-(predicate1 object1 object2) (predicate1 object1 place_1_0)
-(predicate1 object2 object1) (predicate1 object2 object3) (predicate1 object2 place_1_1)
-(predicate1 object3 object2) (predicate1 object3 place_0_3) (predicate1 object3 place_1_2)
-(predicate1 place_0_3 object3) (predicate1 place_0_3 place_0_4) (predicate1 place_0_3 place_1_3)
+(predicate4-robot place_0_0)
+(predicate1 place_0_0 place_0_1) (predicate1 place_0_0 place_1_0)
+(predicate1 place_0_1 place_0_0) (predicate1 place_0_1 place_0_2) (predicate1 place_0_1 place_1_1)
+(predicate1 place_0_2 place_0_1) (predicate1 place_0_2 place_0_3) (predicate1 place_0_2 place_1_2)
+(predicate1 place_0_3 place_0_2) (predicate1 place_0_3 place_0_4) (predicate1 place_0_3 place_1_3)
 (predicate1 place_0_4 place_0_3) (predicate1 place_0_4 place_0_5)
 (predicate1 place_0_5 place_0_4) (predicate1 place_0_5 place_0_6) (predicate1 place_0_5 place_1_5)
 (predicate1 place_0_6 place_0_5) (predicate1 place_0_6 place_0_7) (predicate1 place_0_6 place_1_6)
 (predicate1 place_0_7 place_0_6) (predicate1 place_0_7 place_0_8)
 (predicate1 place_0_8 place_0_7) (predicate1 place_0_8 place_0_9) (predicate1 place_0_8 place_1_8)
 (predicate1 place_0_9 place_0_8)
-(predicate1 place_1_0 place_1_1) (predicate1 place_1_0 object1) (predicate1 place_1_0 place_2_0)
-(predicate1 place_1_1 place_1_0) (predicate1 place_1_1 place_1_2) (predicate1 place_1_1 object2)
-(predicate1 place_1_2 place_1_1) (predicate1 place_1_2 place_1_3) (predicate1 place_1_2 object3)
+(predicate1 place_1_0 place_1_1) (predicate1 place_1_0 place_0_0) (predicate1 place_1_0 place_2_0)
+(predicate1 place_1_1 place_1_0) (predicate1 place_1_1 place_1_2) (predicate1 place_1_1 place_0_1)
+(predicate1 place_1_2 place_1_1) (predicate1 place_1_2 place_1_3) (predicate1 place_1_2 place_0_2)
 (predicate1 place_1_3 place_1_2) (predicate1 place_1_3 place_1_4) (predicate1 place_1_3 place_0_3)
 (predicate1 place_1_4 place_1_3) (predicate1 place_1_4 place_1_5)
 (predicate1 place_1_5 place_1_4) (predicate1 place_1_5 place_1_6) (predicate1 place_1_5 place_0_5)
@@ -238,15 +238,15 @@ object132
 (predicate1 place_9_5 place_9_4) (predicate1 place_9_5 place_9_6)
 (predicate1 place_9_6 place_9_5) (predicate1 place_9_6 place_9_7)
 (predicate1 place_9_7 place_9_6) (predicate1 place_9_7 place_9_8) (predicate1 place_9_7 place_8_7)
-(predicate1 place_9_8 place_9_7) (predicate1 place_9_8 object100) (predicate1 place_9_8 place_8_8)
-(predicate1 object100 place_9_8)
-(predicate8 object1)
-(predicate8 object2)
-(predicate8 object3)
+(predicate1 place_9_8 place_9_7) (predicate1 place_9_8 place_9_9) (predicate1 place_9_8 place_8_8)
+(predicate1 place_9_9 place_9_8)
+(predicate8 place_0_0)
+(predicate8 place_0_1)
+(predicate8 place_0_2)
 (predicate8 place_0_3)
 (predicate8 place_0_4)
 (predicate6 place_0_5) (lock-type2 place_0_5 shape_7)
-(predicate6 place_0_6) (lock-type2 place_0_6 object117)
+(predicate6 place_0_6) (lock-type2 place_0_6 shape_0)
 (predicate8 place_0_7)
 (predicate8 place_0_8)
 (predicate8 place_0_9)
@@ -337,18 +337,18 @@ object132
 (predicate8 place_9_0)
 (predicate8 place_9_1)
 (predicate8 place_9_2)
-(predicate6 place_9_3) (lock-type2 place_9_3 object118)
+(predicate6 place_9_3) (lock-type2 place_9_3 shape_1)
 (predicate8 place_9_4)
 (predicate8 place_9_5)
 ;(predicate8 place_9_6)
 (predicate6 place_9_6) (lock-type2 place_9_6 shape_11)
 (predicate8 place_9_7)
 (predicate8 place_9_8)
-(predicate8 object100)
-(predicate4 object101 object1)
-(type3-type2 object101 object117)
-(predicate4 object102 place_9_0)
-(type3-type2 object102 object118)
+(predicate8 place_9_9)
+(predicate4 key_0 place_0_0)
+(type3-type2 key_0 shape_0)
+(predicate4 key_1 place_9_0)
+(type3-type2 key_1 shape_1)
 (predicate4 key_2 place_7_0)
 (type3-type2 key_2 shape_2)
 (predicate4 key_3 place_9_0)
@@ -381,8 +381,8 @@ object132
 (type3-type2 key_14 shape_14)
 (predicate4 key_14 place_8_1)
 
-(type3-type2 object116 object132)
-(predicate4 object116 place_7_5)
+(type3-type2 key_15 shape_15)
+(predicate4 key_15 place_7_5)
 )
 (:goal
 (and 

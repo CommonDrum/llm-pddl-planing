@@ -28,8 +28,8 @@ def anonymize_input():
 
         try:
             mapping_file = path.join(INPUT_DIR, problem_name, "mapping-" + problem_name + ".json")
-            anonymize_file(path.join(INPUT_DIR, problem_name, "input-template.pddl"), mapping_file, path.join(OUTPUT_DIR, problem_name, "anon-input-template.pddl"))
-            anonymize_file(path.join(INPUT_DIR, problem_name, "input-obs.dat"), mapping_file, path.join(OUTPUT_DIR, problem_name, "anon-input-obs.dat"))
+            anonymize_file(path.join(INPUT_DIR, problem_name, "input-template.pddl"), mapping_file, path.join(ANON_DIR, problem_name, "anon-input-template.pddl"))
+            anonymize_file(path.join(INPUT_DIR, problem_name, "input-obs.dat"), mapping_file, path.join(ANON_DIR, problem_name, "anon-input-obs.dat"))
             print(f"Anonymized {problem_name}")
 
         except Exception as e:
@@ -37,5 +37,6 @@ def anonymize_input():
 
 
 if __name__ == "__main__":
-    deanonymize_domains()
+    anonymize_input()
+    #deanonymize_domains()
 
