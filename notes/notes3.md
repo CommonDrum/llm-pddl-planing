@@ -1,2 +1,3 @@
 - Kitechen Problem template is lacking
 - Decided to remove objects anonimization from "miconic" and "sokoban" they have no natural language information. I have to consider how pupular they are and if the model was trained on them and how this might impact the output.
+- INCREASE TOKEN LIMIT FOR CLAUDE AS it does not pass last 5 problmes

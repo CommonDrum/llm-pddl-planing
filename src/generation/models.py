@@ -24,6 +24,10 @@ MODELS = {
         model="deepseek-reasoner",
         temperature=0,
         max_retries=2),
-    
-   
+
+    # Anthropic models
+    "claude-3-7-sonnet": ChatAnthropic(
+        model="claude-3-7-sonnet-20250219",
+        temperature=0,
+        max_retries=2),
 }
