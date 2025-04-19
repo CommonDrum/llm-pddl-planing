@@ -1,4 +1,3 @@
-```pddl
 (define (domain blocks)
   (:requirements :strips :typing)
   (:types block)
@@ -20,13 +19,13 @@
   )
   (:action stack
     :parameters (?x ?y - block)
-    :precondition (and (not (HANDEMPTY) (CLEAR ?y))
+    :precondition ()
     :effect (and (ON ?x ?y) (not (CLEAR ?y)) (CLEAR ?x) (HANDEMPTY))
   )
+
   (:action unstack
     :parameters (?x ?y - block)
     :precondition (and (ON ?x ?y) (CLEAR ?x) (HANDEMPTY))
     :effect (and (not (ON ?x ?y)) (CLEAR ?y) (not (CLEAR ?x)) (not (HANDEMPTY)))
   )
-)
-```
+  )

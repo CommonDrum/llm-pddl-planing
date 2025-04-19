@@ -1,4 +1,3 @@
-```pddl
 (define (domain blocks)
   (:requirements :strips :typing)
   (:types block)
@@ -29,4 +28,3 @@
     :effect (and (holding ?x ?y))
   )
 )
-```
