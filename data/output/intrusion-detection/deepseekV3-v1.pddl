@@ -1,4 +1,3 @@
-```pddl
 (define (domain intrusion-detection)
   (:requirements :strips :typing)
   (:types host)
@@ -41,4 +40,3 @@
     :effect (download-files ?h)
   )
 )
-```

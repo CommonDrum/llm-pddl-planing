@@ -1,4 +1,3 @@
-```pddl
 (define (domain miconic)
   (:requirements :strips :typing)
   (:types passenger floor)
@@ -27,4 +26,3 @@
     :precondition (and (boarded-at ?from) (above ?to ?from))
     :effect (and (not (boarded-at ?from)) (boarded-at ?to)))
 )
-```

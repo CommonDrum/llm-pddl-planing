@@ -1,4 +1,3 @@
-```pddl
 (define (domain zenotravel)
   (:requirements :strips :typing)
   (:types
@@ -42,4 +41,3 @@
     :effect (and (not (flevel ?a ?f1)) (flevel ?a ?f2))
   )
 )
-```

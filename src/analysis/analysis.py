@@ -1,7 +1,7 @@
 import json
 import os
 
-from compare_domains import compare_domains
+from compare_domains import compare_pddl_domains
 
 INPUT_DIR = "data/input"
 ANON_PROCESSED_DIR = "data/anonymized"
@@ -15,7 +15,7 @@ problem_counter = 0
 
 for problem in problems_dataset:
     problem_counter += 1
-    if problem_counter > 1:
+    if problem_counter > 100:
         break
 
     domain = os.path.join(INPUT_DIR, problem, "domain.pddl")
@@ -27,7 +27,8 @@ for problem in problems_dataset:
 
         secondary_domain = os.path.join(OUTPUT_DIR, problem, generated_domain)
 
-        comparison_results = compare_domains(domain, secondary_domain)
+        comparison_results = compare_pddl_domains(domain, secondary_domain)
+        print(comparison_results)
 
         if problem not in all_results:
             all_results[problem] = {}

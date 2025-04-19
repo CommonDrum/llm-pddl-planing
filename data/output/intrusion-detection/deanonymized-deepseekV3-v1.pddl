@@ -1,4 +1,3 @@
-```pddl
 (define (domain intrusion-detection)
   (:requirements :strips :typing)
   (:types host)
@@ -34,4 +33,3 @@
     :effect (data-stolen-from ?x)
   )
 )
-```

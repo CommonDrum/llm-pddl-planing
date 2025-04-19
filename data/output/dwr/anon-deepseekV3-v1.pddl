@@ -1,4 +1,3 @@
-```pddl
 (define (domain dwr)
   (:requirements :strips :typing)
   (:types
@@ -52,4 +51,3 @@
     :effect (and (not (predicate1 ?p ?l)) (predicate1 ?p ?l))
   )
 )
-```

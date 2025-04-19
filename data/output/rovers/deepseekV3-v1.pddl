@@ -1,4 +1,3 @@
-```pddl
 (define (domain rover)
   (:requirements :strips :typing)
   (:types
@@ -86,4 +85,3 @@
     :effect (and (channel_free ?l) (not (have_image ?r ?o ?m)))
   )
 )
-```

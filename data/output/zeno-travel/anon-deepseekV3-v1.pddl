@@ -1,4 +1,3 @@
-```pddl
 (define (domain zenotravel)
   (:requirements :strips :typing)
   (:types
@@ -42,4 +41,3 @@
     :effect (and (not (predicate7 ?a ?f1)) (predicate7 ?a ?f2))
   )
 )
-```

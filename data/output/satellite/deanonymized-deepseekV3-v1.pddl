@@ -1,4 +1,3 @@
-```pddl
 (define (domain pointing)
 (:requirements :strips :typing)
 (:types
@@ -43,4 +42,3 @@
     :effect (power_on ?im)
 )
 )
-```

@@ -1,4 +1,3 @@
-```pddl
 (define (domain grid)
   (:requirements :strips :typing)
   (:types
@@ -29,4 +28,3 @@
     :effect (and (key-shape ?place))
   )
 )
-```
