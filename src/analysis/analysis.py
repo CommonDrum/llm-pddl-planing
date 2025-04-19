@@ -1,14 +1,41 @@
 import json
 import os
 
-from compare_domains import perform_comparison, save_results_to_json
+from compare_domains import compare_domains
 
-domain1_path = os.path.join(os.path.dirname(__file__), "domain1.pddl")
-domain2_path = os.path.join(os.path.dirname(__file__), "domain2.pddl")
+INPUT_DIR = "data/input"
+ANON_PROCESSED_DIR = "data/anonymized"
+OUTPUT_DIR = "data/output"
+
+all_results = {}
+
+problems_dataset = sorted(os.listdir(INPUT_DIR))
+
+problem_counter = 0
+
+for problem in problems_dataset:
+    problem_counter += 1
+    if problem_counter > 1:
+        break
+
+    domain = os.path.join(INPUT_DIR, problem, "domain.pddl")
+    generated_domains = [f for f in os.listdir(os.path.join(OUTPUT_DIR, problem)) if f.endswith(".pddl")]
+    
+    for generated_domain in generated_domains:
+        if generated_domain.startswith("anon"):
+            continue
+
+        secondary_domain = os.path.join(OUTPUT_DIR, problem, generated_domain)
+
+        comparison_results = compare_domains(domain, secondary_domain)
+
+        if problem not in all_results:
+            all_results[problem] = {}
+
+        all_results[problem][generated_domain] = comparison_results
+        
+
+with open("all_results.json", "w") as f:
+    json.dump(all_results, f, indent=4)
 
 
-
-comparison_results = perform_comparison(domain1_path, domain2_path)
-
-if comparison_results:
-    save_results_to_json(comparison_results, "comparison_results.json")
