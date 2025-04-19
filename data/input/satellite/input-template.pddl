@@ -28,7 +28,7 @@
         Star8
         Planet8
         Planet9
-        Planet10
+        Planet11
         Planet11
         Planet12
 )
