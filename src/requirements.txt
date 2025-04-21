@@ -5,7 +5,7 @@ langchain-openai
 langchain-anthropic
 tqdm
 pddl
-sklearn
 numpy
 pandas
+langchain-google-genai
 

@@ -11,6 +11,7 @@ OUTPUT_DIR = "data/output"
 generator = DomainGenerator()
 
 #generator.change_model("claude-3-7-sonnet")
+generator.change_model("gemini-2.5-pro-exp-03-25")
 generator.change_prompt("v3")
 
 prompt = generator.get_prompt_name()

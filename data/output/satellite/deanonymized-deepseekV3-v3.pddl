@@ -1,0 +1,54 @@
+(define (domain satellite)
+(:requirements :strips :typing)
+(:types
+    satellite - object
+    instrument - object
+    image - object
+    Star - object
+    GroundStation - object
+    Phenomenon - object
+    Planet - object
+    phenomenon - object
+    star - object
+    groundstation - object
+    planet - object
+)
+(:predicates
+    (satellite ?o - satellite)
+    (instrument ?o - instrument)
+    (supports ?o1 - instrument ?o2 - image)
+    (calibration_target ?o1 - instrument ?o2 - Star)
+    (on_board ?o1 - instrument ?o2 - satellite)
+    (power_avail ?o - satellite)
+    (pointing ?o1 - satellite ?o2 - Star)
+    (mode ?o - image)
+    (direction ?o - Star)
+    (calibrated ?i - instrument)
+    (pointing ?s - satellite ?d - object)
+    (have_image ?d - object ?i - instrument ?m - object)
+    (supports ?i - instrument ?m - object)
+    (on_board ?i - instrument ?s - satellite)
+    (power_avail ?s - satellite)
+    (power_on ?i - instrument)
+)
+(:action turn_to
+    :parameters (?s - satellite ?d1 - object ?d2 - object)
+    :precondition (and (pointing ?s ?d1))
+    :effect (and (not (pointing ?s ?d1)) (pointing ?s ?d2))
+)
+(:action switch_on
+    :parameters (?i - instrument ?s - satellite)
+    :precondition (and (on_board ?i ?s) (power_avail ?s) (not (power_on ?i)))
+    :effect (and (power_on ?i) (not (power_avail ?s)))
+)
+(:action calibrate
+    :parameters (?s - satellite ?i - instrument ?d - object)
+    :precondition (and (pointing ?s ?d) (on_board ?i ?s) (power_on ?i) (calibrated ?i))
+    :effect (and (have_image ?d ?i ?m) (not (calibrated ?i)))
+)
+(:action take_image
+    :parameters (?s - satellite ?d - object ?i - instrument ?m - object)
+    :precondition (and (pointing ?s ?d) (on_board ?i ?s) (power_on ?i) (supports ?i ?m))
+    :effect (and (have_image ?d ?i ?m)))
+)
+)
