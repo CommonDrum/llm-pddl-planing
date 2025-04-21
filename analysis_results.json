@@ -52,11 +52,11 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "pick-up <-> pick-up": {
-                "similarity_percentage": 65.88,
+                "similarity_percentage": 67.48,
                 "component_scores (string ratio)": {
                     "parameters": 1.0,
-                    "preconditions": 0.55,
-                    "effects": 0.426
+                    "preconditions": 0.557,
+                    "effects": 0.468
                 },
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
@@ -64,11 +64,11 @@
                 ]
             },
             "put-down <-> put-down": {
-                "similarity_percentage": 61.7,
+                "similarity_percentage": 55.49,
                 "component_scores (string ratio)": {
                     "parameters": 1.0,
-                    "preconditions": 0.464,
-                    "effects": 0.387
+                    "preconditions": 0.254,
+                    "effects": 0.411
                 },
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
@@ -76,11 +76,11 @@
                 ]
             },
             "stack <-> stack": {
-                "similarity_percentage": 70.34,
+                "similarity_percentage": 66.88,
                 "component_scores (string ratio)": {
                     "parameters": 1.0,
-                    "preconditions": 0.6,
-                    "effects": 0.51
+                    "preconditions": 0.5,
+                    "effects": 0.506
                 },
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
@@ -88,11 +88,11 @@
                 ]
             },
             "unstack <-> unstack": {
-                "similarity_percentage": 66.79,
+                "similarity_percentage": 56.24,
                 "component_scores (string ratio)": {
                     "parameters": 1.0,
-                    "preconditions": 0.546,
-                    "effects": 0.458
+                    "preconditions": 0.252,
+                    "effects": 0.435
                 },
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
@@ -102,11 +102,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "pick-up <-> pick-up": {
-                "similarity_percentage": 65.66,
+                "similarity_percentage": 52.89,
                 "component_scores (string ratio)": {
                     "parameters": 1.0,
-                    "preconditions": 0.396,
-                    "effects": 0.574
+                    "preconditions": 0.38,
+                    "effects": 0.206
                 },
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
@@ -114,11 +114,11 @@
                 ]
             },
             "put-down <-> put-down": {
-                "similarity_percentage": 74.37,
+                "similarity_percentage": 56.98,
                 "component_scores (string ratio)": {
                     "parameters": 1.0,
-                    "preconditions": 0.631,
-                    "effects": 0.6
+                    "preconditions": 0.434,
+                    "effects": 0.276
                 },
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
@@ -126,11 +126,11 @@
                 ]
             },
             "stack <-> stack": {
-                "similarity_percentage": 63.5,
+                "similarity_percentage": 58.31,
                 "component_scores (string ratio)": {
                     "parameters": 0.765,
-                    "preconditions": 0.596,
-                    "effects": 0.544
+                    "preconditions": 0.547,
+                    "effects": 0.438
                 },
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
@@ -138,11 +138,11 @@
                 ]
             },
             "unstack <-> unstack": {
-                "similarity_percentage": 52.38,
+                "similarity_percentage": 57.28,
                 "component_scores (string ratio)": {
                     "parameters": 0.765,
-                    "preconditions": 0.507,
-                    "effects": 0.299
+                    "preconditions": 0.345,
+                    "effects": 0.609
                 },
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
@@ -442,11 +442,11 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "Drive <-> Drive": {
-                "similarity_percentage": 50.17,
+                "similarity_percentage": 49.17,
                 "component_scores (string ratio)": {
-                    "parameters": 0.217,
-                    "preconditions": 0.65,
-                    "effects": 0.637
+                    "parameters": 0.213,
+                    "preconditions": 0.639,
+                    "effects": 0.624
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -454,11 +454,11 @@
                 ]
             },
             "Drop <-> Drop": {
-                "similarity_percentage": 56.29,
+                "similarity_percentage": 33.14,
                 "component_scores (string ratio)": {
-                    "parameters": 0.784,
-                    "preconditions": 0.465,
-                    "effects": 0.44
+                    "parameters": 0.299,
+                    "preconditions": 0.389,
+                    "effects": 0.306
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -466,11 +466,11 @@
                 ]
             },
             "Lift <-> Lift": {
-                "similarity_percentage": 53.85,
+                "similarity_percentage": 32.77,
                 "component_scores (string ratio)": {
-                    "parameters": 0.784,
-                    "preconditions": 0.46,
-                    "effects": 0.372
+                    "parameters": 0.299,
+                    "preconditions": 0.407,
+                    "effects": 0.277
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -478,11 +478,11 @@
                 ]
             },
             "Load <-> Load": {
-                "similarity_percentage": 47.72,
+                "similarity_percentage": 38.99,
                 "component_scores (string ratio)": {
-                    "parameters": 0.647,
-                    "preconditions": 0.443,
-                    "effects": 0.342
+                    "parameters": 0.308,
+                    "preconditions": 0.485,
+                    "effects": 0.376
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -490,11 +490,11 @@
                 ]
             },
             "Unload <-> Unload": {
-                "similarity_percentage": 49.31,
+                "similarity_percentage": 41.06,
                 "component_scores (string ratio)": {
-                    "parameters": 0.647,
-                    "preconditions": 0.442,
-                    "effects": 0.39
+                    "parameters": 0.308,
+                    "preconditions": 0.528,
+                    "effects": 0.396
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -504,11 +504,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "Drive <-> Drive": {
-                "similarity_percentage": 83.04,
+                "similarity_percentage": 47.54,
                 "component_scores (string ratio)": {
-                    "parameters": 0.507,
-                    "preconditions": 0.984,
-                    "effects": 1.0
+                    "parameters": 0.657,
+                    "preconditions": 0.506,
+                    "effects": 0.263
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -516,11 +516,11 @@
                 ]
             },
             "Drop <-> Drop": {
-                "similarity_percentage": 57.42,
+                "similarity_percentage": 37.49,
                 "component_scores (string ratio)": {
-                    "parameters": 0.5,
-                    "preconditions": 0.63,
-                    "effects": 0.592
+                    "parameters": 0.716,
+                    "preconditions": 0.305,
+                    "effects": 0.104
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -528,11 +528,11 @@
                 ]
             },
             "Lift <-> Lift": {
-                "similarity_percentage": 49.0,
+                "similarity_percentage": 39.83,
                 "component_scores (string ratio)": {
-                    "parameters": 0.5,
-                    "preconditions": 0.521,
-                    "effects": 0.448
+                    "parameters": 0.745,
+                    "preconditions": 0.358,
+                    "effects": 0.092
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -540,11 +540,11 @@
                 ]
             },
             "Load <-> Load": {
-                "similarity_percentage": 61.17,
+                "similarity_percentage": 45.19,
                 "component_scores (string ratio)": {
-                    "parameters": 0.511,
-                    "preconditions": 0.692,
-                    "effects": 0.632
+                    "parameters": 0.804,
+                    "preconditions": 0.379,
+                    "effects": 0.172
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -552,11 +552,11 @@
                 ]
             },
             "Unload <-> Unload": {
-                "similarity_percentage": 55.61,
+                "similarity_percentage": 48.85,
                 "component_scores (string ratio)": {
-                    "parameters": 0.511,
-                    "preconditions": 0.607,
-                    "effects": 0.55
+                    "parameters": 0.804,
+                    "preconditions": 0.505,
+                    "effects": 0.156
                 },
                 "files": [
                     "data/input\\depots\\domain.pddl",
@@ -893,11 +893,11 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "BOARD-TRUCK <-> BOARD-TRUCK": {
-                "similarity_percentage": 43.58,
+                "similarity_percentage": 26.49,
                 "component_scores (string ratio)": {
-                    "parameters": 0.526,
-                    "preconditions": 0.349,
-                    "effects": 0.432
+                    "parameters": 0.273,
+                    "preconditions": 0.397,
+                    "effects": 0.125
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
@@ -905,11 +905,11 @@
                 ]
             },
             "DISEMBARK-TRUCK <-> DISEMBARK-TRUCK": {
-                "similarity_percentage": 54.42,
+                "similarity_percentage": 25.97,
                 "component_scores (string ratio)": {
-                    "parameters": 0.526,
-                    "preconditions": 0.566,
-                    "effects": 0.541
+                    "parameters": 0.273,
+                    "preconditions": 0.371,
+                    "effects": 0.135
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
@@ -917,11 +917,11 @@
                 ]
             },
             "DRIVE-TRUCK <-> DRIVE-TRUCK": {
-                "similarity_percentage": 54.32,
+                "similarity_percentage": 27.27,
                 "component_scores (string ratio)": {
-                    "parameters": 0.506,
-                    "preconditions": 0.522,
-                    "effects": 0.602
+                    "parameters": 0.269,
+                    "preconditions": 0.377,
+                    "effects": 0.172
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
@@ -929,11 +929,11 @@
                 ]
             },
             "LOAD-TRUCK <-> LOAD-TRUCK": {
-                "similarity_percentage": 48.15,
+                "similarity_percentage": 38.57,
                 "component_scores (string ratio)": {
-                    "parameters": 0.449,
-                    "preconditions": 0.45,
-                    "effects": 0.545
+                    "parameters": 0.439,
+                    "preconditions": 0.51,
+                    "effects": 0.208
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
@@ -941,11 +941,11 @@
                 ]
             },
             "UNLOAD-TRUCK <-> UNLOAD-TRUCK": {
-                "similarity_percentage": 54.25,
+                "similarity_percentage": 36.47,
                 "component_scores (string ratio)": {
-                    "parameters": 0.449,
-                    "preconditions": 0.555,
-                    "effects": 0.623
+                    "parameters": 0.439,
+                    "preconditions": 0.447,
+                    "effects": 0.208
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
@@ -953,11 +953,11 @@
                 ]
             },
             "WALK <-> WALK": {
-                "similarity_percentage": 64.78,
+                "similarity_percentage": 30.26,
                 "component_scores (string ratio)": {
-                    "parameters": 0.576,
-                    "preconditions": 0.603,
-                    "effects": 0.764
+                    "parameters": 0.28,
+                    "preconditions": 0.461,
+                    "effects": 0.167
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
@@ -966,72 +966,72 @@
             }
         },
         "deanonymized-deepseekV3-v3.pddl": {
-            "BOARD-TRUCK <-> board-truck": {
-                "similarity_percentage": 53.97,
+            "BOARD-TRUCK <-> BOARD-TRUCK": {
+                "similarity_percentage": 40.5,
                 "component_scores (string ratio)": {
-                    "parameters": 0.585,
+                    "parameters": 0.277,
+                    "preconditions": 0.42,
+                    "effects": 0.518
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "DISEMBARK-TRUCK <-> DISEMBARK-TRUCK": {
+                "similarity_percentage": 41.07,
+                "component_scores (string ratio)": {
+                    "parameters": 0.277,
+                    "preconditions": 0.427,
+                    "effects": 0.528
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "DRIVE-TRUCK <-> DRIVE-TRUCK": {
+                "similarity_percentage": 45.48,
+                "component_scores (string ratio)": {
+                    "parameters": 0.295,
+                    "preconditions": 0.429,
+                    "effects": 0.641
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "LOAD-TRUCK <-> LOAD-TRUCK": {
+                "similarity_percentage": 54.34,
+                "component_scores (string ratio)": {
+                    "parameters": 0.355,
                     "preconditions": 0.525,
-                    "effects": 0.51
+                    "effects": 0.75
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
                     "data/output\\driverlog\\deanonymized-deepseekV3-v3.pddl"
                 ]
             },
-            "DISEMBARK-TRUCK <-> disembark-truck": {
-                "similarity_percentage": 55.52,
+            "UNLOAD-TRUCK <-> UNLOAD-TRUCK": {
+                "similarity_percentage": 53.79,
                 "component_scores (string ratio)": {
-                    "parameters": 0.585,
-                    "preconditions": 0.488,
-                    "effects": 0.593
+                    "parameters": 0.355,
+                    "preconditions": 0.509,
+                    "effects": 0.75
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
                     "data/output\\driverlog\\deanonymized-deepseekV3-v3.pddl"
                 ]
             },
-            "DRIVE-TRUCK <-> drive-truck": {
-                "similarity_percentage": 53.63,
+            "WALK <-> WALK": {
+                "similarity_percentage": 48.51,
                 "component_scores (string ratio)": {
-                    "parameters": 0.592,
-                    "preconditions": 0.462,
-                    "effects": 0.556
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-deepseekV3-v3.pddl"
-                ]
-            },
-            "LOAD-TRUCK <-> load-truck": {
-                "similarity_percentage": 50.94,
-                "component_scores (string ratio)": {
-                    "parameters": 0.4,
-                    "preconditions": 0.538,
-                    "effects": 0.59
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-deepseekV3-v3.pddl"
-                ]
-            },
-            "UNLOAD-TRUCK <-> unload-truck": {
-                "similarity_percentage": 50.25,
-                "component_scores (string ratio)": {
-                    "parameters": 0.4,
-                    "preconditions": 0.569,
-                    "effects": 0.538
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-deepseekV3-v3.pddl"
-                ]
-            },
-            "WALK <-> walk": {
-                "similarity_percentage": 54.17,
-                "component_scores (string ratio)": {
-                    "parameters": 0.526,
-                    "preconditions": 0.555,
-                    "effects": 0.543
+                    "parameters": 0.31,
+                    "preconditions": 0.471,
+                    "effects": 0.674
                 },
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
@@ -1416,10 +1416,10 @@
                 ]
             },
             "move <-> move": {
-                "similarity_percentage": 63.15,
+                "similarity_percentage": 63.33,
                 "component_scores (string ratio)": {
                     "parameters": 0.923,
-                    "preconditions": 0.46,
+                    "preconditions": 0.466,
                     "effects": 0.511
                 },
                 "files": [
@@ -1428,10 +1428,10 @@
                 ]
             },
             "put <-> put": {
-                "similarity_percentage": 39.41,
+                "similarity_percentage": 39.38,
                 "component_scores (string ratio)": {
                     "parameters": 0.808,
-                    "preconditions": 0.295,
+                    "preconditions": 0.294,
                     "effects": 0.079
                 },
                 "files": [
@@ -1440,10 +1440,10 @@
                 ]
             },
             "take <-> take": {
-                "similarity_percentage": 38.9,
+                "similarity_percentage": 38.96,
                 "component_scores (string ratio)": {
                     "parameters": 0.808,
-                    "preconditions": 0.286,
+                    "preconditions": 0.288,
                     "effects": 0.073
                 },
                 "files": [
@@ -1466,11 +1466,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "load <-> load": {
-                "similarity_percentage": 63.09,
+                "similarity_percentage": 60.95,
                 "component_scores (string ratio)": {
                     "parameters": 0.92,
-                    "preconditions": 0.538,
-                    "effects": 0.435
+                    "preconditions": 0.429,
+                    "effects": 0.48
                 },
                 "files": [
                     "data/input\\dwr\\domain.pddl",
@@ -1478,11 +1478,11 @@
                 ]
             },
             "move <-> move": {
-                "similarity_percentage": 63.67,
+                "similarity_percentage": 52.3,
                 "component_scores (string ratio)": {
-                    "parameters": 0.822,
-                    "preconditions": 0.54,
-                    "effects": 0.548
+                    "parameters": 0.638,
+                    "preconditions": 0.467,
+                    "effects": 0.464
                 },
                 "files": [
                     "data/input\\dwr\\domain.pddl",
@@ -1490,11 +1490,11 @@
                 ]
             },
             "put <-> put": {
-                "similarity_percentage": 60.13,
+                "similarity_percentage": 63.01,
                 "component_scores (string ratio)": {
                     "parameters": 0.901,
                     "preconditions": 0.492,
-                    "effects": 0.411
+                    "effects": 0.497
                 },
                 "files": [
                     "data/input\\dwr\\domain.pddl",
@@ -1502,11 +1502,11 @@
                 ]
             },
             "take <-> take": {
-                "similarity_percentage": 63.54,
+                "similarity_percentage": 63.04,
                 "component_scores (string ratio)": {
                     "parameters": 0.901,
-                    "preconditions": 0.523,
-                    "effects": 0.482
+                    "preconditions": 0.496,
+                    "effects": 0.495
                 },
                 "files": [
                     "data/input\\dwr\\domain.pddl",
@@ -1514,11 +1514,11 @@
                 ]
             },
             "unload <-> unload": {
-                "similarity_percentage": 58.45,
+                "similarity_percentage": 39.81,
                 "component_scores (string ratio)": {
                     "parameters": 0.92,
-                    "preconditions": 0.455,
-                    "effects": 0.378
+                    "preconditions": 0.163,
+                    "effects": 0.111
                 },
                 "files": [
                     "data/input\\dwr\\domain.pddl",
@@ -1878,10 +1878,10 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "move <-> move": {
-                "similarity_percentage": 71.07,
+                "similarity_percentage": 51.42,
                 "component_scores (string ratio)": {
-                    "parameters": 0.732,
-                    "preconditions": 0.681,
+                    "parameters": 0.449,
+                    "preconditions": 0.374,
                     "effects": 0.719
                 },
                 "files": [
@@ -1890,10 +1890,10 @@
                 ]
             },
             "pickup <-> pickup": {
-                "similarity_percentage": 60.78,
+                "similarity_percentage": 64.93,
                 "component_scores (string ratio)": {
                     "parameters": 0.857,
-                    "preconditions": 0.423,
+                    "preconditions": 0.547,
                     "effects": 0.543
                 },
                 "files": [
@@ -1902,11 +1902,11 @@
                 ]
             },
             "unlock <-> unlock": {
-                "similarity_percentage": 56.02,
+                "similarity_percentage": 63.95,
                 "component_scores (string ratio)": {
-                    "parameters": 0.86,
-                    "preconditions": 0.427,
-                    "effects": 0.394
+                    "parameters": 0.772,
+                    "preconditions": 0.48,
+                    "effects": 0.667
                 },
                 "files": [
                     "data/input\\easy-ipc-grid\\domain.pddl",
@@ -1916,11 +1916,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "move <-> move": {
-                "similarity_percentage": 50.74,
+                "similarity_percentage": 60.06,
                 "component_scores (string ratio)": {
                     "parameters": 0.732,
-                    "preconditions": 0.331,
-                    "effects": 0.459
+                    "preconditions": 0.561,
+                    "effects": 0.509
                 },
                 "files": [
                     "data/input\\easy-ipc-grid\\domain.pddl",
@@ -1928,11 +1928,11 @@
                 ]
             },
             "pickup <-> pickup": {
-                "similarity_percentage": 59.8,
+                "similarity_percentage": 79.57,
                 "component_scores (string ratio)": {
                     "parameters": 0.939,
-                    "preconditions": 0.494,
-                    "effects": 0.361
+                    "preconditions": 0.743,
+                    "effects": 0.706
                 },
                 "files": [
                     "data/input\\easy-ipc-grid\\domain.pddl",
@@ -1940,11 +1940,11 @@
                 ]
             },
             "unlock <-> unlock": {
-                "similarity_percentage": 43.11,
+                "similarity_percentage": 60.85,
                 "component_scores (string ratio)": {
                     "parameters": 0.86,
-                    "preconditions": 0.433,
-                    "effects": 0.0
+                    "preconditions": 0.435,
+                    "effects": 0.531
                 },
                 "files": [
                     "data/input\\easy-ipc-grid\\domain.pddl",
@@ -2172,10 +2172,10 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "board <-> board": {
-                "similarity_percentage": 40.89,
+                "similarity_percentage": 37.48,
                 "component_scores (string ratio)": {
                     "parameters": 0.667,
-                    "preconditions": 0.425,
+                    "preconditions": 0.323,
                     "effects": 0.135
                 },
                 "files": [
@@ -2196,10 +2196,10 @@
                 ]
             },
             "sail <-> sail": {
-                "similarity_percentage": 53.4,
+                "similarity_percentage": 52.44,
                 "component_scores (string ratio)": {
                     "parameters": 1.0,
-                    "preconditions": 0.423,
+                    "preconditions": 0.395,
                     "effects": 0.179
                 },
                 "files": [
@@ -2210,11 +2210,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "board <-> board": {
-                "similarity_percentage": 36.65,
+                "similarity_percentage": 39.13,
                 "component_scores (string ratio)": {
-                    "parameters": 0.316,
-                    "preconditions": 0.402,
-                    "effects": 0.382
+                    "parameters": 0.353,
+                    "preconditions": 0.476,
+                    "effects": 0.345
                 },
                 "files": [
                     "data/input\\ferry\\domain.pddl",
@@ -2222,11 +2222,11 @@
                 ]
             },
             "debark <-> debark": {
-                "similarity_percentage": 43.09,
+                "similarity_percentage": 37.9,
                 "component_scores (string ratio)": {
-                    "parameters": 0.359,
-                    "preconditions": 0.519,
-                    "effects": 0.415
+                    "parameters": 0.343,
+                    "preconditions": 0.422,
+                    "effects": 0.372
                 },
                 "files": [
                     "data/input\\ferry\\domain.pddl",
@@ -2234,11 +2234,11 @@
                 ]
             },
             "sail <-> sail": {
-                "similarity_percentage": 33.22,
+                "similarity_percentage": 46.96,
                 "component_scores (string ratio)": {
-                    "parameters": 0.45,
-                    "preconditions": 0.368,
-                    "effects": 0.179
+                    "parameters": 0.294,
+                    "preconditions": 0.559,
+                    "effects": 0.556
                 },
                 "files": [
                     "data/input\\ferry\\domain.pddl",
@@ -2479,11 +2479,11 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "break-into <-> break-into": {
-                "similarity_percentage": 71.19,
+                "similarity_percentage": 48.43,
                 "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.584,
-                    "effects": 0.552
+                    "parameters": 0.519,
+                    "preconditions": 0.434,
+                    "effects": 0.5
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2491,11 +2491,11 @@
                 ]
             },
             "clean <-> clean": {
-                "similarity_percentage": 71.63,
+                "similarity_percentage": 43.63,
                 "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.592,
-                    "effects": 0.557
+                    "parameters": 0.519,
+                    "preconditions": 0.369,
+                    "effects": 0.421
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2503,11 +2503,11 @@
                 ]
             },
             "download-files <-> download-files": {
-                "similarity_percentage": 66.22,
+                "similarity_percentage": 49.15,
                 "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.494,
-                    "effects": 0.493
+                    "parameters": 0.519,
+                    "preconditions": 0.464,
+                    "effects": 0.492
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2515,11 +2515,11 @@
                 ]
             },
             "gain-root <-> gain-root": {
-                "similarity_percentage": 63.85,
+                "similarity_percentage": 47.11,
                 "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.51,
-                    "effects": 0.406
+                    "parameters": 0.519,
+                    "preconditions": 0.433,
+                    "effects": 0.462
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2527,11 +2527,11 @@
                 ]
             },
             "modify-files <-> modify-files": {
-                "similarity_percentage": 68.09,
+                "similarity_percentage": 46.15,
                 "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.558,
-                    "effects": 0.485
+                    "parameters": 0.519,
+                    "preconditions": 0.425,
+                    "effects": 0.441
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2539,11 +2539,11 @@
                 ]
             },
             "recon <-> recon": {
-                "similarity_percentage": 70.92,
+                "similarity_percentage": 47.03,
                 "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.592,
-                    "effects": 0.536
+                    "parameters": 0.519,
+                    "preconditions": 0.426,
+                    "effects": 0.467
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2553,11 +2553,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "break-into <-> break-into": {
-                "similarity_percentage": 55.64,
+                "similarity_percentage": 68.01,
                 "component_scores (string ratio)": {
                     "parameters": 0.889,
-                    "preconditions": 0.385,
-                    "effects": 0.395
+                    "preconditions": 0.522,
+                    "effects": 0.63
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2565,11 +2565,11 @@
                 ]
             },
             "clean <-> clean": {
-                "similarity_percentage": 51.25,
+                "similarity_percentage": 66.54,
                 "component_scores (string ratio)": {
                     "parameters": 0.889,
-                    "preconditions": 0.315,
-                    "effects": 0.333
+                    "preconditions": 0.519,
+                    "effects": 0.588
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2577,11 +2577,11 @@
                 ]
             },
             "download-files <-> download-files": {
-                "similarity_percentage": 51.41,
+                "similarity_percentage": 64.18,
                 "component_scores (string ratio)": {
                     "parameters": 0.889,
-                    "preconditions": 0.312,
-                    "effects": 0.341
+                    "preconditions": 0.491,
+                    "effects": 0.545
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2589,11 +2589,11 @@
                 ]
             },
             "gain-root <-> gain-root": {
-                "similarity_percentage": 53.01,
+                "similarity_percentage": 66.11,
                 "component_scores (string ratio)": {
                     "parameters": 0.889,
-                    "preconditions": 0.329,
-                    "effects": 0.372
+                    "preconditions": 0.518,
+                    "effects": 0.576
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2601,11 +2601,11 @@
                 ]
             },
             "modify-files <-> modify-files": {
-                "similarity_percentage": 50.89,
+                "similarity_percentage": 62.23,
                 "component_scores (string ratio)": {
                     "parameters": 0.889,
-                    "preconditions": 0.313,
-                    "effects": 0.325
+                    "preconditions": 0.487,
+                    "effects": 0.491
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -2613,11 +2613,11 @@
                 ]
             },
             "recon <-> recon": {
-                "similarity_percentage": 65.09,
+                "similarity_percentage": 67.31,
                 "component_scores (string ratio)": {
                     "parameters": 0.889,
-                    "preconditions": 0.521,
-                    "effects": 0.543
+                    "preconditions": 0.538,
+                    "effects": 0.593
                 },
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
@@ -3013,9 +3013,9 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "TAKE <-> TAKE": {
-                "similarity_percentage": 70.26,
+                "similarity_percentage": 77.96,
                 "component_scores (string ratio)": {
-                    "parameters": 0.769,
+                    "parameters": 1.0,
                     "preconditions": 0.667,
                     "effects": 0.672
                 },
@@ -3025,11 +3025,11 @@
                 ]
             },
             "USE <-> USE": {
-                "similarity_percentage": 64.06,
+                "similarity_percentage": 66.95,
                 "component_scores (string ratio)": {
                     "parameters": 0.593,
-                    "preconditions": 0.663,
-                    "effects": 0.667
+                    "preconditions": 0.699,
+                    "effects": 0.717
                 },
                 "files": [
                     "data/input\\kitchen\\domain.pddl",
@@ -3039,9 +3039,9 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "TAKE <-> TAKE": {
-                "similarity_percentage": 30.46,
+                "similarity_percentage": 40.35,
                 "component_scores (string ratio)": {
-                    "parameters": 0.583,
+                    "parameters": 0.88,
                     "preconditions": 0.263,
                     "effects": 0.068
                 },
@@ -3051,9 +3051,9 @@
                 ]
             },
             "USE <-> USE": {
-                "similarity_percentage": 24.61,
+                "similarity_percentage": 24.09,
                 "component_scores (string ratio)": {
-                    "parameters": 0.4,
+                    "parameters": 0.385,
                     "preconditions": 0.268,
                     "effects": 0.07
                 },
@@ -3247,11 +3247,11 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "DRIVE-TRUCK <-> DRIVE-TRUCK": {
-                "similarity_percentage": 55.94,
+                "similarity_percentage": 45.87,
                 "component_scores (string ratio)": {
-                    "parameters": 0.496,
-                    "preconditions": 0.527,
-                    "effects": 0.655
+                    "parameters": 0.424,
+                    "preconditions": 0.463,
+                    "effects": 0.489
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3259,11 +3259,11 @@
                 ]
             },
             "FLY-AIRPLANE <-> FLY-AIRPLANE": {
-                "similarity_percentage": 60.99,
+                "similarity_percentage": 48.46,
                 "component_scores (string ratio)": {
-                    "parameters": 0.485,
-                    "preconditions": 0.655,
-                    "effects": 0.689
+                    "parameters": 0.368,
+                    "preconditions": 0.547,
+                    "effects": 0.538
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3271,11 +3271,11 @@
                 ]
             },
             "LOAD-AIRPLANE <-> LOAD-AIRPLANE": {
-                "similarity_percentage": 61.4,
+                "similarity_percentage": 53.44,
                 "component_scores (string ratio)": {
-                    "parameters": 0.43,
-                    "preconditions": 0.726,
-                    "effects": 0.686
+                    "parameters": 0.333,
+                    "preconditions": 0.645,
+                    "effects": 0.625
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3283,11 +3283,11 @@
                 ]
             },
             "LOAD-TRUCK <-> LOAD-TRUCK": {
-                "similarity_percentage": 59.51,
+                "similarity_percentage": 51.02,
                 "component_scores (string ratio)": {
-                    "parameters": 0.414,
-                    "preconditions": 0.705,
-                    "effects": 0.667
+                    "parameters": 0.3,
+                    "preconditions": 0.625,
+                    "effects": 0.606
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3295,11 +3295,11 @@
                 ]
             },
             "UNLOAD-AIRPLANE <-> UNLOAD-AIRPLANE": {
-                "similarity_percentage": 60.43,
+                "similarity_percentage": 52.68,
                 "component_scores (string ratio)": {
-                    "parameters": 0.43,
-                    "preconditions": 0.696,
-                    "effects": 0.686
+                    "parameters": 0.333,
+                    "preconditions": 0.622,
+                    "effects": 0.625
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3307,11 +3307,11 @@
                 ]
             },
             "UNLOAD-TRUCK <-> UNLOAD-TRUCK": {
-                "similarity_percentage": 55.86,
+                "similarity_percentage": 48.14,
                 "component_scores (string ratio)": {
-                    "parameters": 0.414,
-                    "preconditions": 0.595,
-                    "effects": 0.667
+                    "parameters": 0.3,
+                    "preconditions": 0.539,
+                    "effects": 0.606
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3321,11 +3321,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "DRIVE-TRUCK <-> DRIVE-TRUCK": {
-                "similarity_percentage": 73.05,
+                "similarity_percentage": 71.2,
                 "component_scores (string ratio)": {
-                    "parameters": 0.69,
-                    "preconditions": 0.679,
-                    "effects": 0.822
+                    "parameters": 0.673,
+                    "preconditions": 0.66,
+                    "effects": 0.804
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3333,11 +3333,11 @@
                 ]
             },
             "FLY-AIRPLANE <-> FLY-AIRPLANE": {
-                "similarity_percentage": 65.76,
+                "similarity_percentage": 44.6,
                 "component_scores (string ratio)": {
-                    "parameters": 0.641,
-                    "preconditions": 0.561,
-                    "effects": 0.771
+                    "parameters": 0.486,
+                    "preconditions": 0.456,
+                    "effects": 0.395
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3345,11 +3345,11 @@
                 ]
             },
             "LOAD-AIRPLANE <-> LOAD-AIRPLANE": {
-                "similarity_percentage": 51.73,
+                "similarity_percentage": 27.44,
                 "component_scores (string ratio)": {
-                    "parameters": 0.527,
-                    "preconditions": 0.507,
-                    "effects": 0.518
+                    "parameters": 0.625,
+                    "preconditions": 0.198,
+                    "effects": 0.0
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3357,11 +3357,11 @@
                 ]
             },
             "LOAD-TRUCK <-> LOAD-TRUCK": {
-                "similarity_percentage": 65.41,
+                "similarity_percentage": 70.83,
                 "component_scores (string ratio)": {
-                    "parameters": 0.512,
-                    "preconditions": 0.694,
-                    "effects": 0.756
+                    "parameters": 0.741,
+                    "preconditions": 0.689,
+                    "effects": 0.695
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3369,11 +3369,11 @@
                 ]
             },
             "UNLOAD-AIRPLANE <-> UNLOAD-AIRPLANE": {
-                "similarity_percentage": 49.34,
+                "similarity_percentage": 28.24,
                 "component_scores (string ratio)": {
-                    "parameters": 0.527,
-                    "preconditions": 0.482,
-                    "effects": 0.471
+                    "parameters": 0.625,
+                    "preconditions": 0.222,
+                    "effects": 0.0
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3381,11 +3381,11 @@
                 ]
             },
             "UNLOAD-TRUCK <-> UNLOAD-TRUCK": {
-                "similarity_percentage": 63.69,
+                "similarity_percentage": 66.48,
                 "component_scores (string ratio)": {
-                    "parameters": 0.512,
-                    "preconditions": 0.667,
-                    "effects": 0.732
+                    "parameters": 0.756,
+                    "preconditions": 0.592,
+                    "effects": 0.646
                 },
                 "files": [
                     "data/input\\logistics\\domain.pddl",
@@ -3817,11 +3817,11 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "board <-> board": {
-                "similarity_percentage": 51.4,
+                "similarity_percentage": 43.3,
                 "component_scores (string ratio)": {
-                    "parameters": 0.333,
-                    "preconditions": 0.738,
-                    "effects": 0.471
+                    "parameters": 0.385,
+                    "preconditions": 0.603,
+                    "effects": 0.311
                 },
                 "files": [
                     "data/input\\miconic\\domain.pddl",
@@ -3829,11 +3829,11 @@
                 ]
             },
             "depart <-> depart": {
-                "similarity_percentage": 40.52,
+                "similarity_percentage": 50.0,
                 "component_scores (string ratio)": {
-                    "parameters": 0.387,
-                    "preconditions": 0.624,
-                    "effects": 0.204
+                    "parameters": 0.444,
+                    "preconditions": 0.598,
+                    "effects": 0.458
                 },
                 "files": [
                     "data/input\\miconic\\domain.pddl",
@@ -3841,10 +3841,10 @@
                 ]
             },
             "down <-> down": {
-                "similarity_percentage": 42.01,
+                "similarity_percentage": 48.25,
                 "component_scores (string ratio)": {
-                    "parameters": 0.467,
-                    "preconditions": 0.566,
+                    "parameters": 0.667,
+                    "preconditions": 0.554,
                     "effects": 0.227
                 },
                 "files": [
@@ -3853,10 +3853,10 @@
                 ]
             },
             "up <-> up": {
-                "similarity_percentage": 44.67,
+                "similarity_percentage": 50.69,
                 "component_scores (string ratio)": {
-                    "parameters": 0.467,
-                    "preconditions": 0.646,
+                    "parameters": 0.667,
+                    "preconditions": 0.627,
                     "effects": 0.227
                 },
                 "files": [
@@ -3867,11 +3867,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "board <-> board": {
-                "similarity_percentage": 44.55,
+                "similarity_percentage": 26.66,
                 "component_scores (string ratio)": {
-                    "parameters": 0.333,
-                    "preconditions": 0.566,
-                    "effects": 0.438
+                    "parameters": 0.556,
+                    "preconditions": 0.207,
+                    "effects": 0.037
                 },
                 "files": [
                     "data/input\\miconic\\domain.pddl",
@@ -3879,11 +3879,11 @@
                 ]
             },
             "depart <-> depart": {
-                "similarity_percentage": 51.19,
+                "similarity_percentage": 61.39,
                 "component_scores (string ratio)": {
-                    "parameters": 0.387,
-                    "preconditions": 0.606,
-                    "effects": 0.543
+                    "parameters": 0.632,
+                    "preconditions": 0.598,
+                    "effects": 0.612
                 },
                 "files": [
                     "data/input\\miconic\\domain.pddl",
@@ -3891,11 +3891,11 @@
                 ]
             },
             "down <-> down": {
-                "similarity_percentage": 63.71,
+                "similarity_percentage": 62.42,
                 "component_scores (string ratio)": {
-                    "parameters": 0.312,
-                    "preconditions": 0.699,
-                    "effects": 0.9
+                    "parameters": 0.636,
+                    "preconditions": 0.723,
+                    "effects": 0.514
                 },
                 "files": [
                     "data/input\\miconic\\domain.pddl",
@@ -3903,11 +3903,11 @@
                 ]
             },
             "up <-> up": {
-                "similarity_percentage": 63.71,
+                "similarity_percentage": 63.08,
                 "component_scores (string ratio)": {
-                    "parameters": 0.312,
-                    "preconditions": 0.699,
-                    "effects": 0.9
+                    "parameters": 0.636,
+                    "preconditions": 0.743,
+                    "effects": 0.514
                 },
                 "files": [
                     "data/input\\miconic\\domain.pddl",
@@ -4160,10 +4160,10 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "calibrate <-> calibrate": {
-                "similarity_percentage": 37.83,
+                "similarity_percentage": 38.7,
                 "component_scores (string ratio)": {
                     "parameters": 0.412,
-                    "preconditions": 0.375,
+                    "preconditions": 0.402,
                     "effects": 0.348
                 },
                 "files": [
@@ -4171,11 +4171,23 @@
                     "data/output\\rovers\\deanonymized-claude-3-5-sonnet-v3.pddl"
                 ]
             },
+            "communicate_image_data <-> communicate_image_data": {
+                "similarity_percentage": 24.68,
+                "component_scores (string ratio)": {
+                    "parameters": 0.385,
+                    "preconditions": 0.272,
+                    "effects": 0.083
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            },
             "communicate_rock_data <-> communicate_rock_data": {
-                "similarity_percentage": 26.54,
+                "similarity_percentage": 25.98,
                 "component_scores (string ratio)": {
                     "parameters": 0.419,
-                    "preconditions": 0.291,
+                    "preconditions": 0.275,
                     "effects": 0.086
                 },
                 "files": [
@@ -4184,10 +4196,10 @@
                 ]
             },
             "communicate_soil_data <-> communicate_soil_data": {
-                "similarity_percentage": 26.54,
+                "similarity_percentage": 25.98,
                 "component_scores (string ratio)": {
                     "parameters": 0.419,
-                    "preconditions": 0.291,
+                    "preconditions": 0.275,
                     "effects": 0.086
                 },
                 "files": [
@@ -4196,10 +4208,10 @@
                 ]
             },
             "drop <-> drop": {
-                "similarity_percentage": 38.09,
+                "similarity_percentage": 37.63,
                 "component_scores (string ratio)": {
                     "parameters": 0.375,
-                    "preconditions": 0.498,
+                    "preconditions": 0.484,
                     "effects": 0.27
                 },
                 "files": [
@@ -4208,11 +4220,11 @@
                 ]
             },
             "navigate <-> navigate": {
-                "similarity_percentage": 47.59,
+                "similarity_percentage": 45.29,
                 "component_scores (string ratio)": {
                     "parameters": 0.4,
-                    "preconditions": 0.498,
-                    "effects": 0.529
+                    "preconditions": 0.413,
+                    "effects": 0.545
                 },
                 "files": [
                     "data/input\\rovers\\domain.pddl",
@@ -4220,11 +4232,11 @@
                 ]
             },
             "sample_rock <-> sample_rock": {
-                "similarity_percentage": 36.86,
+                "similarity_percentage": 32.28,
                 "component_scores (string ratio)": {
                     "parameters": 0.4,
-                    "preconditions": 0.389,
-                    "effects": 0.317
+                    "preconditions": 0.307,
+                    "effects": 0.262
                 },
                 "files": [
                     "data/input\\rovers\\domain.pddl",
@@ -4232,11 +4244,11 @@
                 ]
             },
             "sample_soil <-> sample_soil": {
-                "similarity_percentage": 36.82,
+                "similarity_percentage": 32.24,
                 "component_scores (string ratio)": {
                     "parameters": 0.4,
-                    "preconditions": 0.388,
-                    "effects": 0.317
+                    "preconditions": 0.306,
+                    "effects": 0.262
                 },
                 "files": [
                     "data/input\\rovers\\domain.pddl",
@@ -4244,10 +4256,10 @@
                 ]
             },
             "take_image <-> take_image": {
-                "similarity_percentage": 30.46,
+                "similarity_percentage": 27.26,
                 "component_scores (string ratio)": {
                     "parameters": 0.372,
-                    "preconditions": 0.366,
+                    "preconditions": 0.27,
                     "effects": 0.175
                 },
                 "files": [
@@ -4258,11 +4270,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "calibrate <-> calibrate": {
-                "similarity_percentage": 34.97,
+                "similarity_percentage": 31.94,
                 "component_scores (string ratio)": {
-                    "parameters": 0.222,
-                    "preconditions": 0.482,
-                    "effects": 0.345
+                    "parameters": 0.213,
+                    "preconditions": 0.427,
+                    "effects": 0.318
                 },
                 "files": [
                     "data/input\\rovers\\domain.pddl",
@@ -4270,11 +4282,11 @@
                 ]
             },
             "communicate_image_data <-> communicate_image_data": {
-                "similarity_percentage": 24.09,
+                "similarity_percentage": 30.86,
                 "component_scores (string ratio)": {
-                    "parameters": 0.188,
-                    "preconditions": 0.306,
-                    "effects": 0.229
+                    "parameters": 0.22,
+                    "preconditions": 0.385,
+                    "effects": 0.321
                 },
                 "files": [
                     "data/input\\rovers\\domain.pddl",
@@ -4282,59 +4294,11 @@
                 ]
             },
             "communicate_rock_data <-> communicate_rock_data": {
-                "similarity_percentage": 34.11,
+                "similarity_percentage": 32.48,
                 "component_scores (string ratio)": {
-                    "parameters": 0.212,
-                    "preconditions": 0.434,
-                    "effects": 0.378
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\deanonymized-deepseekV3-v3.pddl"
-                ]
-            },
-            "communicate_soil_data <-> communicate_soil_data": {
-                "similarity_percentage": 34.11,
-                "component_scores (string ratio)": {
-                    "parameters": 0.212,
-                    "preconditions": 0.434,
-                    "effects": 0.378
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\deanonymized-deepseekV3-v3.pddl"
-                ]
-            },
-            "drop <-> drop": {
-                "similarity_percentage": 44.09,
-                "component_scores (string ratio)": {
-                    "parameters": 0.222,
-                    "preconditions": 0.565,
-                    "effects": 0.536
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\deanonymized-deepseekV3-v3.pddl"
-                ]
-            },
-            "navigate <-> navigate": {
-                "similarity_percentage": 38.29,
-                "component_scores (string ratio)": {
-                    "parameters": 0.196,
-                    "preconditions": 0.447,
-                    "effects": 0.505
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\deanonymized-deepseekV3-v3.pddl"
-                ]
-            },
-            "sample_rock <-> sample_rock": {
-                "similarity_percentage": 34.71,
-                "component_scores (string ratio)": {
-                    "parameters": 0.273,
-                    "preconditions": 0.42,
-                    "effects": 0.349
+                    "parameters": 0.242,
+                    "preconditions": 0.404,
+                    "effects": 0.329
                 },
                 "files": [
                     "data/input\\rovers\\domain.pddl",
@@ -4342,11 +4306,11 @@
                 ]
             },
             "sample_soil <-> sample_soil": {
-                "similarity_percentage": 39.36,
+                "similarity_percentage": 33.06,
                 "component_scores (string ratio)": {
-                    "parameters": 0.273,
-                    "preconditions": 0.491,
-                    "effects": 0.417
+                    "parameters": 0.259,
+                    "preconditions": 0.373,
+                    "effects": 0.359
                 },
                 "files": [
                     "data/input\\rovers\\domain.pddl",
@@ -4354,11 +4318,11 @@
                 ]
             },
             "take_image <-> take_image": {
-                "similarity_percentage": 37.73,
+                "similarity_percentage": 37.75,
                 "component_scores (string ratio)": {
-                    "parameters": 0.26,
-                    "preconditions": 0.414,
-                    "effects": 0.458
+                    "parameters": 0.242,
+                    "preconditions": 0.418,
+                    "effects": 0.473
                 },
                 "files": [
                     "data/input\\rovers\\domain.pddl",
@@ -4768,11 +4732,11 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "calibrate <-> calibrate": {
-                "similarity_percentage": 51.23,
+                "similarity_percentage": 32.72,
                 "component_scores (string ratio)": {
-                    "parameters": 0.625,
-                    "preconditions": 0.512,
-                    "effects": 0.4
+                    "parameters": 0.302,
+                    "preconditions": 0.369,
+                    "effects": 0.31
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
@@ -4780,11 +4744,11 @@
                 ]
             },
             "switch_on <-> switch_on": {
-                "similarity_percentage": 51.44,
+                "similarity_percentage": 43.63,
                 "component_scores (string ratio)": {
-                    "parameters": 0.6,
-                    "preconditions": 0.58,
-                    "effects": 0.364
+                    "parameters": 0.286,
+                    "preconditions": 0.581,
+                    "effects": 0.442
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
@@ -4792,11 +4756,11 @@
                 ]
             },
             "take_image <-> take_image": {
-                "similarity_percentage": 49.42,
+                "similarity_percentage": 35.76,
                 "component_scores (string ratio)": {
-                    "parameters": 0.636,
-                    "preconditions": 0.498,
-                    "effects": 0.348
+                    "parameters": 0.333,
+                    "preconditions": 0.43,
+                    "effects": 0.31
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
@@ -4804,11 +4768,11 @@
                 ]
             },
             "turn_to <-> turn_to": {
-                "similarity_percentage": 32.44,
+                "similarity_percentage": 39.86,
                 "component_scores (string ratio)": {
-                    "parameters": 0.4,
-                    "preconditions": 0.404,
-                    "effects": 0.169
+                    "parameters": 0.286,
+                    "preconditions": 0.447,
+                    "effects": 0.463
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
@@ -4818,11 +4782,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "calibrate <-> calibrate": {
-                "similarity_percentage": 41.98,
+                "similarity_percentage": 39.84,
                 "component_scores (string ratio)": {
-                    "parameters": 0.356,
-                    "preconditions": 0.435,
-                    "effects": 0.469
+                    "parameters": 0.231,
+                    "preconditions": 0.527,
+                    "effects": 0.438
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
@@ -4830,11 +4794,11 @@
                 ]
             },
             "switch_on <-> switch_on": {
-                "similarity_percentage": 60.6,
+                "similarity_percentage": 36.53,
                 "component_scores (string ratio)": {
-                    "parameters": 0.333,
-                    "preconditions": 0.692,
-                    "effects": 0.792
+                    "parameters": 0.235,
+                    "preconditions": 0.382,
+                    "effects": 0.478
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
@@ -4842,11 +4806,11 @@
                 ]
             },
             "take_image <-> take_image": {
-                "similarity_percentage": 56.4,
+                "similarity_percentage": 40.9,
                 "component_scores (string ratio)": {
-                    "parameters": 0.367,
-                    "preconditions": 0.525,
-                    "effects": 0.8
+                    "parameters": 0.277,
+                    "preconditions": 0.51,
+                    "effects": 0.44
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
@@ -4854,11 +4818,11 @@
                 ]
             },
             "turn_to <-> turn_to": {
-                "similarity_percentage": 38.8,
+                "similarity_percentage": 35.75,
                 "component_scores (string ratio)": {
-                    "parameters": 0.218,
-                    "preconditions": 0.391,
-                    "effects": 0.554
+                    "parameters": 0.226,
+                    "preconditions": 0.332,
+                    "effects": 0.515
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
@@ -5120,10 +5084,10 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "move <-> move": {
-                "similarity_percentage": 65.97,
+                "similarity_percentage": 67.31,
                 "component_scores (string ratio)": {
                     "parameters": 1.0,
-                    "preconditions": 0.504,
+                    "preconditions": 0.544,
                     "effects": 0.475
                 },
                 "files": [
@@ -5132,11 +5096,11 @@
                 ]
             },
             "push <-> push": {
-                "similarity_percentage": 61.31,
+                "similarity_percentage": 55.77,
                 "component_scores (string ratio)": {
-                    "parameters": 0.844,
-                    "preconditions": 0.485,
-                    "effects": 0.511
+                    "parameters": 0.832,
+                    "preconditions": 0.437,
+                    "effects": 0.404
                 },
                 "files": [
                     "data/input\\sokoban\\domain.pddl",
@@ -5146,11 +5110,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "move <-> move": {
-                "similarity_percentage": 54.03,
+                "similarity_percentage": 64.27,
                 "component_scores (string ratio)": {
-                    "parameters": 0.792,
-                    "preconditions": 0.432,
-                    "effects": 0.397
+                    "parameters": 0.968,
+                    "preconditions": 0.485,
+                    "effects": 0.475
                 },
                 "files": [
                     "data/input\\sokoban\\domain.pddl",
@@ -5158,11 +5122,11 @@
                 ]
             },
             "push <-> push": {
-                "similarity_percentage": 60.46,
+                "similarity_percentage": 60.36,
                 "component_scores (string ratio)": {
-                    "parameters": 0.836,
-                    "preconditions": 0.457,
-                    "effects": 0.521
+                    "parameters": 0.838,
+                    "preconditions": 0.471,
+                    "effects": 0.502
                 },
                 "files": [
                     "data/input\\sokoban\\domain.pddl",
@@ -5340,10 +5304,10 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "board <-> board": {
-                "similarity_percentage": 47.39,
+                "similarity_percentage": 48.43,
                 "component_scores (string ratio)": {
                     "parameters": 0.4,
-                    "preconditions": 0.492,
+                    "preconditions": 0.523,
                     "effects": 0.529
                 },
                 "files": [
@@ -5352,11 +5316,11 @@
                 ]
             },
             "debark <-> debark": {
-                "similarity_percentage": 46.34,
+                "similarity_percentage": 49.83,
                 "component_scores (string ratio)": {
                     "parameters": 0.4,
-                    "preconditions": 0.461,
-                    "effects": 0.529
+                    "preconditions": 0.527,
+                    "effects": 0.568
                 },
                 "files": [
                     "data/input\\zeno-travel\\domain.pddl",
@@ -5376,10 +5340,10 @@
                 ]
             },
             "refuel <-> refuel": {
-                "similarity_percentage": 40.92,
+                "similarity_percentage": 41.31,
                 "component_scores (string ratio)": {
                     "parameters": 0.4,
-                    "preconditions": 0.442,
+                    "preconditions": 0.454,
                     "effects": 0.386
                 },
                 "files": [
@@ -5402,11 +5366,11 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "board <-> board": {
-                "similarity_percentage": 57.19,
+                "similarity_percentage": 43.62,
                 "component_scores (string ratio)": {
-                    "parameters": 0.372,
-                    "preconditions": 0.677,
-                    "effects": 0.667
+                    "parameters": 0.261,
+                    "preconditions": 0.476,
+                    "effects": 0.571
                 },
                 "files": [
                     "data/input\\zeno-travel\\domain.pddl",
@@ -5414,11 +5378,11 @@
                 ]
             },
             "debark <-> debark": {
-                "similarity_percentage": 55.01,
+                "similarity_percentage": 41.01,
                 "component_scores (string ratio)": {
-                    "parameters": 0.372,
-                    "preconditions": 0.611,
-                    "effects": 0.667
+                    "parameters": 0.261,
+                    "preconditions": 0.455,
+                    "effects": 0.514
                 },
                 "files": [
                     "data/input\\zeno-travel\\domain.pddl",
@@ -5426,11 +5390,11 @@
                 ]
             },
             "fly <-> fly": {
-                "similarity_percentage": 42.72,
+                "similarity_percentage": 43.41,
                 "component_scores (string ratio)": {
-                    "parameters": 0.276,
-                    "preconditions": 0.5,
-                    "effects": 0.506
+                    "parameters": 0.268,
+                    "preconditions": 0.516,
+                    "effects": 0.519
                 },
                 "files": [
                     "data/input\\zeno-travel\\domain.pddl",
@@ -5438,11 +5402,11 @@
                 ]
             },
             "refuel <-> refuel": {
-                "similarity_percentage": 44.0,
+                "similarity_percentage": 32.99,
                 "component_scores (string ratio)": {
-                    "parameters": 0.247,
-                    "preconditions": 0.57,
-                    "effects": 0.503
+                    "parameters": 0.254,
+                    "preconditions": 0.317,
+                    "effects": 0.419
                 },
                 "files": [
                     "data/input\\zeno-travel\\domain.pddl",
@@ -5450,11 +5414,11 @@
                 ]
             },
             "zoom <-> zoom": {
-                "similarity_percentage": 40.67,
+                "similarity_percentage": 42.37,
                 "component_scores (string ratio)": {
-                    "parameters": 0.28,
-                    "preconditions": 0.483,
-                    "effects": 0.457
+                    "parameters": 0.263,
+                    "preconditions": 0.49,
+                    "effects": 0.519
                 },
                 "files": [
                     "data/input\\zeno-travel\\domain.pddl",
