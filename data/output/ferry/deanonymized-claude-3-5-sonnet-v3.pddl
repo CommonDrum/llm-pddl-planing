@@ -1,4 +1,4 @@
-(define (domain ferry)
+(define (domain domain_name)
 (:requirements :strips :typing)
 
 (:predicates
@@ -13,7 +13,7 @@
 (:action sail
     :parameters (?from ?to)
     :precondition (and
-        (not-eq ?from ?to)
+        (not (= ?from ?to))
     )
     :effect (and)
 )
@@ -22,7 +22,6 @@
     :parameters (?obj ?loc)
     :precondition (and
         (car ?obj)
-        (at ?obj ?loc)
     )
     :effect (and)
 )

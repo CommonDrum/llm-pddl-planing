@@ -1,14 +1,13 @@
-(define (domain kitchen)
+(define (domain domain_name)
   (:requirements :typing :fluents :action-costs)
   
   (:types
-    oobbjj
+    object
   )
 
   (:predicates
     (dummy)
-    (action1_done ?obj - oobbjj)
-    (action2_done ?obj - oobbjj)
+    (processed ?obj - object)
   )
 
   (:functions
@@ -16,19 +15,19 @@
   )
 
   (:action TAKE
-    :parameters (?obj - oobbjj)
+    :parameters (?obj - object)
     :precondition (and)
     :effect (and
-      (action1_done ?obj)
+      (processed ?obj)
       (increase (total-cost) 1)
     )
   )
 
   (:action USE
-    :parameters (?obj - oobbjj)
+    :parameters (?obj - object)
     :precondition (and)
     :effect (and
-      (action2_done ?obj)
+      (processed ?obj)
       (increase (total-cost) 1)
     )
   )

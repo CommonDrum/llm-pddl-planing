@@ -1,58 +1,74 @@
 (define (domain satellite)
-(:requirements :strips :typing)
-(:types
-    oobbjj
-)
-(:predicates
-    (on_board ?x ?y)
-    (supports ?x ?y)
-    (pointing ?x ?y)
-    (power_avail ?x)
-    (calibration_target ?x ?y)
-    (satellite ?x)
-    (direction ?x)
-    (instrument ?x)
-    (mode ?x)
-)
-(:action turn_to
-    :parameters (?x ?y ?z)
-    :precondition (and
-        (satellite ?x)
-        (power_avail ?x)
+    (:requirements :strips :typing)
+    (:types
+        satellite
+        instrument
+        direction
+        mode
+        calibration_target
     )
-    :effect (and)
-)
 
-(:action switch_on
-    :parameters (?x ?y)
-    :precondition (and
-        (instrument ?x)
-        (satellite ?y)
-        (power_avail ?y)
+    (:predicates
+        (on_board ?i - instrument ?s - satellite)
+        (supports ?i - instrument ?m - mode)
+        (pointing ?s - satellite ?d - direction)
+        (power_avail ?s - satellite)
+        (calibration_target ?i - instrument ?d - direction)
+        (satellite ?s - satellite)
+        (direction ?d - direction)
+        (instrument ?i - instrument)
+        (mode ?m - mode)
     )
-    :effect (and
-        (on_board ?x ?y)
-    )
-)
 
-(:action calibrate
-    :parameters (?x ?y ?z)
-    :precondition (and
-        (satellite ?x)
-        (instrument ?y)
-        (on_board ?y ?x)
+    (:action turn_to
+        :parameters (?s - satellite ?d1 - direction ?d2 - direction)
+        :precondition (and
+            (satellite ?s)
+            (pointing ?s ?d2)
+            (direction ?d1)
+            (direction ?d2)
+        )
+        :effect (and
+            (not (pointing ?s ?d2))
+            (pointing ?s ?d1)
+        )
     )
-    :effect (and)
-)
 
-(:action take_image
-    :parameters (?x ?y ?z ?w)
-    :precondition (and
-        (satellite ?x)
-        (instrument ?z)
-        (mode ?w)
-        (on_board ?z ?x)
+    (:action switch_on
+        :parameters (?i - instrument ?s - satellite)
+        :precondition (and
+            (instrument ?i)
+            (satellite ?s)
+            (on_board ?i ?s)
+        )
+        :effect (and
+            (not (on_board ?i ?s))
+        )
     )
-    :effect (and)
-)
+
+    (:action calibrate
+        :parameters (?s - satellite ?i - instrument ?d - direction)
+        :precondition (and
+            (pointing ?s ?d)
+            (power_avail ?s)
+            (instrument ?i)
+        )
+        :effect (and
+            (on_board ?i ?s)
+        )
+    )
+
+    (:action take_image
+        :parameters (?s - satellite ?d - direction ?i - instrument ?m - mode)
+        :precondition (and
+            (pointing ?s ?d)
+            (on_board ?i ?s)
+            (supports ?i ?m)
+            (mode ?m)
+            (calibration_target ?i ?d)
+        )
+        :effect (and
+            (calibration_target ?i ?d)
+        )
+    )
 )

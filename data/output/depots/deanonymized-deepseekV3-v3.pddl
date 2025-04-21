@@ -1,37 +1,61 @@
-(define (domain depots)
+```pddl
+(define (domain domain_name)
   (:requirements :strips :typing)
   (:types
-    depot distributor truck pallet crate hoist - oobbjj
+    depot distributor truck hoist pallet crate
   )
   (:predicates
-    (at ?x - oobbjj ?y - oobbjj)
-    (on ?x - oobbjj ?y - oobbjj)
-    (available ?x - oobbjj)
-    (clear ?x - oobbjj)
+    (at ?x - pallet ?y - depot)
+    (at ?x - truck ?y - distributor)
+    (at ?x - crate ?y - distributor)
+    (at ?x - hoist ?y - depot)
+    (on ?x - crate ?y - pallet)
+    (on ?x - crate ?y - crate)
+    (available ?x - hoist)
+    (clear ?x - crate)
   )
   (:action Drive
-    :parameters (?x - oobbjj ?y - oobbjj ?z - oobbjj)
-    :precondition (and (at ?x ?y))
-    :effect (and (not (at ?x ?y)) (at ?x ?z))
+    :parameters (?x - truck ?y - distributor ?z - depot)
+    :precondition (and)
+    :effect (and)
   )
   (:action Lift
-    :parameters (?x - oobbjj ?y - oobbjj ?z - oobbjj ?w - oobbjj)
-    :precondition (and (at ?x ?w) (on ?x ?y))
-    :effect (and (not (at ?x ?w)) (not (on ?x ?y)) (at ?x ?z) (on ?x ?z))
+    :parameters (?x - hoist ?y - crate ?z - crate ?w - distributor)
+    :precondition (and
+      (at ?y ?w)
+      (on ?y ?z)
+      (at ?x ?w)
+      (available ?x)
+    )
+    :effect (and)
   )
   (:action Drop
-    :parameters (?x - oobbjj ?y - oobbjj ?z - oobbjj ?w - oobbjj)
-    :precondition (and (at ?x ?w) (on ?x ?y))
-    :effect (and (not (at ?x ?w)) (not (on ?x ?y)) (at ?x ?z) (on ?x ?z))
+    :parameters (?x - hoist ?y - crate ?z - pallet ?w - distributor)
+    :precondition (and
+      (at ?y ?w)
+      (on ?y ?z)
+      (at ?x ?w)
+      (available ?x)
+    )
+    :effect (and)
   )
   (:action Load
-    :parameters (?x - oobbjj ?y - oobbjj ?z - oobbjj ?w - oobbjj)
-    :precondition (and (at ?x ?w) (on ?x ?y))
-    :effect (and (not (at ?x ?w)) (not (on ?x ?y)) (at ?x ?z) (on ?x ?z))
+    :parameters (?x - hoist ?y - crate ?z - truck ?w - distributor)
+    :precondition (and
+      (at ?y ?w)
+      (at ?x ?w)
+      (available ?x)
+    )
+    :effect (and)
   )
   (:action Unload
-    :parameters (?x - oobbjj ?y - oobbjj ?z - oobbjj ?w - oobbjj)
-    :precondition (and (at ?x ?w) (on ?x ?y))
-    :effect (and (not (at ?x ?w)) (not (on ?x ?y)) (at ?x ?z) (on ?x ?z))
+    :parameters (?x - hoist ?y - crate ?z - truck ?w - distributor)
+    :precondition (and
+      (at ?y ?w)
+      (at ?x ?w)
+      (available ?x)
+    )
+    :effect (and)
   )
 )
+```

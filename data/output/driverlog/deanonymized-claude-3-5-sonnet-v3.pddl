@@ -1,86 +1,74 @@
-(define (domain driverlog)
-(:requirements :typing :equality)
-(:types
-    location locatable - oobbjj
-    driver truck obj - locatable
-    path - oobbjj
-)
+(define (domain domain_name)
+  (:requirements :strips :typing)
+  (:types
+    object
+  )
 
-(:predicates
-    (OBJ ?obj - locatable)
-    (TRUCK ?obj - locatable)
-    (LOCATION ?loc - location)
-    (DRIVER ?obj - locatable)
-    (at ?obj1 ?obj2 - oobbjj)
-    (link ?loc1 ?loc2 - location)
-    (path ?loc1 ?loc2 - location)
-    (empty ?obj - locatable)
-)
+  (:predicates
+    (OBJ ?obj1)
+    (TRUCK ?obj1)
+    (LOCATION ?obj1)
+    (DRIVER ?obj1)
+    (at ?obj1 ?obj2)
+    (link ?obj1 ?obj2)
+    (path ?obj1 ?obj2)
+    (empty ?obj1)
+  )
 
-(:action LOAD-TRUCK
-    :parameters (?obj1 ?obj2 ?loc - oobbjj)
+  (:action LOAD-TRUCK
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (OBJ ?obj1)
-        (at ?obj2 ?loc)
+      (OBJ ?obj1)
+      (LOCATION ?obj3)
     )
-    :effect (and
-        (at ?obj1 ?loc)
-    )
-)
+    :effect (and)
+  )
 
-(:action UNLOAD-TRUCK
-    :parameters (?obj1 ?obj2 ?loc - oobbjj)
+  (:action UNLOAD-TRUCK
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (at ?obj2 ?loc)
+      (LOCATION ?obj3)
     )
-    :effect (and
-        (at ?obj1 ?loc)
-    )
-)
+    :effect (and)
+  )
 
-(:action BOARD-TRUCK
-    :parameters (?driver ?vehicle ?loc - oobbjj)
+  (:action BOARD-TRUCK
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (at ?vehicle ?loc)
+      (DRIVER ?obj1)
+      (LOCATION ?obj3)
     )
-    :effect (and
-        (at ?driver ?loc)
-    )
-)
+    :effect (and)
+  )
 
-(:action DISEMBARK-TRUCK
-    :parameters (?driver ?vehicle ?loc - oobbjj)
+  (:action DISEMBARK-TRUCK
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (at ?driver ?loc)
-        (at ?vehicle ?loc)
+      (LOCATION ?obj3)
     )
-    :effect (and
-        (not (at ?driver ?loc))
-    )
-)
+    :effect (and)
+  )
 
-(:action DRIVE-TRUCK
-    :parameters (?vehicle ?from ?to ?driver - oobbjj)
+  (:action DRIVE-TRUCK
+    :parameters (?obj1 ?obj2 ?obj3 ?obj4)
     :precondition (and
-        (at ?vehicle ?from)
-        (at ?driver ?from)
-        (or (link ?from ?to) (path ?from ?to))
+      (LOCATION ?obj2)
+      (LOCATION ?obj3)
     )
-    :effect (and
-        (not (at ?vehicle ?from))
-        (at ?vehicle ?to)
-    )
-)
+    :effect (and)
+  )
 
-(:action WALK
-    :parameters (?driver ?from ?to - oobbjj)
+  (:action WALK
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (at ?driver ?from)
-        (or (link ?from ?to) (path ?from ?to))
+      (DRIVER ?obj1)
+      (LOCATION ?obj2)
+      (LOCATION ?obj3)
+      (or
+        (link ?obj2 ?obj3)
+        (path ?obj2 ?obj3)
+      )
     )
-    :effect (and
-        (not (at ?driver ?from))
-        (at ?driver ?to)
-    )
-)
+    :effect (and)
+  )
 )

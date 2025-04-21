@@ -1,22 +1,23 @@
-(define (domain zenotravel)
+(define (domain domain_name)
 (:requirements :strips :typing)
 (:types
-    oobbjj
+    object
 )
 (:predicates
-    (at ?x ?y)
-    (in ?x ?y)
-    (next ?x ?y)
-    (aircraft ?x)
-    (person ?x)
-    (city ?x)
-    (flevel ?x)
-    (fuellevel ?x ?y)
+    (at ?obj1 ?obj2)
+    (in ?obj1 ?obj2)
+    (next ?obj1 ?obj2)
+    (aircraft ?obj)
+    (person ?obj)
+    (city ?obj)
+    (flevel ?obj)
+    (fuellevel ?obj1 ?obj2)
 )
 
 (:action board
     :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
+        (person ?obj1)
         (at ?obj2 ?obj3)
     )
     :effect (and
@@ -27,10 +28,11 @@
 (:action debark
     :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
+        (person ?obj1)
         (at ?obj2 ?obj3)
     )
     :effect (and
-        (at ?obj1 ?obj3)
+        (not (at ?obj1 ?obj3))
     )
 )
 
@@ -59,7 +61,6 @@
 (:action refuel
     :parameters (?obj1 ?obj2 ?obj3 ?obj4)
     :precondition (and
-        (at ?obj1 ?obj2)
         (flevel ?obj3)
         (flevel ?obj4)
     )

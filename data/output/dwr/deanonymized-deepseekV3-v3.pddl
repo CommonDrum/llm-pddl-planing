@@ -1,7 +1,12 @@
-(define (domain dwr)
+```pddl
+(define (domain domain_name)
   (:requirements :strips :typing)
   (:types
-    location pile robot crane container
+    location - object
+    pile - object
+    robot - object
+    crane - object
+    container - object
   )
   (:predicates
     (adjacent ?x - location ?y - location)
@@ -16,75 +21,28 @@
     (empty ?x - crane)
   )
   (:action move
-    :parameters (?x - robot ?from - location ?to - location)
-    :precondition (and
-      (at ?x ?from)
-      (unloaded ?x)
-      (occupied ?from)
-    )
-    :effect (and
-      (not (at ?x ?from))
-      (at ?x ?to)
-    )
+    :parameters (?x - robot ?y - location ?z - location)
+    :precondition (and (at ?x ?y) (adjacent ?y ?z))
+    :effect (and (at ?x ?z) (not (at ?x ?y)))
   )
   (:action load
     :parameters (?x - crane ?y - container ?z - robot ?w - location)
-    :precondition (and
-      (belong ?x ?w)
-      (in ?y ?y2)
-      (on ?y ?y3)
-      (at ?z ?w)
-      (unloaded ?z)
-      (occupied ?w)
-    )
-    :effect (and
-      (empty ?x)
-    )
+    :precondition (and (empty ?x) (in ?y ?w) (at ?z ?w))
+    :effect (and (belong ?x ?w) (not (empty ?x)))
   )
   (:action unload
     :parameters (?x - crane ?y - container ?z - robot ?w - location)
-    :precondition (and
-      (belong ?x ?w)
-      (in ?y ?y2)
-      (on ?y ?y3)
-      (at ?z ?w)
-      (unloaded ?z)
-      (occupied ?w)
-    )
-    :effect (and
-      (empty ?x)
-    )
-  )
+    :precondition (and (empty ?x) (in ?y ?w) (at ?z ?w))
+    :effect (and (belong ?x ?w) (not (empty ?x)))
   (:action take
     :parameters (?x - crane ?y - container ?z - pile ?w - container ?v - location)
-    :precondition (and
-      (belong ?x ?v)
-      (in ?y ?z)
-      (on ?y ?w)
-      (top ?y ?z)
-      (occupied ?v)
-    )
-    :effect (and
-      (not (in ?y ?z))
-      (in ?y ?z2)
-      (not (on ?y ?w))
-      (on ?y ?w2)
-    )
+    :precondition (and (belong ?x ?v) (in ?y ?z) (on ?w ?y))
+    :effect (and (in ?w ?z) (not (in ?y ?z)) (not (on ?w ?y)))
   )
   (:action put
     :parameters (?x - crane ?y - container ?z - pile ?w - container ?v - location)
-    :precondition (and
-      (belong ?x ?v)
-      (in ?y ?z)
-      (on ?y ?w)
-      (top ?y ?z)
-      (occupied ?v)
-    )
-    :effect (and
-      (not (in ?y ?z))
-      (in ?y ?z2)
-      (not (on ?y ?w))
-      (on ?y ?w2)
-    )
+    :precondition (and (belong ?x ?v) (in ?y ?z) (on ?w ?y))
+    :effect (and (top ?w ?z) (not (in ?y ?z)) (not (on ?w ?y)))
   )
 )
+```

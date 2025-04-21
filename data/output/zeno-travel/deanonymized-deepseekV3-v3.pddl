@@ -1,47 +1,44 @@
-(define (domain zenotravel)
-  (:requirements :strips :typing)
-  (:types
-    aircraft - oobbjj
-    person - oobbjj
-    city - oobbjj
-    fuellevel - oobbjj
-  )
-  (:predicates
-    (at ?x - oobbjj ?y - oobbjj)
-    (next ?x - oobbjj ?y - oobbjj)
-    (aircraft ?x - oobbjj)
-    (person ?x - oobbjj)
-    (city ?x - oobbjj)
-    (flevel ?x - oobbjj)
-    (fuellevel ?x - oobbjj ?y - oobbjj)
-    (at ?p - person ?c - city)
-    (in ?p - person ?a - aircraft)
-    (at-aircraft ?a - aircraft ?c - city)
-    (fuel ?a - aircraft ?f - fuellevel)
-  )
-  (:action board
-    :parameters (?p - person ?a - aircraft ?c - city)
-    :precondition (and (at ?a ?c) (aircraft ?a) (at ?p ?c))
-    :effect (and (not (at ?p ?c)) (in ?p ?a))
-  )
-  (:action debark
-    :parameters (?p - person ?a - aircraft ?c - city)
-    :precondition (and (at ?a ?c) (person ?a) (in ?p ?a))
-    :effect (and (not (in ?p ?a)) (at ?p ?c))
-  )
-  (:action fly
-    :parameters (?a - aircraft ?from - city ?to - city ?f1 - fuellevel ?f2 - fuellevel)
-    :precondition (and (at ?a ?to) (fuellevel ?a ?f1) (next ?from ?to) (at-aircraft ?a ?from))
-    :effect (and (not (at-aircraft ?a ?from)) (at-aircraft ?a ?to) (not (fuellevel ?a ?f1)) (fuellevel ?a ?f2))
-  )
-  (:action zoom
-    :parameters (?a - aircraft ?from - city ?to - city ?f1 - fuellevel ?f2 - fuellevel ?f3 - fuellevel)
-    :precondition (and (at ?a ?to) (fuellevel ?a ?f1) (next ?from ?to) (at-aircraft ?a ?from))
-    :effect (and (not (at-aircraft ?a ?from)) (at-aircraft ?a ?to) (not (fuellevel ?a ?f1)) (fuellevel ?a ?f2) (fuellevel ?a ?f3))
-  )
-  (:action refuel
-    :parameters (?a - aircraft ?from - city ?to - city ?f1 - fuellevel ?f2 - fuellevel)
-    :precondition (and (at ?a ?to) (fuellevel ?a ?f1) (next ?from ?to) (at-aircraft ?a ?from))
-    :effect (and (not (at-aircraft ?a ?from)) (at-aircraft ?a ?to) (not (fuellevel ?a ?f1)) (fuellevel ?a ?f2))
-  )
+```pddl
+(define (domain domain_name)
+(:requirements :strips :typing)
+(:types
+    object - object_type
+    city - object_type
+    plane - object_type
+    person - object_type
 )
+(:predicates
+    (at ?o1 - object ?o2 - object)
+    (next ?o1 - object ?o2 - object)
+    (aircraft ?o - object)
+    (person ?o - object)
+    (city ?o - object)
+    (flevel ?o - object)
+    (fuellevel ?o1 - object ?o2 - object)
+)
+(:action board
+    :parameters (?o1 - object ?o2 - object ?o3 - object)
+    :precondition (and (at ?o1 ?o3) (person ?o1))
+    :effect (and (not (at ?o1 ?o3)) (at ?o1 ?o2))
+)
+(:action debark
+    :parameters (?o1 - object ?o2 - object ?o3 - object)
+    :precondition (and (at ?o1 ?o2) (person ?o1))
+    :effect (and (not (at ?o1 ?o2)) (at ?o1 ?o3))
+)
+(:action fly
+    :parameters (?o1 - object ?o2 - object ?o3 - object ?o4 - object ?o5 - object)
+    :precondition (and (at ?o1 ?o2) (next ?o4 ?o5) (fuellevel ?o1 ?o4))
+    :effect (and (not (at ?o1 ?o2)) (at ?o1 ?o3) (not (fuellevel ?o1 ?o4)) (fuellevel ?o1 ?o5))
+)
+(:action zoom
+    :parameters (?o1 - object ?o2 - object ?o3 - object ?o4 - object ?o5 - object ?o6 - object)
+    :precondition (and (at ?o1 ?o2) (next ?o4 ?o5) (next ?o5 ?o6) (fuellevel ?o1 ?o4))
+    :effect (and (not (at ?o1 ?o2)) (at ?o1 ?o3) (not (fuellevel ?o1 ?o4)) (fuellevel ?o1 ?o6))
+)
+(:action refuel
+    :parameters (?o1 - object ?o2 - object ?o3 - object ?o4 - object)
+    :precondition (and (at ?o1 ?o2) (next ?o3 ?o4))
+    :effect (and (not (at ?o1 ?o2)) (at ?o1 ?o3) (fuellevel ?o1 ?o4))
+)
+```

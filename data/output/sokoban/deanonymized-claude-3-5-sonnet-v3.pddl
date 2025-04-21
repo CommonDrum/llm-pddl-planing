@@ -1,20 +1,19 @@
-(define (domain sokoban)
+(define (domain domain_name)
 (:requirements :typing)
 (:types
-    LOC DIR BOX
+    DIR BOX LOC - object
 )
 (:predicates
-    (at-robot ?x - LOC)
-    (at ?x - BOX ?y - LOC)
-    (adjacent ?x - LOC ?y - LOC ?z - DIR)
-    (clear ?x - LOC)
+    (at-robot ?v0 - LOC)
+    (at ?v0 - BOX ?v1 - LOC)
+    (adjacent ?v0 - LOC ?v1 - LOC ?v2 - DIR)
+    (clear ?v0 - LOC)
 )
 (:action move
     :parameters (?from - LOC ?to - LOC ?dir - DIR)
     :precondition (and
         (adjacent ?from ?to ?dir)
         (clear ?from)
-        (clear ?to)
     )
     :effect (and
         (not (clear ?from))
@@ -22,18 +21,16 @@
     )
 )
 (:action push
-    :parameters (?from - LOC ?mid - LOC ?to - LOC ?dir - DIR ?box - BOX)
+    :parameters (?from - LOC ?through - LOC ?to - LOC ?dir - DIR ?box - BOX)
     :precondition (and
-        (adjacent ?from ?mid ?dir)
-        (adjacent ?mid ?to ?dir)
-        (clear ?from)
+        (adjacent ?from ?through ?dir)
+        (adjacent ?through ?to ?dir)
+        (at ?box ?from)
+        (clear ?through)
         (clear ?to)
-        (at ?box ?mid)
     )
     :effect (and
-        (not (clear ?from))
-        (clear ?to)
-        (not (at ?box ?mid))
+        (not (at ?box ?from))
         (at ?box ?to)
     )
 )

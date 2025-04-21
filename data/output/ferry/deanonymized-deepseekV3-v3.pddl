@@ -1,32 +1,31 @@
-(define (domain ferry)
+```pddl
+(define (domain domain_name)
   (:requirements :strips :typing)
   (:types
-    oobbjj - oobbjj_type
-    location - oobbjj_type
+    object
   )
   (:predicates
-    (not-eq ?o1 - oobbjj ?o2 - oobbjj)
-    (car ?o - oobbjj)
-    (location ?o - oobbjj)
-    (at-ferry ?o - oobbjj)
-    (at ?o1 - oobbjj ?o2 - oobbjj)
+    (not-eq ?o1 - object ?o2 - object)
+    (car ?o - object)
+    (location ?o - object)
+    (at-ferry ?o - object)
+    (at ?o1 - object ?o2 - object)
     (empty-ferry)
-    (at ?o - oobbjj ?l - location)
-    (connected ?l1 - location ?l2 - location)
   )
   (:action sail
-    :parameters (?from - location ?to - location)
-    :precondition (and (connected ?from ?to))
-    :effect (and)
+    :parameters (?o1 - object ?o2 - object)
+    :precondition (and (location ?o1) (location ?o2))
+    :effect (and (not-eq ?o1 ?o2) (not-eq ?o2 ?o1))
   )
   (:action board
-    :parameters (?obj - oobbjj ?loc - location)
-    :precondition (and (car ?obj))
-    :effect (and (at ?obj ?loc))
+    :parameters (?o1 - object ?o2 - object)
+    :precondition (and (car ?o1) (location ?o2))
+    :effect (and (at ?o1 ?o2)))
   )
   (:action debark
-    :parameters (?obj - oobbjj ?loc - location)
-    :precondition (and (car ?obj) (at ?obj ?loc))
-    :effect (and (at ?obj ?loc))
+    :parameters (?o1 - object ?o2 - object)
+    :precondition (and (at ?o1 ?o2))
+    :effect (and (not (at ?o1 ?o2))))
   )
 )
+```

@@ -1,7 +1,7 @@
-(define (domain grid)
-(:requirements :typing :equality)
+(define (domain domain_name)
+(:requirements :typing)
 (:types
-    place shape key - oobbjj
+    place shape key - object
 )
 
 (:predicates
@@ -15,28 +15,24 @@
 )
 
 (:action unlock
-    :parameters (?from ?to - place ?key - key ?shape - shape)
+    :parameters (?from - place ?to - place ?key - key ?shape - shape)
     :precondition (and
-        (at-robot ?from)
-        (conn ?from ?to)
         (locked ?to)
         (lock-shape ?to ?shape)
-        (key-shape ?key ?shape)
         (at ?key ?from)
+        (key-shape ?key ?shape)
+        (conn ?from ?to)
     )
     :effect (and
-        (not (locked ?to))
         (open ?to)
-        (not (at ?key ?from))
+        (not (locked ?to))
     )
 )
 
 (:action move
-    :parameters (?from ?to - place)
+    :parameters (?from - place ?to - place)
     :precondition (and
-        (at-robot ?from)
         (conn ?from ?to)
-        (open ?to)
     )
     :effect (and
         (at-robot ?to)
@@ -48,7 +44,6 @@
     :parameters (?loc - place ?key - key)
     :precondition (and
         (at-robot ?loc)
-        (not (at ?key ?loc))
     )
     :effect (and
         (at ?key ?loc)

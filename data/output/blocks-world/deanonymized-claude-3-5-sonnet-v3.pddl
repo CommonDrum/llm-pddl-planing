@@ -1,58 +1,54 @@
-(define (domain blocks)
-  (:requirements :strips :typing)
-  (:types
-    block
-  )
-  (:predicates
-    (on ?x - block)
+(define (domain domain_name)
+(:requirements :strips :typing)
+(:types block)
+(:predicates
+    (on ?x ?y - block)
     (ontable ?x - block)
     (clear ?x ?y - block)
     (handempty)
-  )
+)
 
-  (:action pick-up
+(:action pick-up
     :parameters (?x - block)
     :precondition (and
-      (ontable ?x)
+        (ontable ?x)
     )
     :effect (and
-      (on ?x)
-      (not (ontable ?x))
+        (not (ontable ?x))
     )
-  )
+)
 
-  (:action put-down
+(:action put-down
     :parameters (?x - block)
     :precondition (and
-      (on ?x)
+        (ontable ?x)
     )
     :effect (and
-      (ontable ?x)
-      (not (on ?x))
+        (not (ontable ?x))
     )
-  )
+)
 
-  (:action stack
+(:action stack
     :parameters (?x ?y - block)
     :precondition (and
-      (on ?x)
-      (not (= ?x ?y))
+        (ontable ?y)
     )
     :effect (and
-      (clear ?x ?y)
-      (not (on ?x))
+        (clear ?x ?y)
+        (not (ontable ?y))
     )
-  )
+)
 
-  (:action unstack
+(:action unstack
     :parameters (?x ?y - block)
     :precondition (and
-      (ontable ?x)
-      (not (= ?x ?y))
+        (ontable ?x)
+        (ontable ?y)
     )
     :effect (and
-      (on ?x ?y)
-      (not (ontable ?x))
+        (on ?x ?y)
+        (not (ontable ?x))
+        (not (ontable ?y))
     )
-  )
+)
 )

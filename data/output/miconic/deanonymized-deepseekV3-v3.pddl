@@ -1,35 +1,36 @@
-(define (domain miconic)
+```pddl
+(define (domain domain_name)
   (:requirements :strips :typing)
   (:types
-    passenger - oobbjj
-    floor - oobbjj
+    p - object
+    f - object
   )
   (:predicates
-    (origin ?p - passenger ?f - floor)
-    (floor ?f - floor)
-    (passenger ?p - passenger)
-    (destin ?p - passenger ?f - floor)
-    (above ?f1 - floor ?f2 - floor)
-    (lift-at ?f - floor)
+    (origin ?p - p ?f - f)
+    (floor ?f - f)
+    (passenger ?p - p)
+    (destin ?p - p ?f - f)
+    (above ?f1 - f ?f2 - f)
+    (lift-at ?f - f)
   )
   (:action board
-    :parameters (?f - floor ?p - passenger)
-    :precondition (and (passenger ?p) (floor ?f))
+    :parameters (?f - f ?p - p)
+    :precondition (and (floor ?f) (passenger ?p))
     :effect (and (origin ?p ?f))
-  )
   (:action depart
-    :parameters (?f - floor ?p - passenger)
-    :precondition (and (origin ?p ?f) (destin ?p ?f))
-    :effect (and (not (origin ?p ?f)))
+    :parameters (?f - f ?p - p)
+    :precondition (and (origin ?p ?f) (floor ?f) (passenger ?p))
+    :effect (and (not (origin ?p ?f)) (destin ?p ?f))
   )
   (:action up
-    :parameters (?from - floor ?to - floor)
-    :precondition (and (above ?from ?to))
-    :effect (and (lift-at ?to) (not (lift-at ?from))))
+    :parameters (?f1 - f ?f2 - f)
+    :precondition (and (floor ?f1) (floor ?f2) (above ?f1 ?f2))
+    :effect (and (not (floor ?f1)) (floor ?f2))
   )
   (:action down
-    :parameters (?from - floor ?to - floor)
-    :precondition (and (above ?from ?to))
-    :effect (and (lift-at ?to) (not (lift-at ?from))))
+    :parameters (?f1 - f ?f2 - f)
+    :precondition (and (floor ?f1) (floor ?f2) (above ?f1 ?f2))
+    :effect (and (not (floor ?f1)) (floor ?f2))
   )
 )
+```

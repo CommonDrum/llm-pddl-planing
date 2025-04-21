@@ -1,72 +1,70 @@
-(define (domain depots)
-  (:requirements :typing :equality)
+(define (domain logistics-domain)
+  (:requirements :strips :typing :equality)
+  
   (:types
-    depot distributor truck hoist pallet crate - oobbjj
+    depot distributor truck hoist pallet crate - object
   )
 
   (:predicates
-    (at ?x ?y)
-    (on ?x ?y)
-    (available ?x)
-    (clear ?x)
+    (at ?obj1 ?obj2)
+    (on ?obj1 ?obj2)
+    (available ?obj)
+    (clear ?obj)
   )
 
   (:action Drive
-    :parameters (?obj ?from ?to)
+    :parameters (?obj1 ?from ?to)
     :precondition (and
-      (at ?obj ?from)
+      (at ?obj1 ?from)
     )
     :effect (and
-      (not (at ?obj ?from))
-      (at ?obj ?to)
+      (not (at ?obj1 ?from))
+      (at ?obj1 ?to)
     )
   )
 
   (:action Lift
-    :parameters (?hoist ?crate ?surface ?place)
+    :parameters (?obj1 ?obj2 ?obj3 ?loc)
     :precondition (and
-      (at ?crate ?place)
-      (on ?crate ?surface)
+      (at ?obj2 ?loc)
+      (on ?obj2 ?obj3)
     )
     :effect (and
-      (on ?crate ?hoist)
-      (not (on ?crate ?surface))
+      (on ?obj2 ?obj3)
     )
   )
 
   (:action Drop
-    :parameters (?hoist ?crate ?surface ?place)
+    :parameters (?obj1 ?obj2 ?obj3 ?loc)
     :precondition (and
-      (at ?crate ?place)
-      (on ?crate ?hoist)
+      (at ?obj2 ?loc)
+      (on ?obj2 ?obj3)
     )
     :effect (and
-      (not (on ?crate ?hoist))
-      (on ?crate ?surface)
+      (on ?obj2 ?obj3)
     )
   )
 
   (:action Load
-    :parameters (?hoist ?crate ?obj ?place)
+    :parameters (?obj1 ?obj2 ?obj3 ?loc)
     :precondition (and
-      (at ?crate ?place)
-      (on ?crate ?hoist)
+      (at ?obj2 ?loc)
+      (at ?obj3 ?loc)
     )
     :effect (and
-      (on ?crate ?obj)
-      (not (on ?crate ?hoist))
+      (at ?obj2 ?loc)
     )
   )
 
   (:action Unload
-    :parameters (?hoist ?crate ?obj ?place)
+    :parameters (?obj1 ?obj2 ?obj3 ?loc)
     :precondition (and
-      (at ?crate ?place)
-      (on ?crate ?obj)
+      (at ?obj2 ?loc)
+      (at ?obj3 ?loc)
+      (available ?obj1)
     )
     :effect (and
-      (on ?crate ?hoist)
-      (not (on ?crate ?obj))
+      (at ?obj2 ?loc)
     )
   )
 )

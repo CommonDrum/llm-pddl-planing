@@ -1,4 +1,5 @@
-(define (domain blocks)
+```pddl
+(define (domain domain_name)
   (:requirements :strips :typing)
   (:types block)
   (:predicates 
@@ -9,22 +10,23 @@
   )
   (:action pick-up
     :parameters (?x - block)
-    :precondition (clear ?x)
-    :effect (and (ontable ?x) (not (clear ?x)))
+    :precondition (ontable ?x)
+    :effect (clear ?x)
   )
   (:action put-down
     :parameters (?x - block)
-    :precondition (ontable ?x)
-    :effect (and (clear ?x) (not (ontable ?x)))
+    :precondition (clear ?x)
+    :effect (ontable ?x)
   )
   (:action stack
     :parameters (?x - block ?y - block)
-    :precondition (and (clear ?x) (ontable ?y))
-    :effect (and (on ?x ?y) (not (clear ?x)) (not (ontable ?y)))
+    :precondition (and (clear ?x) (clear ?y))
+    :effect (and (on ?x ?y) (not (clear ?x)))
   )
   (:action unstack
     :parameters (?x - block ?y - block)
-    :precondition (and (on ?x ?y) (clear ?x) (ontable ?y))
-    :effect (and (not (on ?x ?y)) (ontable ?x) (clear ?y))
+    :precondition (and (clear ?x) (clear ?y))
+    :effect (and (on ?x ?y) (not (clear ?x)) (not (clear ?y)))
   )
 )
+```

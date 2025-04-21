@@ -1,7 +1,7 @@
-(define (domain rover)
+(define (domain domain_name)
 (:requirements :strips :typing)
 (:types
-    oobbjj
+    object
 )
 (:predicates
     (at ?obj1 ?obj2)
@@ -32,87 +32,55 @@
 
 (:action navigate
     :parameters (?obj1 ?obj2 ?obj3)
-    :precondition (and
-        (available ?obj1)
-        (visible ?obj2 ?obj3)
-    )
-    :effect (and
-        (at ?obj1 ?obj3)
-    )
+    :precondition (and (available ?obj1))
+    :effect (and (at ?obj1 ?obj3))
 )
 
 (:action sample_soil
     :parameters (?obj1 ?obj2 ?obj3)
-    :precondition (and
-        (available ?obj1)
-        (store ?obj2)
-        (store_of ?obj2 ?obj1)
-    )
-    :effect (and
-        (at ?obj1 ?obj3)
-    )
+    :precondition (and (available ?obj1) (store ?obj2))
+    :effect (and (at ?obj1 ?obj3))
 )
 
 (:action sample_rock
     :parameters (?obj1 ?obj2 ?obj3)
-    :precondition (and
-        (available ?obj1)
-        (store ?obj2)
-        (store_of ?obj2 ?obj1)
-    )
-    :effect (and
-        (at ?obj1 ?obj3)
-    )
+    :precondition (and (available ?obj1) (store ?obj2))
+    :effect (and (at ?obj1 ?obj3))
 )
 
 (:action drop
     :parameters (?obj1 ?obj2)
-    :precondition (and
-        (available ?obj1)
-        (store ?obj2)
-        (store_of ?obj2 ?obj1)
-    )
+    :precondition (and (available ?obj1) (store ?obj2))
     :effect (and)
 )
 
 (:action calibrate
     :parameters (?obj1 ?obj2 ?obj3 ?obj4)
-    :precondition (and
-        (available ?obj1)
-        (camera ?obj2)
-        (objective ?obj3)
-    )
+    :precondition (and (available ?obj1) (camera ?obj2) (objective ?obj3))
     :effect (and)
 )
 
 (:action take_image
     :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5)
-    :precondition (and
-        (available ?obj1)
-        (objective ?obj3)
-        (camera ?obj4)
-        (mode ?obj5)
-    )
+    :precondition (and (available ?obj1) (mode ?obj5))
     :effect (and)
 )
 
 (:action communicate_soil_data
     :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5)
-    :precondition (and
-        (lander ?obj2)
-        (available ?obj1)
-        (visible ?obj4 ?obj5)
-    )
+    :precondition (and (lander ?obj2) (channel_free ?obj2))
     :effect (and)
 )
 
 (:action communicate_rock_data
     :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5)
-    :precondition (and
-        (lander ?obj2)
-        (available ?obj1)
-        (visible ?obj4 ?obj5)
-    )
+    :precondition (and (lander ?obj2) (channel_free ?obj2))
+    :effect (and)
+)
+
+(:action communicate_image_data
+    :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5 ?obj6)
+    :precondition (and (lander ?obj2) (channel_free ?obj2))
     :effect (and)
 )
 )
