@@ -1,4 +1,3 @@
-```pddl
 (define (domain logistics)
   (:requirements :strips :typing)
   (:types
@@ -44,4 +43,3 @@
     :effect (and (not (at ?a ?from)) (at ?a ?to))
   )
 )
-```

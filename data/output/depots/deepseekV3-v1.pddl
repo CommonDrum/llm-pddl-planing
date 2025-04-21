@@ -1,4 +1,3 @@
-```pddl
 (define (domain depots)
   (:requirements :strips :typing)
   (:types
@@ -42,4 +41,3 @@
     :effect (and (not (at ?t ?from)) (at ?t ?to)))
   )
 )
-```

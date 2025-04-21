@@ -1,4 +1,3 @@
-```pddl
 (define (domain satellite)
   (:requirements :strips :typing)
   (:types
@@ -69,4 +68,3 @@
       (have_image ?d ?m))
   )
 )
-```

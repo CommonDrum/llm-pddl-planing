@@ -1,4 +1,3 @@
-```pddl
 (define (domain ferry)
   (:requirements :strips :typing)
   (:types location car)
@@ -26,4 +25,3 @@
     :effect (and (at ?c ?l) (empty-ferry)))
   )
 )
-```

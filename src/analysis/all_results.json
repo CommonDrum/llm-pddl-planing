@@ -1,0 +1,748 @@
+{
+    "blocks-world": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "pick-up <-> pick-up": {
+                "similarity_percentage": 33.33,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "put-down <-> put-down": {
+                "similarity_percentage": 33.33,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "stack <-> stack": {
+                "similarity_percentage": 33.33,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "unstack <-> unstack": {
+                "similarity_percentage": 33.33,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/deanonymized-deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "deepseekV3-v1.pddl": {
+            "pick-up <-> pick-up": {
+                "similarity_percentage": 95.24,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 1.0,
+                    "effects": 0.857
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/deepseekV3-v1.pddl"
+                ]
+            },
+            "put-down <-> put-down": {
+                "similarity_percentage": 61.9,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.857
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/deepseekV3-v1.pddl"
+                ]
+            },
+            "stack <-> stack": {
+                "similarity_percentage": 62.96,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.889
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/deepseekV3-v1.pddl"
+                ]
+            },
+            "unstack <-> unstack": {
+                "similarity_percentage": 91.53,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.857,
+                    "effects": 0.889
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "pick-up <-> pick-up": {
+                "similarity_percentage": 66.67,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 1.0,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "put-down <-> put-down": {
+                "similarity_percentage": 66.67,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 1.0,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "stack <-> stack": {
+                "similarity_percentage": 60.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.8,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "unstack <-> unstack": {
+                "similarity_percentage": 61.9,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.857,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input/blocks-world/domain.pddl",
+                    "data/output/blocks-world/claude-3-7-sonnet-v1.pddl"
+                ]
+            }
+        }
+    },
+    "depots": {
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/depots/deepseekV3-v1.pddl"
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "error": "Could not parse data/output/depots/claude-3-7-sonnet-v1.pddl"
+        }
+    },
+    "driverlog": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/driverlog/deanonymized-deepseekV3-v1.pddl"
+        },
+        "deepseekV3-v1.pddl": {
+            "BOARD-TRUCK <-> board-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/driverlog/domain.pddl",
+                    "data/output/driverlog/deepseekV3-v1.pddl"
+                ]
+            },
+            "DISEMBARK-TRUCK <-> disembark-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/driverlog/domain.pddl",
+                    "data/output/driverlog/deepseekV3-v1.pddl"
+                ]
+            },
+            "DRIVE-TRUCK <-> drive-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/driverlog/domain.pddl",
+                    "data/output/driverlog/deepseekV3-v1.pddl"
+                ]
+            },
+            "LOAD-TRUCK <-> load-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/driverlog/domain.pddl",
+                    "data/output/driverlog/deepseekV3-v1.pddl"
+                ]
+            },
+            "UNLOAD-TRUCK <-> unload-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/driverlog/domain.pddl",
+                    "data/output/driverlog/deepseekV3-v1.pddl"
+                ]
+            },
+            "WALK <-> walk": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/driverlog/domain.pddl",
+                    "data/output/driverlog/deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "error": "Could not parse data/output/driverlog/claude-3-7-sonnet-v1.pddl"
+        }
+    },
+    "dwr": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "load <-> load": {
+                "similarity_percentage": 41.67,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.25,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "move <-> move": {
+                "similarity_percentage": 33.33,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "put <-> put": {
+                "similarity_percentage": 20.0,
+                "component_scores": {
+                    "parameters": 0.6,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "take <-> take": {
+                "similarity_percentage": 20.0,
+                "component_scores": {
+                    "parameters": 0.6,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "unload <-> unload": {
+                "similarity_percentage": 33.33,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/deanonymized-deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/dwr/deepseekV3-v1.pddl"
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "load <-> load": {
+                "similarity_percentage": 100.0,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 1.0,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "move <-> move": {
+                "similarity_percentage": 11.11,
+                "component_scores": {
+                    "parameters": 0.333,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "put <-> put": {
+                "similarity_percentage": 73.89,
+                "component_scores": {
+                    "parameters": 0.8,
+                    "preconditions": 0.75,
+                    "effects": 0.667
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "take <-> take": {
+                "similarity_percentage": 76.67,
+                "component_scores": {
+                    "parameters": 0.8,
+                    "preconditions": 0.833,
+                    "effects": 0.667
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "unload <-> unload": {
+                "similarity_percentage": 100.0,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 1.0,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input/dwr/domain.pddl",
+                    "data/output/dwr/claude-3-7-sonnet-v1.pddl"
+                ]
+            }
+        }
+    },
+    "easy-ipc-grid": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "move <-> move": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/easy-ipc-grid/domain.pddl",
+                    "data/output/easy-ipc-grid/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "pickup <-> pickup": {
+                "similarity_percentage": 16.67,
+                "component_scores": {
+                    "parameters": 0.5,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/easy-ipc-grid/domain.pddl",
+                    "data/output/easy-ipc-grid/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "unlock <-> unlock": {
+                "similarity_percentage": 24.07,
+                "component_scores": {
+                    "parameters": 0.5,
+                    "preconditions": 0.222,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/easy-ipc-grid/domain.pddl",
+                    "data/output/easy-ipc-grid/deanonymized-deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "deepseekV3-v1.pddl": {
+            "move <-> move": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/easy-ipc-grid/domain.pddl",
+                    "data/output/easy-ipc-grid/deepseekV3-v1.pddl"
+                ]
+            },
+            "pickup <-> pickup": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/easy-ipc-grid/domain.pddl",
+                    "data/output/easy-ipc-grid/deepseekV3-v1.pddl"
+                ]
+            },
+            "unlock <-> unlock": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/easy-ipc-grid/domain.pddl",
+                    "data/output/easy-ipc-grid/deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "error": "Could not parse data/output/easy-ipc-grid/claude-3-7-sonnet-v1.pddl"
+        }
+    },
+    "ferry": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "board <-> board": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/ferry/domain.pddl",
+                    "data/output/ferry/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/ferry/domain.pddl",
+                    "data/output/ferry/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "sail <-> sail": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/ferry/domain.pddl",
+                    "data/output/ferry/deanonymized-deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/ferry/deepseekV3-v1.pddl"
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "board <-> board": {
+                "similarity_percentage": 17.78,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.2,
+                    "effects": 0.333
+                },
+                "files": [
+                    "data/input/ferry/domain.pddl",
+                    "data/output/ferry/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 11.11,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.333
+                },
+                "files": [
+                    "data/input/ferry/domain.pddl",
+                    "data/output/ferry/claude-3-7-sonnet-v1.pddl"
+                ]
+            },
+            "sail <-> sail": {
+                "similarity_percentage": 100.0,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 1.0,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input/ferry/domain.pddl",
+                    "data/output/ferry/claude-3-7-sonnet-v1.pddl"
+                ]
+            }
+        }
+    },
+    "intrusion-detection": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "break-into <-> break-into": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/intrusion-detection/domain.pddl",
+                    "data/output/intrusion-detection/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "clean <-> clean": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/intrusion-detection/domain.pddl",
+                    "data/output/intrusion-detection/deanonymized-deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/intrusion-detection/deepseekV3-v1.pddl"
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "error": "Could not parse data/output/intrusion-detection/claude-3-7-sonnet-v1.pddl"
+        }
+    },
+    "kitchen": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "error": "Could not parse data/input/kitchen/domain.pddl"
+        },
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/input/kitchen/domain.pddl"
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "error": "Could not parse data/input/kitchen/domain.pddl"
+        }
+    },
+    "logistics": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "error": "Could not parse data/input/logistics/domain.pddl"
+        },
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/input/logistics/domain.pddl"
+        },
+        "claude-3-7-sonnet-v1.pddl": {
+            "error": "Could not parse data/input/logistics/domain.pddl"
+        }
+    },
+    "miconic": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/miconic/deanonymized-deepseekV3-v1.pddl"
+        },
+        "deepseekV3-v1.pddl": {
+            "board <-> board": {
+                "similarity_percentage": 52.38,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.571,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input/miconic/domain.pddl",
+                    "data/output/miconic/deepseekV3-v1.pddl"
+                ]
+            },
+            "depart <-> depart": {
+                "similarity_percentage": 47.22,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.75,
+                    "effects": 0.667
+                },
+                "files": [
+                    "data/input/miconic/domain.pddl",
+                    "data/output/miconic/deepseekV3-v1.pddl"
+                ]
+            },
+            "down <-> down": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/miconic/domain.pddl",
+                    "data/output/miconic/deepseekV3-v1.pddl"
+                ]
+            },
+            "up <-> up": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/miconic/domain.pddl",
+                    "data/output/miconic/deepseekV3-v1.pddl"
+                ]
+            }
+        }
+    },
+    "rovers": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/rovers/deanonymized-deepseekV3-v1.pddl"
+        },
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/rovers/deepseekV3-v1.pddl"
+        }
+    },
+    "satellite": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "calibrate <-> calibrate": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/satellite/domain.pddl",
+                    "data/output/satellite/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "switch_on <-> switch_on": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/satellite/domain.pddl",
+                    "data/output/satellite/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "take_image <-> take_image": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/satellite/domain.pddl",
+                    "data/output/satellite/deanonymized-deepseekV3-v1.pddl"
+                ]
+            },
+            "turn_to <-> turn_to": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/satellite/domain.pddl",
+                    "data/output/satellite/deanonymized-deepseekV3-v1.pddl"
+                ]
+            }
+        },
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/satellite/deepseekV3-v1.pddl"
+        }
+    },
+    "sokoban": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/sokoban/deanonymized-deepseekV3-v1.pddl"
+        },
+        "deepseekV3-v1.pddl": {
+            "move <-> move": {
+                "similarity_percentage": 66.67,
+                "component_scores": {
+                    "parameters": 0.667,
+                    "preconditions": 0.667,
+                    "effects": 0.667
+                },
+                "files": [
+                    "data/input/sokoban/domain.pddl",
+                    "data/output/sokoban/deepseekV3-v1.pddl"
+                ]
+            },
+            "push <-> push": {
+                "similarity_percentage": 6.67,
+                "component_scores": {
+                    "parameters": 0.2,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input/sokoban/domain.pddl",
+                    "data/output/sokoban/deepseekV3-v1.pddl"
+                ]
+            }
+        }
+    },
+    "zeno-travel": {
+        "deanonymized-deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/zeno-travel/deanonymized-deepseekV3-v1.pddl"
+        },
+        "deepseekV3-v1.pddl": {
+            "error": "Could not parse data/output/zeno-travel/deepseekV3-v1.pddl"
+        }
+    }
+}

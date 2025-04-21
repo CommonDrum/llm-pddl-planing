@@ -1,4 +1,3 @@
-```pddl
 (define (domain ferry)
   (:requirements :strips :typing)
   (:types
@@ -29,4 +28,3 @@
     :effect (and (predicate6 ?c ?l) (not (predicate3)))
   )
 )
-```

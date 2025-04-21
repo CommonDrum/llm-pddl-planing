@@ -1,4 +1,3 @@
-```pddl
 (define (domain sokoban)
   (:requirements :strips :typing)
   (:types 
@@ -23,4 +22,3 @@
     :effect (and (not (at ?from)) (at ?to) (not (clear ?box ?to)) 
              (clear ?box ?push_to) (clear ?from) (not (clear ?push_to))))
 )
-```
