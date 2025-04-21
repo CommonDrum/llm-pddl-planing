@@ -8,4 +8,6 @@ pddl
 numpy
 pandas
 langchain-google-genai
+matplotlib
+seaborn
 
