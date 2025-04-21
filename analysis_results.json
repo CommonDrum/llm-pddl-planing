@@ -150,32 +150,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "stack <-> stack": {
-                "similarity_percentage": 46.68,
-                "component_scores (string ratio)": {
-                    "parameters": 0.439,
-                    "preconditions": 0.534,
-                    "effects": 0.427
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "unstack <-> unstack": {
-                "similarity_percentage": 55.44,
-                "component_scores (string ratio)": {
-                    "parameters": 0.439,
-                    "preconditions": 0.604,
-                    "effects": 0.621
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "pick-up <-> pick-up": {
                 "similarity_percentage": 46.86,
@@ -273,56 +247,6 @@
                 "files": [
                     "data/input\\blocks-world\\domain.pddl",
                     "data/output\\blocks-world\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "pick-up <-> PICK-UP": {
-                "similarity_percentage": 59.65,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.431,
-                    "effects": 0.359
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "put-down <-> PUT-DOWN": {
-                "similarity_percentage": 52.86,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.335,
-                    "effects": 0.251
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "stack <-> STACK": {
-                "similarity_percentage": 37.38,
-                "component_scores (string ratio)": {
-                    "parameters": 0.765,
-                    "preconditions": 0.245,
-                    "effects": 0.112
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "unstack <-> UNSTACK": {
-                "similarity_percentage": 46.47,
-                "component_scores (string ratio)": {
-                    "parameters": 0.765,
-                    "preconditions": 0.363,
-                    "effects": 0.266
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -564,68 +488,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "Drive <-> Drive": {
-                "similarity_percentage": 66.7,
-                "component_scores (string ratio)": {
-                    "parameters": 0.763,
-                    "preconditions": 0.627,
-                    "effects": 0.611
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "Drop <-> Drop": {
-                "similarity_percentage": 69.53,
-                "component_scores (string ratio)": {
-                    "parameters": 0.933,
-                    "preconditions": 0.608,
-                    "effects": 0.545
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "Lift <-> Lift": {
-                "similarity_percentage": 72.64,
-                "component_scores (string ratio)": {
-                    "parameters": 0.933,
-                    "preconditions": 0.651,
-                    "effects": 0.594
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "Load <-> Load": {
-                "similarity_percentage": 72.79,
-                "component_scores (string ratio)": {
-                    "parameters": 0.93,
-                    "preconditions": 0.649,
-                    "effects": 0.605
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "Unload <-> Unload": {
-                "similarity_percentage": 79.34,
-                "component_scores (string ratio)": {
-                    "parameters": 0.93,
-                    "preconditions": 0.727,
-                    "effects": 0.723
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "message": "No actions with matching names found."
         },
@@ -688,68 +550,6 @@
                 "files": [
                     "data/input\\depots\\domain.pddl",
                     "data/output\\depots\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "Drive <-> Drive": {
-                "similarity_percentage": 66.7,
-                "component_scores (string ratio)": {
-                    "parameters": 0.763,
-                    "preconditions": 0.627,
-                    "effects": 0.611
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "Drop <-> Drop": {
-                "similarity_percentage": 53.34,
-                "component_scores (string ratio)": {
-                    "parameters": 0.933,
-                    "preconditions": 0.352,
-                    "effects": 0.315
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "Lift <-> Lift": {
-                "similarity_percentage": 52.42,
-                "component_scores (string ratio)": {
-                    "parameters": 0.933,
-                    "preconditions": 0.337,
-                    "effects": 0.302
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "Load <-> Load": {
-                "similarity_percentage": 58.18,
-                "component_scores (string ratio)": {
-                    "parameters": 0.93,
-                    "preconditions": 0.421,
-                    "effects": 0.395
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "Unload <-> Unload": {
-                "similarity_percentage": 54.42,
-                "component_scores (string ratio)": {
-                    "parameters": 0.93,
-                    "preconditions": 0.363,
-                    "effects": 0.34
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -1039,80 +839,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "BOARD-TRUCK <-> BOARD-TRUCK": {
-                "similarity_percentage": 46.61,
-                "component_scores (string ratio)": {
-                    "parameters": 0.603,
-                    "preconditions": 0.41,
-                    "effects": 0.385
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "DISEMBARK-TRUCK <-> DISEMBARK-TRUCK": {
-                "similarity_percentage": 52.74,
-                "component_scores (string ratio)": {
-                    "parameters": 0.603,
-                    "preconditions": 0.495,
-                    "effects": 0.484
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "DRIVE-TRUCK <-> DRIVE-TRUCK": {
-                "similarity_percentage": 56.79,
-                "component_scores (string ratio)": {
-                    "parameters": 0.562,
-                    "preconditions": 0.513,
-                    "effects": 0.629
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "LOAD-TRUCK <-> LOAD-TRUCK": {
-                "similarity_percentage": 50.13,
-                "component_scores (string ratio)": {
-                    "parameters": 0.492,
-                    "preconditions": 0.496,
-                    "effects": 0.516
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "UNLOAD-TRUCK <-> UNLOAD-TRUCK": {
-                "similarity_percentage": 50.73,
-                "component_scores (string ratio)": {
-                    "parameters": 0.492,
-                    "preconditions": 0.514,
-                    "effects": 0.516
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "WALK <-> WALK": {
-                "similarity_percentage": 55.13,
-                "component_scores (string ratio)": {
-                    "parameters": 0.541,
-                    "preconditions": 0.497,
-                    "effects": 0.617
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "message": "No actions with matching names found."
         },
@@ -1187,80 +913,6 @@
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
                     "data/output\\driverlog\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "BOARD-TRUCK <-> board-truck": {
-                "similarity_percentage": 58.6,
-                "component_scores (string ratio)": {
-                    "parameters": 0.603,
-                    "preconditions": 0.524,
-                    "effects": 0.631
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "DISEMBARK-TRUCK <-> disembark-truck": {
-                "similarity_percentage": 62.28,
-                "component_scores (string ratio)": {
-                    "parameters": 0.603,
-                    "preconditions": 0.62,
-                    "effects": 0.645
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "DRIVE-TRUCK <-> drive-truck": {
-                "similarity_percentage": 71.01,
-                "component_scores (string ratio)": {
-                    "parameters": 0.627,
-                    "preconditions": 0.764,
-                    "effects": 0.739
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "LOAD-TRUCK <-> load-truck": {
-                "similarity_percentage": 52.96,
-                "component_scores (string ratio)": {
-                    "parameters": 0.561,
-                    "preconditions": 0.552,
-                    "effects": 0.476
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "UNLOAD-TRUCK <-> unload-truck": {
-                "similarity_percentage": 28.99,
-                "component_scores (string ratio)": {
-                    "parameters": 0.561,
-                    "preconditions": 0.216,
-                    "effects": 0.092
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "WALK <-> walk": {
-                "similarity_percentage": 68.53,
-                "component_scores (string ratio)": {
-                    "parameters": 0.575,
-                    "preconditions": 0.755,
-                    "effects": 0.726
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -1526,68 +1178,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "load <-> load": {
-                "similarity_percentage": 40.95,
-                "component_scores (string ratio)": {
-                    "parameters": 0.5,
-                    "preconditions": 0.427,
-                    "effects": 0.302
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "move <-> move": {
-                "similarity_percentage": 59.37,
-                "component_scores (string ratio)": {
-                    "parameters": 0.712,
-                    "preconditions": 0.524,
-                    "effects": 0.544
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "put <-> put": {
-                "similarity_percentage": 35.67,
-                "component_scores (string ratio)": {
-                    "parameters": 0.571,
-                    "preconditions": 0.253,
-                    "effects": 0.245
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "take <-> take": {
-                "similarity_percentage": 37.36,
-                "component_scores (string ratio)": {
-                    "parameters": 0.571,
-                    "preconditions": 0.296,
-                    "effects": 0.254
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "unload <-> unload": {
-                "similarity_percentage": 44.31,
-                "component_scores (string ratio)": {
-                    "parameters": 0.5,
-                    "preconditions": 0.473,
-                    "effects": 0.356
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "load <-> load": {
                 "similarity_percentage": 37.41,
@@ -1709,68 +1299,6 @@
                 "files": [
                     "data/input\\dwr\\domain.pddl",
                     "data/output\\dwr\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "load <-> load": {
-                "similarity_percentage": 76.67,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.703,
-                    "effects": 0.597
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "move <-> move": {
-                "similarity_percentage": 72.87,
-                "component_scores (string ratio)": {
-                    "parameters": 0.849,
-                    "preconditions": 0.674,
-                    "effects": 0.663
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "put <-> put": {
-                "similarity_percentage": 54.28,
-                "component_scores (string ratio)": {
-                    "parameters": 0.947,
-                    "preconditions": 0.379,
-                    "effects": 0.302
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "take <-> take": {
-                "similarity_percentage": 64.99,
-                "component_scores (string ratio)": {
-                    "parameters": 0.947,
-                    "preconditions": 0.519,
-                    "effects": 0.483
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "unload <-> unload": {
-                "similarity_percentage": 64.75,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.515,
-                    "effects": 0.428
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -1952,32 +1480,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "move <-> move": {
-                "similarity_percentage": 44.08,
-                "component_scores (string ratio)": {
-                    "parameters": 0.327,
-                    "preconditions": 0.486,
-                    "effects": 0.509
-                },
-                "files": [
-                    "data/input\\easy-ipc-grid\\domain.pddl",
-                    "data/output\\easy-ipc-grid\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "pickup <-> pickup": {
-                "similarity_percentage": 48.43,
-                "component_scores (string ratio)": {
-                    "parameters": 0.64,
-                    "preconditions": 0.413,
-                    "effects": 0.4
-                },
-                "files": [
-                    "data/input\\easy-ipc-grid\\domain.pddl",
-                    "data/output\\easy-ipc-grid\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "move <-> move": {
                 "similarity_percentage": 40.17,
@@ -2051,44 +1553,6 @@
                 "files": [
                     "data/input\\easy-ipc-grid\\domain.pddl",
                     "data/output\\easy-ipc-grid\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "move <-> move": {
-                "similarity_percentage": 52.26,
-                "component_scores (string ratio)": {
-                    "parameters": 0.449,
-                    "preconditions": 0.61,
-                    "effects": 0.509
-                },
-                "files": [
-                    "data/input\\easy-ipc-grid\\domain.pddl",
-                    "data/output\\easy-ipc-grid\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "pickup <-> pickup": {
-                "similarity_percentage": 58.99,
-                "component_scores (string ratio)": {
-                    "parameters": 0.844,
-                    "preconditions": 0.506,
-                    "effects": 0.419
-                },
-                "files": [
-                    "data/input\\easy-ipc-grid\\domain.pddl",
-                    "data/output\\easy-ipc-grid\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "unlock <-> unlock": {
-                "similarity_percentage": 42.05,
-                "component_scores (string ratio)": {
-                    "parameters": 0.667,
-                    "preconditions": 0.364,
-                    "effects": 0.231
-                },
-                "files": [
-                    "data/input\\easy-ipc-grid\\domain.pddl",
-                    "data/output\\easy-ipc-grid\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -2246,9 +1710,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "message": "No actions with matching names found."
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "board <-> board": {
                 "similarity_percentage": 54.42,
@@ -2322,44 +1783,6 @@
                 "files": [
                     "data/input\\ferry\\domain.pddl",
                     "data/output\\ferry\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "board <-> board": {
-                "similarity_percentage": 65.63,
-                "component_scores (string ratio)": {
-                    "parameters": 0.581,
-                    "preconditions": 0.699,
-                    "effects": 0.689
-                },
-                "files": [
-                    "data/input\\ferry\\domain.pddl",
-                    "data/output\\ferry\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "debark <-> debark": {
-                "similarity_percentage": 59.95,
-                "component_scores (string ratio)": {
-                    "parameters": 0.562,
-                    "preconditions": 0.629,
-                    "effects": 0.607
-                },
-                "files": [
-                    "data/input\\ferry\\domain.pddl",
-                    "data/output\\ferry\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "sail <-> sail": {
-                "similarity_percentage": 53.38,
-                "component_scores (string ratio)": {
-                    "parameters": 0.45,
-                    "preconditions": 0.557,
-                    "effects": 0.595
-                },
-                "files": [
-                    "data/input\\ferry\\domain.pddl",
-                    "data/output\\ferry\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -2625,80 +2048,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "break-into <-> break-into": {
-                "similarity_percentage": 60.07,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.482,
-                    "effects": 0.32
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "clean <-> clean": {
-                "similarity_percentage": 56.72,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.263,
-                    "effects": 0.439
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "download-files <-> download-files": {
-                "similarity_percentage": 66.8,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.504,
-                    "effects": 0.5
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "gain-root <-> gain-root": {
-                "similarity_percentage": 66.18,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.585,
-                    "effects": 0.4
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "modify-files <-> modify-files": {
-                "similarity_percentage": 60.42,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.43,
-                    "effects": 0.383
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "recon <-> recon": {
-                "similarity_percentage": 61.38,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.315,
-                    "effects": 0.526
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "break-into <-> break-into": {
                 "similarity_percentage": 38.14,
@@ -2847,80 +2196,6 @@
                 ]
             }
         },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "break-into <-> BREAK-INTO": {
-                "similarity_percentage": 57.82,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.382,
-                    "effects": 0.353
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "clean <-> CLEAN": {
-                "similarity_percentage": 61.73,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.421,
-                    "effects": 0.431
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "download-files <-> DOWNLOAD-FILES": {
-                "similarity_percentage": 62.61,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.446,
-                    "effects": 0.432
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "gain-root <-> GAIN-ROOT": {
-                "similarity_percentage": 47.81,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.199,
-                    "effects": 0.235
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "modify-files <-> MODIFY-FILES": {
-                "similarity_percentage": 58.67,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.39,
-                    "effects": 0.37
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "recon <-> RECON": {
-                "similarity_percentage": 69.58,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.444,
-                    "effects": 0.643
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "gemini-2.5-pro-preview-03-25-v3.pddl": {
             "break-into <-> BREAK-INTO": {
                 "similarity_percentage": 57.82,
@@ -3063,32 +2338,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "TAKE <-> TAKE": {
-                "similarity_percentage": 56.05,
-                "component_scores (string ratio)": {
-                    "parameters": 0.667,
-                    "preconditions": 0.475,
-                    "effects": 0.539
-                },
-                "files": [
-                    "data/input\\kitchen\\domain.pddl",
-                    "data/output\\kitchen\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "USE <-> USE": {
-                "similarity_percentage": 48.76,
-                "component_scores (string ratio)": {
-                    "parameters": 0.48,
-                    "preconditions": 0.463,
-                    "effects": 0.52
-                },
-                "files": [
-                    "data/input\\kitchen\\domain.pddl",
-                    "data/output\\kitchen\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "TAKE <-> TAKE": {
                 "similarity_percentage": 62.17,
@@ -3138,20 +2387,6 @@
                 "files": [
                     "data/input\\kitchen\\domain.pddl",
                     "data/output\\kitchen\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "TAKE <-> take": {
-                "similarity_percentage": 48.25,
-                "component_scores (string ratio)": {
-                    "parameters": 0.667,
-                    "preconditions": 0.411,
-                    "effects": 0.369
-                },
-                "files": [
-                    "data/input\\kitchen\\domain.pddl",
-                    "data/output\\kitchen\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -3393,80 +2628,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "DRIVE-TRUCK <-> drive-truck": {
-                "similarity_percentage": 58.86,
-                "component_scores (string ratio)": {
-                    "parameters": 0.828,
-                    "preconditions": 0.474,
-                    "effects": 0.464
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "FLY-AIRPLANE <-> fly-airplane": {
-                "similarity_percentage": 65.16,
-                "component_scores (string ratio)": {
-                    "parameters": 0.966,
-                    "preconditions": 0.506,
-                    "effects": 0.483
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "LOAD-AIRPLANE <-> load-airplane": {
-                "similarity_percentage": 63.75,
-                "component_scores (string ratio)": {
-                    "parameters": 0.898,
-                    "preconditions": 0.517,
-                    "effects": 0.497
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "LOAD-TRUCK <-> load-truck": {
-                "similarity_percentage": 61.97,
-                "component_scores (string ratio)": {
-                    "parameters": 0.897,
-                    "preconditions": 0.474,
-                    "effects": 0.489
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "UNLOAD-AIRPLANE <-> unload-airplane": {
-                "similarity_percentage": 63.37,
-                "component_scores (string ratio)": {
-                    "parameters": 0.898,
-                    "preconditions": 0.522,
-                    "effects": 0.482
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "UNLOAD-TRUCK <-> unload-truck": {
-                "similarity_percentage": 60.91,
-                "component_scores (string ratio)": {
-                    "parameters": 0.897,
-                    "preconditions": 0.453,
-                    "effects": 0.478
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "DRIVE-TRUCK <-> DRIVE-TRUCK": {
                 "similarity_percentage": 79.9,
@@ -3612,80 +2773,6 @@
                 "files": [
                     "data/input\\logistics\\domain.pddl",
                     "data/output\\logistics\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "DRIVE-TRUCK <-> DRIVE-TRUCK": {
-                "similarity_percentage": 79.5,
-                "component_scores (string ratio)": {
-                    "parameters": 0.828,
-                    "preconditions": 0.766,
-                    "effects": 0.791
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "FLY-AIRPLANE <-> FLY-AIRPLANE": {
-                "similarity_percentage": 84.6,
-                "component_scores (string ratio)": {
-                    "parameters": 0.966,
-                    "preconditions": 0.764,
-                    "effects": 0.809
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "LOAD-AIRPLANE <-> LOAD-AIRPLANE": {
-                "similarity_percentage": 83.48,
-                "component_scores (string ratio)": {
-                    "parameters": 0.898,
-                    "preconditions": 0.807,
-                    "effects": 0.8
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "LOAD-TRUCK <-> LOAD-TRUCK": {
-                "similarity_percentage": 82.91,
-                "component_scores (string ratio)": {
-                    "parameters": 0.897,
-                    "preconditions": 0.802,
-                    "effects": 0.789
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "UNLOAD-AIRPLANE <-> UNLOAD-AIRPLANE": {
-                "similarity_percentage": 79.26,
-                "component_scores (string ratio)": {
-                    "parameters": 0.898,
-                    "preconditions": 0.68,
-                    "effects": 0.8
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "UNLOAD-TRUCK <-> UNLOAD-TRUCK": {
-                "similarity_percentage": 82.85,
-                "component_scores (string ratio)": {
-                    "parameters": 0.897,
-                    "preconditions": 0.8,
-                    "effects": 0.789
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -3915,32 +3002,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "board <-> board": {
-                "similarity_percentage": 48.53,
-                "component_scores (string ratio)": {
-                    "parameters": 0.333,
-                    "preconditions": 0.633,
-                    "effects": 0.49
-                },
-                "files": [
-                    "data/input\\miconic\\domain.pddl",
-                    "data/output\\miconic\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "depart <-> depart": {
-                "similarity_percentage": 69.98,
-                "component_scores (string ratio)": {
-                    "parameters": 0.387,
-                    "preconditions": 0.812,
-                    "effects": 0.9
-                },
-                "files": [
-                    "data/input\\miconic\\domain.pddl",
-                    "data/output\\miconic\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "message": "No actions with matching names found."
         },
@@ -3991,56 +3052,6 @@
                 "files": [
                     "data/input\\miconic\\domain.pddl",
                     "data/output\\miconic\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "board <-> board": {
-                "similarity_percentage": 21.81,
-                "component_scores (string ratio)": {
-                    "parameters": 0.333,
-                    "preconditions": 0.201,
-                    "effects": 0.12
-                },
-                "files": [
-                    "data/input\\miconic\\domain.pddl",
-                    "data/output\\miconic\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "depart <-> depart": {
-                "similarity_percentage": 39.46,
-                "component_scores (string ratio)": {
-                    "parameters": 0.387,
-                    "preconditions": 0.383,
-                    "effects": 0.414
-                },
-                "files": [
-                    "data/input\\miconic\\domain.pddl",
-                    "data/output\\miconic\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "down <-> down": {
-                "similarity_percentage": 46.0,
-                "component_scores (string ratio)": {
-                    "parameters": 0.312,
-                    "preconditions": 0.531,
-                    "effects": 0.536
-                },
-                "files": [
-                    "data/input\\miconic\\domain.pddl",
-                    "data/output\\miconic\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "up <-> up": {
-                "similarity_percentage": 46.0,
-                "component_scores (string ratio)": {
-                    "parameters": 0.312,
-                    "preconditions": 0.531,
-                    "effects": 0.536
-                },
-                "files": [
-                    "data/input\\miconic\\domain.pddl",
-                    "data/output\\miconic\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -4330,9 +3341,6 @@
                 ]
             }
         },
-        "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "message": "No actions with matching names found."
-        },
         "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "message": "No actions with matching names found."
         },
@@ -4443,116 +3451,6 @@
                 "files": [
                     "data/input\\rovers\\domain.pddl",
                     "data/output\\rovers\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "calibrate <-> calibrate": {
-                "similarity_percentage": 54.8,
-                "component_scores (string ratio)": {
-                    "parameters": 0.323,
-                    "preconditions": 0.721,
-                    "effects": 0.6
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "communicate_image_data <-> communicate_image_data": {
-                "similarity_percentage": 43.76,
-                "component_scores (string ratio)": {
-                    "parameters": 0.326,
-                    "preconditions": 0.502,
-                    "effects": 0.484
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "communicate_rock_data <-> communicate_rock_data": {
-                "similarity_percentage": 35.59,
-                "component_scores (string ratio)": {
-                    "parameters": 0.27,
-                    "preconditions": 0.427,
-                    "effects": 0.371
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "communicate_soil_data <-> communicate_soil_data": {
-                "similarity_percentage": 35.59,
-                "component_scores (string ratio)": {
-                    "parameters": 0.27,
-                    "preconditions": 0.427,
-                    "effects": 0.371
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "drop <-> drop": {
-                "similarity_percentage": 21.8,
-                "component_scores (string ratio)": {
-                    "parameters": 0.231,
-                    "preconditions": 0.284,
-                    "effects": 0.139
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "navigate <-> navigate": {
-                "similarity_percentage": 41.8,
-                "component_scores (string ratio)": {
-                    "parameters": 0.261,
-                    "preconditions": 0.415,
-                    "effects": 0.578
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "sample_rock <-> sample_rock": {
-                "similarity_percentage": 55.86,
-                "component_scores (string ratio)": {
-                    "parameters": 0.326,
-                    "preconditions": 0.667,
-                    "effects": 0.683
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "sample_soil <-> sample_soil": {
-                "similarity_percentage": 55.81,
-                "component_scores (string ratio)": {
-                    "parameters": 0.326,
-                    "preconditions": 0.665,
-                    "effects": 0.683
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "take_image <-> take_image": {
-                "similarity_percentage": 60.66,
-                "component_scores (string ratio)": {
-                    "parameters": 0.32,
-                    "preconditions": 0.703,
-                    "effects": 0.797
-                },
-                "files": [
-                    "data/input\\rovers\\domain.pddl",
-                    "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -4930,68 +3828,6 @@
                 ]
             }
         },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "calibrate <-> calibrate": {
-                "similarity_percentage": 46.81,
-                "component_scores (string ratio)": {
-                    "parameters": 0.302,
-                    "preconditions": 0.49,
-                    "effects": 0.612
-                },
-                "files": [
-                    "data/input\\satellite\\domain.pddl",
-                    "data/output\\satellite\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "switch_off <-> switch_off": {
-                "similarity_percentage": 46.88,
-                "component_scores (string ratio)": {
-                    "parameters": 0.286,
-                    "preconditions": 0.606,
-                    "effects": 0.514
-                },
-                "files": [
-                    "data/input\\satellite\\domain.pddl",
-                    "data/output\\satellite\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "switch_on <-> switch_on": {
-                "similarity_percentage": 41.25,
-                "component_scores (string ratio)": {
-                    "parameters": 0.286,
-                    "preconditions": 0.452,
-                    "effects": 0.5
-                },
-                "files": [
-                    "data/input\\satellite\\domain.pddl",
-                    "data/output\\satellite\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "take_image <-> take_image": {
-                "similarity_percentage": 31.76,
-                "component_scores (string ratio)": {
-                    "parameters": 0.333,
-                    "preconditions": 0.418,
-                    "effects": 0.201
-                },
-                "files": [
-                    "data/input\\satellite\\domain.pddl",
-                    "data/output\\satellite\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "turn_to <-> turn_to": {
-                "similarity_percentage": 60.21,
-                "component_scores (string ratio)": {
-                    "parameters": 0.435,
-                    "preconditions": 0.59,
-                    "effects": 0.781
-                },
-                "files": [
-                    "data/input\\satellite\\domain.pddl",
-                    "data/output\\satellite\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            }
-        },
         "gemini-2.5-pro-preview-03-25-v3.pddl": {
             "calibrate <-> calibrate": {
                 "similarity_percentage": 46.81,
@@ -5183,32 +4019,6 @@
                 "files": [
                     "data/input\\sokoban\\domain.pddl",
                     "data/output\\sokoban\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "move <-> move": {
-                "similarity_percentage": 39.48,
-                "component_scores (string ratio)": {
-                    "parameters": 0.719,
-                    "preconditions": 0.28,
-                    "effects": 0.186
-                },
-                "files": [
-                    "data/input\\sokoban\\domain.pddl",
-                    "data/output\\sokoban\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "push <-> push": {
-                "similarity_percentage": 31.24,
-                "component_scores (string ratio)": {
-                    "parameters": 0.455,
-                    "preconditions": 0.274,
-                    "effects": 0.209
-                },
-                "files": [
-                    "data/input\\sokoban\\domain.pddl",
-                    "data/output\\sokoban\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
@@ -5499,68 +4309,6 @@
                 "files": [
                     "data/input\\zeno-travel\\domain.pddl",
                     "data/output\\zeno-travel\\deepseekV3-v3.pddl"
-                ]
-            }
-        },
-        "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "board <-> board": {
-                "similarity_percentage": 47.3,
-                "component_scores (string ratio)": {
-                    "parameters": 0.372,
-                    "preconditions": 0.542,
-                    "effects": 0.505
-                },
-                "files": [
-                    "data/input\\zeno-travel\\domain.pddl",
-                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "debark <-> debark": {
-                "similarity_percentage": 47.3,
-                "component_scores (string ratio)": {
-                    "parameters": 0.372,
-                    "preconditions": 0.542,
-                    "effects": 0.505
-                },
-                "files": [
-                    "data/input\\zeno-travel\\domain.pddl",
-                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "fly <-> fly": {
-                "similarity_percentage": 45.34,
-                "component_scores (string ratio)": {
-                    "parameters": 0.361,
-                    "preconditions": 0.524,
-                    "effects": 0.475
-                },
-                "files": [
-                    "data/input\\zeno-travel\\domain.pddl",
-                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "refuel <-> refuel": {
-                "similarity_percentage": 44.89,
-                "component_scores (string ratio)": {
-                    "parameters": 0.349,
-                    "preconditions": 0.513,
-                    "effects": 0.485
-                },
-                "files": [
-                    "data/input\\zeno-travel\\domain.pddl",
-                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
-                ]
-            },
-            "zoom <-> zoom": {
-                "similarity_percentage": 45.84,
-                "component_scores (string ratio)": {
-                    "parameters": 0.376,
-                    "preconditions": 0.524,
-                    "effects": 0.475
-                },
-                "files": [
-                    "data/input\\zeno-travel\\domain.pddl",
-                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
         },
