@@ -1,4 +1,3 @@
-```pddl
 (define (domain grid)
   (:requirements :strips :typing)
   (:types
@@ -52,4 +51,3 @@
               (has-key ?key))
   )
 )
-```

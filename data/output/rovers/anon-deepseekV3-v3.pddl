@@ -1,4 +1,3 @@
-```pddl
 (define (domain predicate26)
 (:requirements :strips :typing :equality)
 (:types
@@ -139,4 +138,3 @@
     :effect (and
         (predicate1 ?o ?to))
 )
-```

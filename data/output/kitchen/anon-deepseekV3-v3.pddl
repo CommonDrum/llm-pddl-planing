@@ -1,4 +1,3 @@
-```pddl
 (define (domain kitchen)
   (:requirements :strips :typing :action-costs)
   (:types
@@ -21,4 +20,3 @@
     :effect ()
   )
 )
-```

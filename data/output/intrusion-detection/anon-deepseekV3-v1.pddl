@@ -1,4 +1,3 @@
-```pddl
 (define (domain intrusion-detection)
   (:requirements :strips :typing)
   (:types type1)
@@ -34,4 +33,3 @@
     :effect (predicate10 ?x)
   )
 )
-```

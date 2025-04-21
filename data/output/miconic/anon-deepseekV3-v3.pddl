@@ -1,4 +1,3 @@
-```pddl
 (define (domain miconic)
   (:requirements :strips :typing)
   (:types
@@ -34,4 +33,3 @@
     :effect (and (predicate8 ?to) (not (predicate8 ?from))))
   )
 )
-```

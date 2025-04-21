@@ -1,4 +1,3 @@
-```pddl
 (define (domain driverlog)
   (:requirements :strips :typing)
   (:types
@@ -41,4 +40,3 @@
     :precondition (and (in ?p ?t) (at ?t ?loc) (driving ?d ?t))
     :effect (and (at ?p ?loc) (not (in ?p ?t))))
 )
-```

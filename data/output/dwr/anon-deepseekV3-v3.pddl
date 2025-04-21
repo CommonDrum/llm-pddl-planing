@@ -1,4 +1,3 @@
-```pddl
 (define (domain dwr)
   (:requirements :strips :typing)
   (:types
@@ -88,4 +87,3 @@
     )
   )
 )
-```

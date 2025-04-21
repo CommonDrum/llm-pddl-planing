@@ -1,4 +1,3 @@
-```pddl
 (define (domain predicate9)
 (:requirements :strips :typing)
 (:types
@@ -53,4 +52,3 @@
     :effect (and (have_image ?d ?i ?m)))
 )
 )
-```

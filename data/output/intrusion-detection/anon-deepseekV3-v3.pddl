@@ -1,6 +1,5 @@
 Based on the analysis of the initial state and action traces, here is the complete PDDL domain:
 
-```pddl
 (define (domain intrusion-detection)
   (:requirements :strips :typing)
   (:types
@@ -73,4 +72,3 @@ Based on the analysis of the initial state and action traces, here is the comple
             )
   )
 )
-```

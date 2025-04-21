@@ -1,4 +1,3 @@
-```pddl
 (define (domain depots)
   (:requirements :strips :typing)
   (:types
@@ -36,4 +35,3 @@
     :effect (and (not (predicate1 ?x ?w)) (not (predicate2 ?x ?y)) (predicate1 ?x ?z) (predicate2 ?x ?z))
   )
 )
-```

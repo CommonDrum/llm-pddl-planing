@@ -1,4 +1,3 @@
-```pddl
 (define (domain ferry)
   (:requirements :strips :typing)
   (:types
@@ -31,4 +30,3 @@
     :effect (and (at ?obj ?loc))
   )
 )
-```

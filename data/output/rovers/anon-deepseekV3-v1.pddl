@@ -1,4 +1,3 @@
-```pddl
 (define (domain predicate36)
   (:requirements :strips :typing)
   (:types
@@ -92,4 +91,3 @@
     :precondition (and (at ?r ?w1) (have_image ?r ?o ?m) (at_lander ?g ?w2) (channel_free ?g))
     :effect (and (not (have_image ?r ?o ?m)) (not (channel_free ?g)))
 )
-```

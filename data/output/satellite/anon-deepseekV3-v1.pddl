@@ -1,4 +1,3 @@
-```pddl
 (define (domain predicate3)
 (:requirements :strips :typing)
 (:types
@@ -43,4 +42,3 @@
     :effect (predicate5 ?im)
 )
 )
-```
