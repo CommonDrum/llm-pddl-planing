@@ -44,29 +44,10 @@ Your goal is to analyze this information and generate a comprehensive PDDL domai
 
 After completing your analysis and planning, generate the PDDL domain code. Your output should consist solely of the PDDL code, without any additional explanations or comments. Ensure that your PDDL code is consistent with the analysis you performed in the domain_analysis section.
 
-Output Format:
-```
-(define (domain [domain-name])
-  (:requirements [:adl :typing ...])
-  (:types
-    [type definitions]
-  )
-  (:predicates
-    [predicate definitions]
-  )
-  (:functions
-    [function definitions]
-  )
-  (:action [action-name]
-    :parameters ([parameters])
-    :precondition [preconditions]
-    :effect [effects]
-  )
-  ...
-)
-```
 
 Ensure that your PDDL code adheres to the standard syntax and includes all necessary components such as types, predicates, functions (if applicable), and actions. The domain should be complete and ready for use in planning tasks.
+
+Put attention to parentheses ensure that they are balanced.
 """)
 
 PDDL_DOMAIN_PROMPT = PromptTemplate.from_template("""

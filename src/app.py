@@ -10,7 +10,8 @@ OUTPUT_DIR = "data/output"
 
 generator = DomainGenerator()
 
-generator.change_model("claude-3-7-sonnet")
+#generator.change_model("claude-3-7-sonnet")
+generator.change_prompt("v3")
 
 prompt = generator.get_prompt_name()
 model = generator.get_model_name()
@@ -57,4 +58,8 @@ def generate_anonymized_domains():
 
 
 if __name__ == "__main__":
+    print("Generating Domains for: ", model, " with prompt: ", prompt)
     generate_domains()
+    print("Generating Anonymized Domains for: ", model, " with prompt: ", prompt)
+    generate_anonymized_domains()
+    print("--------------------------------")

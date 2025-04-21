@@ -4,3 +4,8 @@ langchain-core
 langchain-openai
 langchain-anthropic
 tqdm
+pddl
+sklearn
+numpy
+pandas
+

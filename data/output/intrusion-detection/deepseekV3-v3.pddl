@@ -1,0 +1,42 @@
+(define (domain intrusion-detection)
+  (:requirements :strips :typing)
+  (:types host)
+  (:predicates
+    (recon ?h - host)
+    (broken-into ?h - host)
+    (files-modified ?h - host)
+    (cleaned ?h - host)
+    (root-access ?h - host)
+    (files-downloaded ?h - host)
+  )
+  (:action RECON
+    :parameters (?h - host)
+    :precondition (not (recon ?h))
+    :effect (recon ?h)
+  )
+  (:action BREAK-INTO
+    :parameters (?h - host)
+    :precondition (and (recon ?h) (not (broken-into ?h)))
+    :effect (broken-into ?h)
+  )
+  (:action MODIFY-FILES
+    :parameters (?h - host)
+    :precondition (and (broken-into ?h) (not (files-modified ?h)))
+    :effect (files-modified ?h)
+  )
+  (:action CLEAN
+    :parameters (?h - host)
+    :precondition (and (broken-into ?h) (not (cleaned ?h)))
+    :effect (cleaned ?h)
+  )
+  (:action GAIN-ROOT
+    :parameters (?h - host)
+    :precondition (and (broken-into ?h) (not (root-access ?h)))
+    :effect (root-access ?h)
+  )
+  (:action DOWNLOAD-FILES
+    :parameters (?h - host)
+    :precondition (and (root-access ?h) (not (files-downloaded ?h)))
+    :effect (files-downloaded ?h)
+  )
+)

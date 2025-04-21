@@ -37,6 +37,6 @@ def anonymize_input():
 
 
 if __name__ == "__main__":
-    anonymize_input()
-    #deanonymize_domains()
+    #anonymize_input()
+    deanonymize_domains()
 

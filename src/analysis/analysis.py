@@ -50,5 +50,3 @@ problems = {}
 for problem in os.listdir(ORIGINAL_DOMAINS_PATH):
     problems[problem] = {}
 
-if comparison_results:
-    save_results_to_json(comparison_results, "comparison_results.json")
