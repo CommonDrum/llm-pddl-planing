@@ -1,6 +1,7 @@
 import os
 import sys
 
+
 def remove_lines_with_backticks(start_directory="data/output"):
     """
 

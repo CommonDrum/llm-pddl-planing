@@ -1,4 +1,3 @@
-```pddl
 (define (domain domain_from_traces)
   (:requirements :strips :typing :negative-preconditions :universal-preconditions)
 
@@ -156,4 +155,3 @@
   )
 
 )
-```

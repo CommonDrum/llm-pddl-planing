@@ -1,4 +1,3 @@
-```pddl
 (define (domain intrusion-detection)
   (:requirements :strips)
   (:types
@@ -79,4 +78,3 @@
     )
   )
 )
-```

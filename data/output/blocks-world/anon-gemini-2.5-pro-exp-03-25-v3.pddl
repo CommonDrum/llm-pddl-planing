@@ -1,4 +1,3 @@
-```pddl
 (define (domain blocks)
   (:requirements :strips)
   (:types block)
@@ -69,4 +68,3 @@
     )
   )
 )
-```

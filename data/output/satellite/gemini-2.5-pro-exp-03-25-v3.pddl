@@ -1,4 +1,3 @@
-```pddl
 (define (domain satellite)
   (:requirements :strips :typing)
 
@@ -93,4 +92,3 @@
     )
   )
 )
-```

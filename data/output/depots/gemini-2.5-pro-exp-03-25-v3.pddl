@@ -1,4 +1,3 @@
-```pddl
 (define (domain depots)
   (:requirements :typing)
 
@@ -97,4 +96,3 @@
     )
   )
 )
-```

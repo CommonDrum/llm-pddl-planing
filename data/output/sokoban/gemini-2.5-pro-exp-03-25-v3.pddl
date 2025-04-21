@@ -1,4 +1,3 @@
-```pddl
 (define (domain sokoban)
   (:requirements :strips :typing)
   (:types
@@ -57,4 +56,3 @@
     )
   )
 )
-```

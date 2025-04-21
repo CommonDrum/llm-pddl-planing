@@ -1,4 +1,3 @@
-```pddl
 (define (domain logistics)
   (:requirements :typing :strips)
 
@@ -93,4 +92,3 @@
     )
   )
 )
-```

@@ -1,4 +1,3 @@
-```pddl
 (define (domain intrusion-detection)
   (:requirements :strips)
 
@@ -52,4 +51,3 @@
     :effect (data_exfiltrated ?h)
   )
 )
-```

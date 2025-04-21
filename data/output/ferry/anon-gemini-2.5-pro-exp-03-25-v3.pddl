@@ -1,4 +1,3 @@
-```pddl
 (define (domain ferry)
   (:requirements :strips :typing)
 
@@ -51,4 +50,3 @@
     )
   )
 )
-```

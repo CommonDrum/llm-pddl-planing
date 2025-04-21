@@ -1,4 +1,3 @@
-```pddl
 (define (domain rover)
   (:requirements :strips :typing)
   (:types
@@ -184,4 +183,3 @@
     )
   )
 )
-```

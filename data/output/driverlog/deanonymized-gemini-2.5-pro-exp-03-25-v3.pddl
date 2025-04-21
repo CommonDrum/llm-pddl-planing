@@ -1,4 +1,3 @@
-```pddl
 (define (domain driverlog)
   (:requirements :strips :typing)
 
@@ -87,4 +86,3 @@
     )
   )
 )
-```

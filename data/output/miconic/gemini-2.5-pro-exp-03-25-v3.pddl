@@ -1,4 +1,3 @@
-```pddl
 (define (domain miconic)
   (:requirements :typing)
 
@@ -68,4 +67,3 @@
     )
   )
 )
-```

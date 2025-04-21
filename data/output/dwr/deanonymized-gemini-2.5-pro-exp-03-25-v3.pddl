@@ -1,4 +1,3 @@
-```pddl
 (define (domain dwr)
   (:requirements :typing :equality :conditional-effects)
 
@@ -143,4 +142,3 @@
     )
   )
 )
-```

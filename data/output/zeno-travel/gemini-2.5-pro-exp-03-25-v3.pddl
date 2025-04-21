@@ -1,4 +1,3 @@
-```pddl
 (define (domain zenotravel)
     (:requirements :strips :typing)
     (:types
@@ -79,4 +78,3 @@
         )
     )
 )
-```
