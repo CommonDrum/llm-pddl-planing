@@ -2,8 +2,8 @@
   (:requirements :strips :typing)
 
   (:types
-    location key lock - object
-    type1 type2 type3 - object ;; Aliases for location, lock, key based on initial state format
+    location key lock - oobbjj
+    type1 type2 type3 - oobbjj ;; Aliases for location, lock, key based on initial state format
   )
 
   (:predicates

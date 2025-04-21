@@ -1,7 +1,7 @@
 (define (domain satellite)
 (:requirements :strips :typing)
 (:types
-    object
+    oobbjj
 )
 (:predicates
     (on_board ?x ?y)

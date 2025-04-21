@@ -2,13 +2,13 @@
   (:requirements :strips :typing :action-costs)
 
   (:types
-    object ;; General type for all objects observed
+    oobbjj ;; General type for all oobbjjs observed
   )
 
   (:predicates
     (predicate23) ;; Predicate present in the initial state
-    (action1_effect_on ?o - object) ;; Predicate to mark effect of action1
-    (action2_effect_on ?o - object) ;; Predicate to mark effect of action2
+    (action1_effect_on ?o - oobbjj) ;; Predicate to mark effect of action1
+    (action2_effect_on ?o - oobbjj) ;; Predicate to mark effect of action2
   )
 
   (:functions
@@ -16,7 +16,7 @@
   )
 
   (:action action1
-    :parameters (?o - object)
+    :parameters (?o - oobbjj)
     :precondition (predicate23) ;; Assumed precondition based on initial state
     :effect (and
               (action1_effect_on ?o)
@@ -25,7 +25,7 @@
   )
 
   (:action action2
-    :parameters (?o - object)
+    :parameters (?o - oobbjj)
     :precondition (predicate23) ;; Assumed precondition based on initial state
     :effect (and
               (action2_effect_on ?o)

@@ -2,7 +2,7 @@
   (:requirements :strips :typing)
   
   (:types
-    host - object
+    host - oobbjj
   )
   
   (:predicates

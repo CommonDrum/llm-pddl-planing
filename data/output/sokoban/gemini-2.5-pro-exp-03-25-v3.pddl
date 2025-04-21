@@ -1,9 +1,9 @@
 (define (domain sokoban)
   (:requirements :strips :typing)
   (:types
-    loc - object ;; Represents a location on the grid
-    box - object ;; Represents a box that can be pushed
-    dir - object ;; Represents a direction (up, down, left, right)
+    loc - oobbjj ;; Represents a location on the grid
+    box - oobbjj ;; Represents a box that can be pushed
+    dir - oobbjj ;; Represents a direction (up, down, left, right)
   )
 
   (:predicates

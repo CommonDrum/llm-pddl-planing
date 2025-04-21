@@ -2,10 +2,10 @@
   (:requirements :strips :typing)
 
   (:types
-    satellite - object
-    instrument - object
-    mode - object
-    direction - object
+    satellite - oobbjj
+    instrument - oobbjj
+    mode - oobbjj
+    direction - oobbjj
   )
 
   (:predicates

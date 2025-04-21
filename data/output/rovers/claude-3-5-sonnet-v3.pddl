@@ -1,7 +1,7 @@
 (define (domain rover)
 (:requirements :typing :equality)
 (:types
-    rover waypoint store camera mode lander objective
+    rover waypoint store camera mode lander oobbjjive
 )
 
 (:predicates
@@ -17,19 +17,19 @@
     (full ?s - store)
     (visible ?w1 - waypoint ?w2 - waypoint)
     (available ?r - rover)
-    (visible_from ?o - objective ?w - waypoint)
+    (visible_from ?o - oobbjjive ?w - waypoint)
     (store_of ?s - store ?r - rover)
     (calibrated ?c - camera ?r - rover)
     (supports ?c - camera ?m - mode)
     (at_soil_sample ?w - waypoint)
     (at_rock_sample ?w - waypoint)
-    (have_image ?r - rover ?o - objective ?m - mode)
+    (have_image ?r - rover ?o - oobbjjive ?m - mode)
     (communicated_soil_data ?w - waypoint)
     (communicated_rock_data ?w - waypoint)
-    (communicated_image_data ?o - objective ?m - mode)
+    (communicated_image_data ?o - oobbjjive ?m - mode)
     (at_soil_sample ?w - waypoint)
     (at_rock_sample ?w - waypoint)
-    (calibration_target ?c - camera ?o - objective)
+    (calibration_target ?c - camera ?o - oobbjjive)
     (on_board ?c - camera ?r - rover)
     (channel_free ?l - lander)
 )
@@ -97,7 +97,7 @@
 )
 
 (:action calibrate
-    :parameters (?r - rover ?i - camera ?t - objective ?w - waypoint)
+    :parameters (?r - rover ?i - camera ?t - oobbjjive ?w - waypoint)
     :precondition (and
         (equipped_for_imaging ?r)
         (calibration_target ?i ?t)

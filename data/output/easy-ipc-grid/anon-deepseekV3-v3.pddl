@@ -1,9 +1,9 @@
 (define (domain grid)
   (:requirements :strips :typing)
   (:types
-    type1 - object
-    type2 - object
-    type3 - object
+    type1 - oobbjj
+    type2 - oobbjj
+    type3 - oobbjj
   )
   (:predicates
     (predicate1 ?x ?y - type1)

@@ -1,17 +1,17 @@
 (define (domain ferry)
   (:requirements :strips :typing)
   (:types
-    object - object_type
-    location - object_type
+    oobbjj - oobbjj_type
+    location - oobbjj_type
   )
   (:predicates
-    (not-eq ?o1 - object ?o2 - object)
-    (car ?o - object)
-    (location ?o - object)
-    (at-ferry ?o - object)
-    (at ?o1 - object ?o2 - object)
+    (not-eq ?o1 - oobbjj ?o2 - oobbjj)
+    (car ?o - oobbjj)
+    (location ?o - oobbjj)
+    (at-ferry ?o - oobbjj)
+    (at ?o1 - oobbjj ?o2 - oobbjj)
     (empty-ferry)
-    (at ?o - object ?l - location)
+    (at ?o - oobbjj ?l - location)
     (connected ?l1 - location ?l2 - location)
   )
   (:action sail
@@ -20,12 +20,12 @@
     :effect (and)
   )
   (:action board
-    :parameters (?obj - object ?loc - location)
+    :parameters (?obj - oobbjj ?loc - location)
     :precondition (and (car ?obj))
     :effect (and (at ?obj ?loc))
   )
   (:action debark
-    :parameters (?obj - object ?loc - location)
+    :parameters (?obj - oobbjj ?loc - location)
     :precondition (and (car ?obj) (at ?obj ?loc))
     :effect (and (at ?obj ?loc))
   )

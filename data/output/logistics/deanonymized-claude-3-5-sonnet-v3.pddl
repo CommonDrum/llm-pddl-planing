@@ -2,18 +2,18 @@
 (:requirements :strips :typing)
 
 (:types
-  city package truck airplane airport location - object
+  city package truck airplane airport location - oobbjj
 )
 
 (:predicates
-  (at ?x - object ?y - object)
-  (in-city ?x - object ?y - city)
-  (at ?obj - object ?loc - object)
-  (in ?obj - object ?vehicle - object)
+  (at ?x - oobbjj ?y - oobbjj)
+  (in-city ?x - oobbjj ?y - city)
+  (at ?obj - oobbjj ?loc - oobbjj)
+  (in ?obj - oobbjj ?vehicle - oobbjj)
 )
 
 (:action LOAD-TRUCK
-  :parameters (?obj - object ?vehicle - object ?loc - object)
+  :parameters (?obj - oobbjj ?vehicle - oobbjj ?loc - oobbjj)
   :precondition (and
     (at ?obj ?loc)
     (at ?vehicle ?loc)
@@ -25,7 +25,7 @@
 )
 
 (:action LOAD-AIRPLANE
-  :parameters (?obj - object ?vehicle - object ?loc - object)
+  :parameters (?obj - oobbjj ?vehicle - oobbjj ?loc - oobbjj)
   :precondition (and
     (at ?obj ?loc)
     (at ?vehicle ?loc)
@@ -37,7 +37,7 @@
 )
 
 (:action UNLOAD-TRUCK
-  :parameters (?obj - object ?vehicle - object ?loc - object)
+  :parameters (?obj - oobbjj ?vehicle - oobbjj ?loc - oobbjj)
   :precondition (and
     (in ?obj ?vehicle)
     (at ?vehicle ?loc)
@@ -49,7 +49,7 @@
 )
 
 (:action UNLOAD-AIRPLANE
-  :parameters (?obj - object ?vehicle - object ?loc - object)
+  :parameters (?obj - oobbjj ?vehicle - oobbjj ?loc - oobbjj)
   :precondition (and
     (in ?obj ?vehicle)
     (at ?vehicle ?loc)
@@ -61,7 +61,7 @@
 )
 
 (:action DRIVE-TRUCK
-  :parameters (?vehicle - object ?from - object ?to - object ?city - object)
+  :parameters (?vehicle - oobbjj ?from - oobbjj ?to - oobbjj ?city - oobbjj)
   :precondition (and
     (at ?vehicle ?from)
   )
@@ -72,7 +72,7 @@
 )
 
 (:action FLY-AIRPLANE
-  :parameters (?vehicle - object ?from - object ?to - object)
+  :parameters (?vehicle - oobbjj ?from - oobbjj ?to - oobbjj)
   :precondition (and
     (at ?vehicle ?from)
   )

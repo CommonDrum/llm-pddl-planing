@@ -2,12 +2,12 @@
   (:requirements :typing :fluents :negative-preconditions :conditional-effects :equality)
   
   (:types
-    object
+    oobbjj
   )
   
   (:predicates
     (predicate23)
-    (object_used ?o)
+    (oobbjj_used ?o)
     (action2_performed ?o)
   )
   
@@ -18,10 +18,10 @@
   (:action action1
     :parameters (?obj)
     :precondition (and
-      (not (object_used ?obj))
+      (not (oobbjj_used ?obj))
     )
     :effect (and
-      (object_used ?obj)
+      (oobbjj_used ?obj)
       (increase (total-cost) 1)
     )
   )

@@ -1,8 +1,8 @@
 (define (domain ferry)
   (:requirements :strips :typing :equality)
   (:types
-    location - object
-    car - object
+    location - oobbjj
+    car - oobbjj
   )
   (:predicates
     (location ?l - location)

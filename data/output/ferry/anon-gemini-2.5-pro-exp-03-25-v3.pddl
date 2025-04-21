@@ -2,7 +2,7 @@
   (:requirements :strips :typing)
 
   (:types
-    location cargo - object
+    location cargo - oobbjj
   )
 
   (:predicates

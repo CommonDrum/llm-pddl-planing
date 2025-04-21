@@ -1,7 +1,7 @@
 (define (domain rover)
 (:requirements :strips :typing)
 (:types
-    object
+    oobbjj
 )
 (:predicates
     (at ?obj1 ?obj2)
@@ -27,7 +27,7 @@
     (camera ?obj)
     (mode ?obj)
     (lander ?obj)
-    (objective ?obj)
+    (oobbjjive ?obj)
 )
 
 (:action navigate
@@ -80,7 +80,7 @@
     :precondition (and
         (available ?obj1)
         (camera ?obj2)
-        (objective ?obj3)
+        (oobbjjive ?obj3)
     )
     :effect (and)
 )
@@ -89,7 +89,7 @@
     :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5)
     :precondition (and
         (available ?obj1)
-        (objective ?obj3)
+        (oobbjjive ?obj3)
         (camera ?obj4)
         (mode ?obj5)
     )

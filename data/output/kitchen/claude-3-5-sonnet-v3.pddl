@@ -2,7 +2,7 @@
   (:requirements :strips :typing :action-costs)
   
   (:types
-    item - object
+    item - oobbjj
   )
 
   (:predicates

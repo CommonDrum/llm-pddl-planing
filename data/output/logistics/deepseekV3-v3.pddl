@@ -1,10 +1,10 @@
 (define (domain logistics)
   (:requirements :strips :typing)
   (:types
-    location - object
-    city - object
-    package - object
-    vehicle - object
+    location - oobbjj
+    city - oobbjj
+    package - oobbjj
+    vehicle - oobbjj
     truck - vehicle
     airplane - vehicle
     airport - location

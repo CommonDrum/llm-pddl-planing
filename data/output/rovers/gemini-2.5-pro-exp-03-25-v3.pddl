@@ -1,7 +1,7 @@
 (define (domain rover)
   (:requirements :strips :typing)
   (:types
-    rover lander camera mode waypoint objective store - object
+    rover lander camera mode waypoint oobbjjive store - oobbjj
   )
 
   (:predicates
@@ -18,17 +18,17 @@
     (calibrated ?c - camera)
     (supports ?c - camera ?m - mode)
     (on_board ?c - camera ?r - rover)
-    (calibration_target ?c - camera ?o - objective)
-    (have_image ?r - rover ?o - objective ?m - mode)
+    (calibration_target ?c - camera ?o - oobbjjive)
+    (have_image ?r - rover ?o - oobbjjive ?m - mode)
     (visible ?w1 - waypoint ?w2 - waypoint)
-    (visible_from ?o - objective ?w - waypoint)
+    (visible_from ?o - oobbjjive ?w - waypoint)
     (at_soil_sample ?w - waypoint)
     (at_rock_sample ?w - waypoint)
     (channel_free ?l - lander)
     (store_of ?s - store ?r - rover)
     (communicated_soil_data ?w - waypoint)
     (communicated_rock_data ?w - waypoint)
-    (communicated_image_data ?o - objective ?m - mode)
+    (communicated_image_data ?o - oobbjjive ?m - mode)
     ; Removed 'available' predicate as it seemed redundant with instantaneous communication
   )
 
@@ -95,7 +95,7 @@
   )
 
   (:action calibrate
-    :parameters (?r - rover ?c - camera ?t - objective ?w - waypoint)
+    :parameters (?r - rover ?c - camera ?t - oobbjjive ?w - waypoint)
     :precondition (and
       (equipped_for_imaging ?r)
       (calibration_target ?c ?t)
@@ -109,7 +109,7 @@
   )
 
   (:action take_image
-    :parameters (?r - rover ?l - waypoint ?t - objective ?c - camera ?m - mode)
+    :parameters (?r - rover ?l - waypoint ?t - oobbjjive ?c - camera ?m - mode)
     :precondition (and
       (calibrated ?c)
       (on_board ?c ?r)
@@ -167,7 +167,7 @@
   )
 
   (:action communicate_image_data
-    :parameters (?r - rover ?l - lander ?o - objective ?m - mode ?p - waypoint ?a - waypoint)
+    :parameters (?r - rover ?l - lander ?o - oobbjjive ?m - mode ?p - waypoint ?a - waypoint)
     :precondition (and
       (at ?r ?p)
       (at_lander ?l ?a)

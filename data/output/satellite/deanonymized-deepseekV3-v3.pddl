@@ -1,17 +1,17 @@
 (define (domain satellite)
 (:requirements :strips :typing)
 (:types
-    satellite - object
-    instrument - object
-    image - object
-    Star - object
-    GroundStation - object
-    Phenomenon - object
-    Planet - object
-    phenomenon - object
-    star - object
-    groundstation - object
-    planet - object
+    satellite - oobbjj
+    instrument - oobbjj
+    image - oobbjj
+    Star - oobbjj
+    GroundStation - oobbjj
+    Phenomenon - oobbjj
+    Planet - oobbjj
+    phenomenon - oobbjj
+    star - oobbjj
+    groundstation - oobbjj
+    planet - oobbjj
 )
 (:predicates
     (satellite ?o - satellite)
@@ -24,15 +24,15 @@
     (mode ?o - image)
     (direction ?o - Star)
     (calibrated ?i - instrument)
-    (pointing ?s - satellite ?d - object)
-    (have_image ?d - object ?i - instrument ?m - object)
-    (supports ?i - instrument ?m - object)
+    (pointing ?s - satellite ?d - oobbjj)
+    (have_image ?d - oobbjj ?i - instrument ?m - oobbjj)
+    (supports ?i - instrument ?m - oobbjj)
     (on_board ?i - instrument ?s - satellite)
     (power_avail ?s - satellite)
     (power_on ?i - instrument)
 )
 (:action turn_to
-    :parameters (?s - satellite ?d1 - object ?d2 - object)
+    :parameters (?s - satellite ?d1 - oobbjj ?d2 - oobbjj)
     :precondition (and (pointing ?s ?d1))
     :effect (and (not (pointing ?s ?d1)) (pointing ?s ?d2))
 )
@@ -42,12 +42,12 @@
     :effect (and (power_on ?i) (not (power_avail ?s)))
 )
 (:action calibrate
-    :parameters (?s - satellite ?i - instrument ?d - object)
+    :parameters (?s - satellite ?i - instrument ?d - oobbjj)
     :precondition (and (pointing ?s ?d) (on_board ?i ?s) (power_on ?i) (calibrated ?i))
     :effect (and (have_image ?d ?i ?m) (not (calibrated ?i)))
 )
 (:action take_image
-    :parameters (?s - satellite ?d - object ?i - instrument ?m - object)
+    :parameters (?s - satellite ?d - oobbjj ?i - instrument ?m - oobbjj)
     :precondition (and (pointing ?s ?d) (on_board ?i ?s) (power_on ?i) (supports ?i ?m))
     :effect (and (have_image ?d ?i ?m)))
 )

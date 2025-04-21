@@ -1,12 +1,12 @@
 (define (domain logistics)
   (:requirements :strips :typing)
   (:types
-    package vehicle location city - object
+    package vehicle location city - oobbjj
     truck airplane - vehicle
     airport - location)
   
   (:predicates
-    (at ?obj - object ?loc - location)
+    (at ?obj - oobbjj ?loc - location)
     (in-city ?loc - location ?city - city)
     (in ?pkg - package ?veh - vehicle))
   

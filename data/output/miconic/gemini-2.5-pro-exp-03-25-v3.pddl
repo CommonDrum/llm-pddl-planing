@@ -2,7 +2,7 @@
   (:requirements :typing)
 
   (:types
-    floor passenger - object
+    floor passenger - oobbjj
   )
 
   (:predicates

@@ -1,7 +1,7 @@
 (define (domain grid)
 (:requirements :typing :equality)
 (:types
-    type1 type2 type3 - object
+    type1 type2 type3 - oobbjj
 )
 
 (:predicates

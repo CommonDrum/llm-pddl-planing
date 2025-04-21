@@ -2,7 +2,7 @@
   (:requirements :strips)
 
   (:types
-    host ; Represents the objects like LEO, LIBRA, etc. (renamed from type1)
+    host ; Represents the oobbjjs like LEO, LIBRA, etc. (renamed from type1)
   )
 
   (:predicates

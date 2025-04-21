@@ -2,7 +2,7 @@
   (:requirements :strips :typing :numeric-fluents :action-costs)
 
   (:types
-    item - object ;; Define a basic type for items that can be manipulated
+    item - oobbjj ;; Define a basic type for items that can be manipulated
   )
 
   (:predicates
@@ -28,13 +28,13 @@
   )
 
   ;; Action to use the toaster on the bread
-  ;; This assumes 'bread' is a specific object instance that can be toasted.
+  ;; This assumes 'bread' is a specific oobbjj instance that can be toasted.
   ;; It requires holding the bread and that it is not already toasted.
   (:action use-toaster
-    :parameters (?b - item) ;; Parameterize the bread object
+    :parameters (?b - item) ;; Parameterize the bread oobbjj
     :precondition (and
                     (holding ?b)
-                    ;; We infer from context that only 'bread' object can be toasted.
+                    ;; We infer from context that only 'bread' oobbjj can be toasted.
                     ;; A more robust domain might use a predicate like (is_toastable ?b)
                     ;; For now, we rely on the problem instance defining 'bread' correctly.
                     (not (is_toasted ?b))

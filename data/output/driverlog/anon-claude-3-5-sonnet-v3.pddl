@@ -1,9 +1,9 @@
 (define (domain driverlog)
 (:requirements :typing :equality)
 (:types
-    location locatable - object
+    location locatable - oobbjj
     driver truck obj - locatable
-    path - object
+    path - oobbjj
 )
 
 (:predicates
@@ -11,14 +11,14 @@
     (predicate2 ?obj - locatable)
     (predicate3 ?loc - location)
     (predicate4 ?obj - locatable)
-    (predicate5 ?obj1 ?obj2 - object)
+    (predicate5 ?obj1 ?obj2 - oobbjj)
     (predicate8 ?loc1 ?loc2 - location)
     (predicate9 ?loc1 ?loc2 - location)
     (predicate10 ?obj - locatable)
 )
 
 (:action action1
-    :parameters (?obj1 ?obj2 ?loc - object)
+    :parameters (?obj1 ?obj2 ?loc - oobbjj)
     :precondition (and
         (predicate1 ?obj1)
         (predicate5 ?obj2 ?loc)
@@ -29,7 +29,7 @@
 )
 
 (:action action2
-    :parameters (?obj1 ?obj2 ?loc - object)
+    :parameters (?obj1 ?obj2 ?loc - oobbjj)
     :precondition (and
         (predicate5 ?obj2 ?loc)
     )
@@ -39,7 +39,7 @@
 )
 
 (:action action3
-    :parameters (?driver ?vehicle ?loc - object)
+    :parameters (?driver ?vehicle ?loc - oobbjj)
     :precondition (and
         (predicate5 ?vehicle ?loc)
     )
@@ -49,7 +49,7 @@
 )
 
 (:action action4
-    :parameters (?driver ?vehicle ?loc - object)
+    :parameters (?driver ?vehicle ?loc - oobbjj)
     :precondition (and
         (predicate5 ?driver ?loc)
         (predicate5 ?vehicle ?loc)
@@ -60,7 +60,7 @@
 )
 
 (:action action5
-    :parameters (?vehicle ?from ?to ?driver - object)
+    :parameters (?vehicle ?from ?to ?driver - oobbjj)
     :precondition (and
         (predicate5 ?vehicle ?from)
         (predicate5 ?driver ?from)
@@ -73,7 +73,7 @@
 )
 
 (:action action6
-    :parameters (?driver ?from ?to - object)
+    :parameters (?driver ?from ?to - oobbjj)
     :precondition (and
         (predicate5 ?driver ?from)
         (or (predicate8 ?from ?to) (predicate9 ?from ?to))

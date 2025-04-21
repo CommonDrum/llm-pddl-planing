@@ -2,7 +2,7 @@
   (:requirements :strips :typing)
 
   (:types
-    driver truck obj location - object
+    driver truck obj location - oobbjj
   )
 
   (:predicates

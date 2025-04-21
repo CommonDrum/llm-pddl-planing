@@ -1,11 +1,11 @@
 (define (domain rover)
 (:requirements :strips :typing :equality)
 (:types
-    object - objecttype
-    store - objecttype
-    agent - objecttype
-    location - objecttype
-    item - objecttype
+    oobbjj - oobbjjtype
+    store - oobbjjtype
+    agent - oobbjjtype
+    location - oobbjjtype
+    item - oobbjjtype
 )
 (:predicates
     (visible ?l1 - location ?l2 - location)
@@ -16,33 +16,33 @@
     (at_rock_sample ?l - location)
     (at_lander ?a - agent ?l - location)
     (channel_free ?a - agent)
-    (rover ?o - object)
+    (rover ?o - oobbjj)
     (store ?s - store)
-    (at ?o - object ?l - location)
-    (available ?o - object)
-    (store_of ?s - store ?o - object)
+    (at ?o - oobbjj ?l - location)
+    (available ?o - oobbjj)
+    (store_of ?s - store ?o - oobbjj)
     (empty ?s - store)
-    (equipped_for_soil_analysis ?o - object)
-    (equipped_for_imaging ?o - object)
-    (can_traverse ?o - object ?l1 - location ?l2 - location)
-    (equipped_for_rock_analysis ?o - object)
+    (equipped_for_soil_analysis ?o - oobbjj)
+    (equipped_for_imaging ?o - oobbjj)
+    (can_traverse ?o - oobbjj ?l1 - location ?l2 - location)
+    (equipped_for_rock_analysis ?o - oobbjj)
     (camera ?a - agent)
-    (on_board ?a - agent ?o - object)
+    (on_board ?a - agent ?o - oobbjj)
     (calibration_target ?a - agent ?l - location)
     (supports ?a - agent ?i - item)
-    (objective ?l - location)
+    (oobbjjive ?l - location)
     (visible_from ?l1 - location ?l2 - location)
-    (have_rock_analysis ?o - object ?l - location)
-    (have_soil_analysis ?o - object ?l - location)
-    (full ?o - object ?l - location)
-    (calibrated ?o - object ?l - location)
-    (have_image ?o - object ?l - location)
-    (communicated_soil_data ?o - object ?l - location)
-    (communicated_rock_data ?o - object ?l - location)
-    (communicated_image_data ?o - object ?l - location)
+    (have_rock_analysis ?o - oobbjj ?l - location)
+    (have_soil_analysis ?o - oobbjj ?l - location)
+    (full ?o - oobbjj ?l - location)
+    (calibrated ?o - oobbjj ?l - location)
+    (have_image ?o - oobbjj ?l - location)
+    (communicated_soil_data ?o - oobbjj ?l - location)
+    (communicated_rock_data ?o - oobbjj ?l - location)
+    (communicated_image_data ?o - oobbjj ?l - location)
 )
 (:action navigate
-    :parameters (?o - object ?from - location ?to - location)
+    :parameters (?o - oobbjj ?from - location ?to - location)
     :precondition (and
         (at ?o ?from)
         (visible ?from ?to)
@@ -54,7 +54,7 @@
     )
 )
 (:action sample_soil
-    :parameters (?o - object ?s - store ?l - location)
+    :parameters (?o - oobbjj ?s - store ?l - location)
     :precondition (and
         (at ?o ?l)
         (store_of ?s ?o)
@@ -64,7 +64,7 @@
         (not (at ?o ?l))
 )
 (:action sample_rock
-    :parameters (?o - object ?s - store ?l - location)
+    :parameters (?o - oobbjj ?s - store ?l - location)
     :precondition (and
         (store_of ?s ?o)
         (empty ?s)
@@ -73,7 +73,7 @@
         (at ?o ?l))
 )
 (:action drop
-    :parameters (?o - object ?s - store)
+    :parameters (?o - oobbjj ?s - store)
     :precondition (and
         (store_of ?s ?o)
     )
@@ -81,7 +81,7 @@
         (empty ?s))
 )
 (:action calibrate
-    :parameters (?o - object ?a - agent ?l - location ?loc - location)
+    :parameters (?o - oobbjj ?a - agent ?l - location ?loc - location)
     :precondition (and
         (at ?o ?loc)
         (on_board ?a ?o)
@@ -92,7 +92,7 @@
         (have_rock_analysis ?o ?l))
 )
 (:action take_image
-    :parameters (?o - object ?loc - location ?a - agent ?agent - agent ?i - item)
+    :parameters (?o - oobbjj ?loc - location ?a - agent ?agent - agent ?i - item)
     :precondition (and
         (have_rock_analysis ?o ?loc)
         (on_board ?a ?o)
@@ -103,7 +103,7 @@
         (have_soil_analysis ?o ?agent))
 )
 (:action communicate_soil_data
-    :parameters (?o - object ?a - agent ?from - location ?to - location ?dest - location)
+    :parameters (?o - oobbjj ?a - agent ?from - location ?to - location ?dest - location)
     :precondition (and
         (at ?o ?from)
         (at_lander ?a ?dest)
@@ -115,7 +115,7 @@
         (at ?o ?to))
 )
 (:action communicate_rock_data
-    :parameters (?o - object ?a - agent ?from - location ?to - location ?dest - location)
+    :parameters (?o - oobbjj ?a - agent ?from - location ?to - location ?dest - location)
     :precondition (and
         (at ?o ?from)
         (at_lander ?a ?dest)
@@ -127,7 +127,7 @@
         (at ?o ?to))
 )
 (:action communicate_image_data
-    :parameters (?o - object ?a - agent ?agent - agent ?i - item ?from - location ?to - location)
+    :parameters (?o - oobbjj ?a - agent ?agent - agent ?i - item ?from - location ?to - location)
     :precondition (and
         (have_soil_analysis ?o ?agent)
         (on_board ?a ?o)

@@ -57,7 +57,54 @@
             "error": "Could not parse data/output\\blocks-world\\deanonymized-claude-3-5-sonnet-v3.pddl"
         },
         "deanonymized-deepseekV3-v3.pddl": {
-            "error": "Could not parse data/output\\blocks-world\\deanonymized-deepseekV3-v3.pddl"
+            "pick-up <-> pick-up": {
+                "similarity_percentage": 72.22,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.5,
+                    "effects": 0.667
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "put-down <-> put-down": {
+                "similarity_percentage": 55.56,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.667
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "stack <-> stack": {
+                "similarity_percentage": 50.0,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.0,
+                    "effects": 0.5
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "unstack <-> unstack": {
+                "similarity_percentage": 69.05,
+                "component_scores": {
+                    "parameters": 1.0,
+                    "preconditions": 0.571,
+                    "effects": 0.5
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            }
         },
         "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
             "error": "Could not parse data/output\\blocks-world\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
@@ -304,7 +351,66 @@
             }
         },
         "deanonymized-deepseekV3-v3.pddl": {
-            "error": "Could not parse data/output\\depots\\deanonymized-deepseekV3-v3.pddl"
+            "Drive <-> Drive": {
+                "similarity_percentage": 66.67,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 1.0,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "Drop <-> Drop": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "Lift <-> Lift": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "Load <-> Load": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "Unload <-> Unload": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            }
         },
         "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
             "Drive <-> Drive": {
@@ -723,7 +829,78 @@
             }
         },
         "deepseekV3-v3.pddl": {
-            "error": "Could not parse data/output\\driverlog\\deepseekV3-v3.pddl"
+            "BOARD-TRUCK <-> board-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deepseekV3-v3.pddl"
+                ]
+            },
+            "DISEMBARK-TRUCK <-> disembark-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deepseekV3-v3.pddl"
+                ]
+            },
+            "DRIVE-TRUCK <-> drive-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deepseekV3-v3.pddl"
+                ]
+            },
+            "LOAD-TRUCK <-> load-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deepseekV3-v3.pddl"
+                ]
+            },
+            "UNLOAD-TRUCK <-> unload-truck": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deepseekV3-v3.pddl"
+                ]
+            },
+            "WALK <-> walk": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\deepseekV3-v3.pddl"
+                ]
+            }
         },
         "gemini-2.5-pro-exp-03-25-v3.pddl": {
             "BOARD-TRUCK <-> board-truck": {
@@ -1303,7 +1480,42 @@
             }
         },
         "deanonymized-deepseekV3-v3.pddl": {
-            "error": "Could not parse data/output\\ferry\\deanonymized-deepseekV3-v3.pddl"
+            "board <-> board": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "sail <-> sail": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            }
         },
         "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
             "message": "No actions with matching names found."
@@ -2002,10 +2214,10 @@
                 ]
             },
             "communicate_image_data <-> communicate_image_data": {
-                "similarity_percentage": 34.06,
+                "similarity_percentage": 31.16,
                 "component_scores": {
                     "parameters": 0.0,
-                    "preconditions": 0.522,
+                    "preconditions": 0.435,
                     "effects": 0.5
                 },
                 "files": [
@@ -2086,10 +2298,10 @@
                 ]
             },
             "take_image <-> take_image": {
-                "similarity_percentage": 34.34,
+                "similarity_percentage": 31.31,
                 "component_scores": {
                     "parameters": 0.0,
-                    "preconditions": 0.364,
+                    "preconditions": 0.273,
                     "effects": 0.667
                 },
                 "files": [
@@ -2163,7 +2375,54 @@
             }
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
-            "error": "Could not parse data/output\\satellite\\deanonymized-claude-3-5-sonnet-v3.pddl"
+            "calibrate <-> calibrate": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            },
+            "switch_on <-> switch_on": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            },
+            "take_image <-> take_image": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            },
+            "turn_to <-> turn_to": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            }
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "error": "Could not parse data/output\\satellite\\deanonymized-deepseekV3-v3.pddl"
@@ -2348,16 +2607,193 @@
             }
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
-            "error": "Could not parse data/output\\zeno-travel\\deanonymized-claude-3-5-sonnet-v3.pddl"
+            "board <-> board": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            },
+            "fly <-> fly": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            },
+            "refuel <-> refuel": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            },
+            "zoom <-> zoom": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-claude-3-5-sonnet-v3.pddl"
+                ]
+            }
         },
         "deanonymized-deepseekV3-v3.pddl": {
-            "error": "Could not parse data/output\\zeno-travel\\deanonymized-deepseekV3-v3.pddl"
+            "board <-> board": {
+                "similarity_percentage": 58.33,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.75,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 50.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.5,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "fly <-> fly": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "refuel <-> refuel": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            },
+            "zoom <-> zoom": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            }
         },
         "deepseekV3-v3.pddl": {
             "error": "Could not parse data/output\\zeno-travel\\deepseekV3-v3.pddl"
         },
         "gemini-2.5-pro-exp-03-25-v3.pddl": {
-            "error": "Could not parse data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
+            "board <-> board": {
+                "similarity_percentage": 52.38,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.571,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 52.38,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.571,
+                    "effects": 1.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            },
+            "fly <-> fly": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            },
+            "refuel <-> refuel": {
+                "similarity_percentage": 6.67,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.2,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            },
+            "zoom <-> zoom": {
+                "similarity_percentage": 0.0,
+                "component_scores": {
+                    "parameters": 0.0,
+                    "preconditions": 0.0,
+                    "effects": 0.0
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            }
         }
     }
 }

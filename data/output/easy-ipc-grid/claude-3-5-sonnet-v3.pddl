@@ -1,7 +1,7 @@
 (define (domain grid)
   (:requirements :strips :typing)
   (:types
-    place key shape - object
+    place key shape - oobbjj
   )
   (:predicates
     (at-robot ?p - place)

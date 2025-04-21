@@ -1,7 +1,7 @@
 (define (domain depots)
   (:requirements :strips :typing)
   (:types
-    place locatable - object
+    place locatable - oobbjj
     depot distributor - place
     truck hoist pallet crate - locatable)
 

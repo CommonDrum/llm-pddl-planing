@@ -2,13 +2,13 @@
   (:requirements :typing :fluents :action-costs)
   
   (:types
-    object
+    oobbjj
   )
 
   (:predicates
     (dummy)
-    (action1_done ?obj - object)
-    (action2_done ?obj - object)
+    (action1_done ?obj - oobbjj)
+    (action2_done ?obj - oobbjj)
   )
 
   (:functions
@@ -16,7 +16,7 @@
   )
 
   (:action TAKE
-    :parameters (?obj - object)
+    :parameters (?obj - oobbjj)
     :precondition (and)
     :effect (and
       (action1_done ?obj)
@@ -25,7 +25,7 @@
   )
 
   (:action USE
-    :parameters (?obj - object)
+    :parameters (?obj - oobbjj)
     :precondition (and)
     :effect (and
       (action2_done ?obj)

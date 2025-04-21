@@ -2,8 +2,8 @@
   (:requirements :typing :strips)
 
   (:types
-    object ; General supertype
-    package vehicle location city - object
+    oobbjj ; General supertype
+    package vehicle location city - oobbjj
     truck airplane - vehicle ; Trucks and airplanes are specific types of vehicles
     airport post_office - location ; Airports and post offices are specific types of locations
   )

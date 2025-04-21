@@ -1,10 +1,10 @@
 (define (domain zenotravel)
     (:requirements :strips :typing)
     (:types
-        aircraft person city flevel - object
+        aircraft person city flevel - oobbjj
     )
     (:predicates
-        (at ?obj - object ?loc - city)
+        (at ?obj - oobbjj ?loc - city)
         (in ?p - person ?a - aircraft)
         (fuellevel ?a - aircraft ?fl - flevel)
         (next ?fl1 - flevel ?fl2 - flevel)

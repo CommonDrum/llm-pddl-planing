@@ -3,11 +3,11 @@
   (:types
     driver - agent
     truck - vehicle
-    package - object
+    package - oobbjj
     location - place
-    agent - object
-    vehicle - object
-    object - thing
+    agent - oobbjj
+    vehicle - oobbjj
+    oobbjj - thing
     place - thing
     thing
   )

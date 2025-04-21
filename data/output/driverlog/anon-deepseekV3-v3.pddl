@@ -1,10 +1,10 @@
 (define (domain driverlog)
   (:requirements :strips :typing)
   (:types
-    location - object
-    driver - object
-    truck - object
-    package - object
+    location - oobbjj
+    driver - oobbjj
+    truck - oobbjj
+    package - oobbjj
   )
   (:predicates
     (at ?obj - (either driver truck package) ?loc - location)

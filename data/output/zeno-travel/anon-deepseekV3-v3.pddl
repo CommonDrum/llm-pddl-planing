@@ -1,19 +1,19 @@
 (define (domain zenotravel)
   (:requirements :strips :typing)
   (:types
-    aircraft - object
-    person - object
-    city - object
-    fuellevel - object
+    aircraft - oobbjj
+    person - oobbjj
+    city - oobbjj
+    fuellevel - oobbjj
   )
   (:predicates
-    (predicate1 ?x - object ?y - object)
-    (predicate3 ?x - object ?y - object)
-    (predicate4 ?x - object)
-    (predicate5 ?x - object)
-    (predicate6 ?x - object)
-    (predicate7 ?x - object)
-    (predicate8 ?x - object ?y - object)
+    (predicate1 ?x - oobbjj ?y - oobbjj)
+    (predicate3 ?x - oobbjj ?y - oobbjj)
+    (predicate4 ?x - oobbjj)
+    (predicate5 ?x - oobbjj)
+    (predicate6 ?x - oobbjj)
+    (predicate7 ?x - oobbjj)
+    (predicate8 ?x - oobbjj ?y - oobbjj)
     (at ?p - person ?c - city)
     (in ?p - person ?a - aircraft)
     (at-aircraft ?a - aircraft ?c - city)

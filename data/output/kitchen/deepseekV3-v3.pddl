@@ -1,7 +1,7 @@
 (define (domain kitchen)
   (:requirements :strips :typing :action-costs)
   (:types
-    item - object
+    item - oobbjj
     container - item
     utensil - item
     food - item

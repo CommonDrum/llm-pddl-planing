@@ -2,8 +2,8 @@
   (:requirements :strips :typing)
 
   (:types
-    place - object
-    locatable - object
+    place - oobbjj
+    locatable - oobbjj
     truck - locatable
     hoist - locatable
     item - locatable

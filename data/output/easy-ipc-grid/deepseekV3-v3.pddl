@@ -1,9 +1,9 @@
 (define (domain grid)
   (:requirements :strips :typing)
   (:types
-    place - object
-    key - object
-    shape - object
+    place - oobbjj
+    key - oobbjj
+    shape - oobbjj
   )
   (:predicates
     (at-robot ?p - place)

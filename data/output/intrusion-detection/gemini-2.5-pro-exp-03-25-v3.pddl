@@ -1,7 +1,7 @@
 (define (domain intrusion-detection)
   (:requirements :strips)
   (:types
-    host - object
+    host - oobbjj
   )
 
   (:predicates

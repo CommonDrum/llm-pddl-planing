@@ -1,13 +1,13 @@
 (define (domain rover)
   (:requirements :strips :typing)
   (:types
-    rover - object
-    waypoint - object
-    store - object
-    mode - object
-    camera - object
-    objective - object
-    lander - object
+    rover - oobbjj
+    waypoint - oobbjj
+    store - oobbjj
+    mode - oobbjj
+    camera - oobbjj
+    oobbjjive - oobbjj
+    lander - oobbjj
   )
   (:predicates
     (visible ?w1 ?w2 - waypoint)
@@ -32,12 +32,12 @@
     (have_rock_analysis ?r - rover ?w - waypoint)
     (full ?s - store)
     (calibrated ?c - camera ?r - rover)
-    (have_image ?r - rover ?o - objective ?m - mode)
+    (have_image ?r - rover ?o - oobbjjive ?m - mode)
     (supports ?c - camera ?m - mode)
     (on_board ?c - camera ?r - rover)
-    (calibration_target ?c - camera ?o - objective)
-    (visible_from ?o - objective ?w - waypoint)
-    (objective ?o - objective)
+    (calibration_target ?c - camera ?o - oobbjjive)
+    (visible_from ?o - oobbjjive ?w - waypoint)
+    (oobbjjive ?o - oobbjjive)
     (camera ?c - camera)
   )
   (:action navigate
@@ -67,15 +67,15 @@
     :effect (and (empty ?s) (not (full ?s)))
   )
   (:action calibrate
-    :parameters (?r - rover ?c - camera ?o - objective ?w - waypoint)
-    :precondition (and (rover ?r) (camera ?c) (objective ?o) (waypoint ?w)
+    :parameters (?r - rover ?c - camera ?o - oobbjjive ?w - waypoint)
+    :precondition (and (rover ?r) (camera ?c) (oobbjjive ?o) (waypoint ?w)
                        (at ?r ?w) (on_board ?c ?r) (calibration_target ?c ?o)
                        (visible_from ?o ?w) (equipped_for_imaging ?r))
     :effect (calibrated ?c ?r)
   )
   (:action take_image
-    :parameters (?r - rover ?w - waypoint ?o - objective ?c - camera ?m - mode)
-    :precondition (and (rover ?r) (waypoint ?w) (objective ?o) (camera ?c) (mode ?m)
+    :parameters (?r - rover ?w - waypoint ?o - oobbjjive ?c - camera ?m - mode)
+    :precondition (and (rover ?r) (waypoint ?w) (oobbjjive ?o) (camera ?c) (mode ?m)
                        (at ?r ?w) (on_board ?c ?r) (calibrated ?c ?r)
                        (supports ?c ?m) (visible_from ?o ?w) (equipped_for_imaging ?r))
     :effect (have_image ?r ?o ?m)
@@ -95,8 +95,8 @@
     :effect (and (channel_free ?l))
   )
   (:action communicate_image_data
-    :parameters (?r - rover ?l - lander ?o - objective ?m - mode ?w1 ?w3 - waypoint)
-    :precondition (and (rover ?r) (lander ?l) (objective ?o) (mode ?m) (waypoint ?w1) (waypoint ?w3)
+    :parameters (?r - rover ?l - lander ?o - oobbjjive ?m - mode ?w1 ?w3 - waypoint)
+    :precondition (and (rover ?r) (lander ?l) (oobbjjive ?o) (mode ?m) (waypoint ?w1) (waypoint ?w3)
                        (at ?r ?w1) (at_lander ?l ?w3) (have_image ?r ?o ?m)
                        (channel_free ?l) (visible ?w1 ?w3))
     :effect (and (channel_free ?l))

@@ -2,7 +2,7 @@
   (:requirements :typing :equality)
   
   (:types
-    host - object
+    host - oobbjj
   )
 
   (:predicates

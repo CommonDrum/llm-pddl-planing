@@ -2,9 +2,9 @@
   (:requirements :typing)
 
   (:types
-    place - object
+    place - oobbjj
     depot distributor - place
-    item - object
+    item - oobbjj
     truck hoist surface - item
     pallet crate - surface
   )

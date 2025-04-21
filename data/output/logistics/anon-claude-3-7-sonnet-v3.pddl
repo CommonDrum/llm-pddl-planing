@@ -1,15 +1,15 @@
 (define (domain logistics)
   (:requirements :typing :equality)
   (:types
-    physical-object location city - object
-    package vehicle - physical-object
+    physical-oobbjj location city - oobbjj
+    package vehicle - physical-oobbjj
     truck airplane - vehicle
     airport location - place
     place - location)
   
   (:predicates
     (in-city ?loc - place ?city - city)
-    (at ?obj - physical-object ?loc - place)
+    (at ?obj - physical-oobbjj ?loc - place)
     (in ?pkg - package ?veh - vehicle)
     (predicate2 ?obj1 - type8 ?obj2 - type9)
     (predicate3-type2 ?obj1 - type10 ?obj2 - type2))

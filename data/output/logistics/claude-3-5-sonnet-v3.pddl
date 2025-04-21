@@ -1,7 +1,7 @@
 (define (domain logistics)
   (:requirements :strips :typing)
   (:types
-    package vehicle location city - object
+    package vehicle location city - oobbjj
     truck airplane - vehicle
     airport - location)
 

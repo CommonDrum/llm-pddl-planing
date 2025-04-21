@@ -1,7 +1,7 @@
 (define (domain depots)
   (:requirements :typing :equality)
   (:types
-    type4 type5 type6 type7 type9 type10 - object
+    type4 type5 type6 type7 type9 type10 - oobbjj
   )
 
   (:predicates

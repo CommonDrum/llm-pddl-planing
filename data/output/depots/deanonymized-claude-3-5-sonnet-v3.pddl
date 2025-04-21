@@ -1,7 +1,7 @@
 (define (domain depots)
   (:requirements :typing :equality)
   (:types
-    depot distributor truck hoist pallet crate - object
+    depot distributor truck hoist pallet crate - oobbjj
   )
 
   (:predicates

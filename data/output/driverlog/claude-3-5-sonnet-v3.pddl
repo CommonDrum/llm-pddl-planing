@@ -1,7 +1,7 @@
 (define (domain driverlog)
   (:requirements :strips :typing)
   (:types
-    location locatable - object
+    location locatable - oobbjj
     driver truck obj - locatable
   )
 

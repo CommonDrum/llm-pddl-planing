@@ -2,11 +2,11 @@
   (:requirements :strips :typing :fluents)
   
   (:types
-    item - object
+    item - oobbjj
     container - item
     utensil - item
     food - item
-    appliance - object
+    appliance - oobbjj
   )
   
   (:predicates

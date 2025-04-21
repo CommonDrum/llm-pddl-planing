@@ -1,7 +1,7 @@
 (define (domain grid)
 (:requirements :typing :equality)
 (:types
-    place shape key - object
+    place shape key - oobbjj
 )
 
 (:predicates

@@ -1,8 +1,8 @@
 (define (domain miconic)
   (:requirements :strips :typing)
   (:types
-    passenger - object
-    floor - object
+    passenger - oobbjj
+    floor - oobbjj
   )
   (:predicates
     (predicate1 ?p - passenger ?f - floor)

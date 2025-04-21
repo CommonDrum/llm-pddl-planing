@@ -1,7 +1,7 @@
 (define (domain predicate9)
 (:requirements :strips :typing)
 (:types
-    object
+    oobbjj
 )
 (:predicates
     (predicate1 ?x ?y)

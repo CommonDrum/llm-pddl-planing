@@ -1,14 +1,14 @@
 (define (domain logistics)
   (:requirements :strips :typing)
   (:types
-    city package truck airplane airport location - object
-    truck airplane city location - object
+    city package truck airplane airport location - oobbjj
+    truck airplane city location - oobbjj
   )
   (:predicates
-    (at ?o1 - object ?o2 - object)
-    (in-city ?o1 - object ?o2 - city)
-    (at ?obj - object ?loc - location)
-    (in ?obj - object ?veh - (either truck airplane))
+    (at ?o1 - oobbjj ?o2 - oobbjj)
+    (in-city ?o1 - oobbjj ?o2 - city)
+    (at ?obj - oobbjj ?loc - location)
+    (in ?obj - oobbjj ?veh - (either truck airplane))
     (in-city ?loc - location ?city - city)
     (is-truck ?t - truck)
     (is-airplane ?a - airplane)
@@ -16,22 +16,22 @@
     (is-city ?c - city)
   )
   (:action LOAD-TRUCK
-    :parameters (?obj - object ?t - truck ?pos - location)
+    :parameters (?obj - oobbjj ?t - truck ?pos - location)
     :precondition (and (is-truck ?t) (at ?t ?pos) (is-location ?pos))
     :effect (and (not (at ?obj ?pos)) (in ?obj ?t))
   )
   (:action LOAD-AIRPLANE
-    :parameters (?obj - object ?a - airplane ?apt - location)
+    :parameters (?obj - oobbjj ?a - airplane ?apt - location)
     :precondition (and (is-airplane ?a) (at ?a ?apt) (is-location ?apt) (in ?obj ?a))
     :effect (and (not (in ?obj ?a)) (at ?obj ?apt))
   )
   (:action UNLOAD-TRUCK
-    :parameters (?obj - object ?t - truck ?apt - location)
+    :parameters (?obj - oobbjj ?t - truck ?apt - location)
     :precondition (and (is-truck ?t) (at ?t ?apt) (is-location ?apt) (in ?obj ?t))
     :effect (and (not (in ?obj ?t)) (at ?obj ?apt))
   )
   (:action UNLOAD-AIRPLANE
-    :parameters (?obj - object ?a - airplane ?apt - location)
+    :parameters (?obj - oobbjj ?a - airplane ?apt - location)
     :precondition (and (is-airplane ?a) (at ?a ?apt) (is-location ?apt) (at ?obj ?apt))
     :effect (and (not (at ?obj ?apt)) (in ?obj ?a))
   )

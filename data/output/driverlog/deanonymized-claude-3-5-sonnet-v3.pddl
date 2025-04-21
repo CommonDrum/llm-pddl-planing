@@ -1,9 +1,9 @@
 (define (domain driverlog)
 (:requirements :typing :equality)
 (:types
-    location locatable - object
+    location locatable - oobbjj
     driver truck obj - locatable
-    path - object
+    path - oobbjj
 )
 
 (:predicates
@@ -11,14 +11,14 @@
     (TRUCK ?obj - locatable)
     (LOCATION ?loc - location)
     (DRIVER ?obj - locatable)
-    (at ?obj1 ?obj2 - object)
+    (at ?obj1 ?obj2 - oobbjj)
     (link ?loc1 ?loc2 - location)
     (path ?loc1 ?loc2 - location)
     (empty ?obj - locatable)
 )
 
 (:action LOAD-TRUCK
-    :parameters (?obj1 ?obj2 ?loc - object)
+    :parameters (?obj1 ?obj2 ?loc - oobbjj)
     :precondition (and
         (OBJ ?obj1)
         (at ?obj2 ?loc)
@@ -29,7 +29,7 @@
 )
 
 (:action UNLOAD-TRUCK
-    :parameters (?obj1 ?obj2 ?loc - object)
+    :parameters (?obj1 ?obj2 ?loc - oobbjj)
     :precondition (and
         (at ?obj2 ?loc)
     )
@@ -39,7 +39,7 @@
 )
 
 (:action BOARD-TRUCK
-    :parameters (?driver ?vehicle ?loc - object)
+    :parameters (?driver ?vehicle ?loc - oobbjj)
     :precondition (and
         (at ?vehicle ?loc)
     )
@@ -49,7 +49,7 @@
 )
 
 (:action DISEMBARK-TRUCK
-    :parameters (?driver ?vehicle ?loc - object)
+    :parameters (?driver ?vehicle ?loc - oobbjj)
     :precondition (and
         (at ?driver ?loc)
         (at ?vehicle ?loc)
@@ -60,7 +60,7 @@
 )
 
 (:action DRIVE-TRUCK
-    :parameters (?vehicle ?from ?to ?driver - object)
+    :parameters (?vehicle ?from ?to ?driver - oobbjj)
     :precondition (and
         (at ?vehicle ?from)
         (at ?driver ?from)
@@ -73,7 +73,7 @@
 )
 
 (:action WALK
-    :parameters (?driver ?from ?to - object)
+    :parameters (?driver ?from ?to - oobbjj)
     :precondition (and
         (at ?driver ?from)
         (or (link ?from ?to) (path ?from ?to))

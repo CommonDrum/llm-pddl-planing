@@ -1,7 +1,7 @@
 (define (domain zenotravel)
 (:requirements :strips :typing)
 (:types
-    object
+    oobbjj
 )
 (:predicates
     (predicate1 ?x ?y)

@@ -1,7 +1,7 @@
 (define (domain kitchen)
   (:requirements :strips :typing :action-costs)
   (:types
-    object
+    oobbjj
   )
   (:predicates
     (predicate23)
@@ -10,12 +10,12 @@
     (total-cost)
   )
   (:action action1
-    :parameters (?x - object)
+    :parameters (?x - oobbjj)
     :precondition ()
     :effect ()
   )
   (:action action2
-    :parameters (?x - object)
+    :parameters (?x - oobbjj)
     :precondition ()
     :effect ()
   )

@@ -2,7 +2,7 @@
   (:requirements :typing :equality :conditional-effects)
 
   (:types
-    crane robot block location stack - object
+    crane robot block location stack - oobbjj
     location - location
     pile - stack
     robot - crane

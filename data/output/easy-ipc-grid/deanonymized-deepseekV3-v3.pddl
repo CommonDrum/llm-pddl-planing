@@ -1,9 +1,9 @@
 (define (domain grid)
   (:requirements :strips :typing)
   (:types
-    place - object
-    shape - object
-    key - object
+    place - oobbjj
+    shape - oobbjj
+    key - oobbjj
   )
   (:predicates
     (conn ?x ?y - place)

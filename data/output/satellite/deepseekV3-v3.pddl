@@ -1,10 +1,10 @@
 (define (domain satellite)
   (:requirements :strips :typing)
   (:types
-    satellite - object
-    instrument - object
-    direction - object
-    mode - object
+    satellite - oobbjj
+    instrument - oobbjj
+    direction - oobbjj
+    mode - oobbjj
   )
   (:predicates
     (satellite ?s - satellite)

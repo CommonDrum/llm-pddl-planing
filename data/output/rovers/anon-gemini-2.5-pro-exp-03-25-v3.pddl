@@ -2,7 +2,7 @@
   (:requirements :strips :typing :negative-preconditions :universal-preconditions)
 
   (:types
-    item store location area resource agent - object
+    item store location area resource agent - oobbjj
     main_agent carrier_agent - agent
   )
 
