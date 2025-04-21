@@ -35,5 +35,6 @@
               (not (at ?box ?boxpos))
               (at ?box ?to)
               (not (clear ?to))
+            )
   )
 )

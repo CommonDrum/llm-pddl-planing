@@ -51,4 +51,3 @@
     :precondition (and (pointing ?s ?d) (on_board ?i ?s) (power_on ?i) (supports ?i ?m))
     :effect (and (have_image ?d ?i ?m)))
 )
-)

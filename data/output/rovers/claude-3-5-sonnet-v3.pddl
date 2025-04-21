@@ -106,6 +106,6 @@
         (on_board ?i ?r)
     )
     :effect (calibrated ?i ?r)
-)
+    )
 
-(:action take_image
+)

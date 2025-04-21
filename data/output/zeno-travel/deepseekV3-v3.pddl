@@ -39,6 +39,7 @@
       (next ?f2 ?f1)
       (next ?f3 ?f2)
       (not (= ?from ?to))
+    )
     :effect (and
       (not (at ?a ?from))
       (at ?a ?to)

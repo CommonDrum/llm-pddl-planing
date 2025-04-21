@@ -20,11 +20,11 @@
   (:action action3
     :parameters (?x - type1 ?y - type1)
     :precondition (and (predicate3 ?x) (predicate2 ?y))
-    :effect (and (predicate1 ?x ?y) (not (predicate3 ?x)) (not (predicate2 ?y))))
+    :effect (and (predicate1 ?x ?y) (not (predicate3 ?x)) (not (predicate2 ?y)))
   )
   (:action action4
     :parameters (?x - type1 ?y - type1)
     :precondition (and (predicate1 ?x ?y) (predicate3 ?x) (predicate2 ?y))
-    :effect (and (not (predicate1 ?x ?y)) (predicate2 ?x) (predicate3 ?y)))
+    :effect (and (not (predicate1 ?x ?y)) (predicate2 ?x) (predicate3 ?y))
   )
 )

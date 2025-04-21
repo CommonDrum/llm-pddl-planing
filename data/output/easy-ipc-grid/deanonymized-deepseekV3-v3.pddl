@@ -29,7 +29,7 @@
               (not (at-robot ?from))
               (at-robot ?to)
               (not (locked ?to))
-  )
+    ))
   (:action move
     :parameters (?from ?to - place)
     :precondition (and 

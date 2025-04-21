@@ -53,7 +53,7 @@
       (instrument ?i)
       (satellite ?s)
       (on_board ?i ?s)
-      (power_on ?i))
+      (power_on ?i)
     )
     :effect (and
       (not (power_on ?i))
@@ -70,10 +70,8 @@
       (power_on ?i)
       (pointing ?s ?d)
       (calibration_target ?i ?d))
-    )
     :effect (and
       (calibrated ?i))
-    )
   )
   (:action take_image
     :parameters (?s - satellite ?d - direction ?i - instrument ?m - mode)
@@ -87,9 +85,7 @@
       (power_on ?i)
       (pointing ?s ?d)
       (supports ?i ?m))
-    )
     :effect (and
       (have_image ?d ?m))
-    )
   )
 )

@@ -334,6 +334,60 @@ def plot_error_report_separate(outcomes_df, all_domains, all_models, all_version
             print(f"  Error saving error report for {model_name}: {e}")
         plt.close(fig)
 
+def plot_average_performance_and_differences(similarity_df, output_dir):
+    """
+    Plots the average performance across all models and the average difference
+    between deanonymized and original versions per model.
+    """
+    if similarity_df.empty:
+        print("Cannot generate average performance plots: No similarity data available.")
+        return
+
+    # Calculate average performance per version
+    avg_performance = similarity_df.groupby('version')['average_similarity'].mean().reset_index()
+    
+    # Calculate average difference between versions per model
+    # First pivot the data to get original and deanonymized side by side
+    pivot_df = similarity_df.pivot_table(
+        index=['domain', 'model'],
+        columns='version',
+        values='average_similarity'
+    ).reset_index()
+    
+    # Calculate the difference per model
+    pivot_df['difference'] = pivot_df['deanonymized'] - pivot_df['original']
+    avg_difference_per_model = pivot_df.groupby('model')['difference'].mean().reset_index()
+
+    # Create the plot
+    plt.figure(figsize=(15, 6))
+    
+    # Plot average performance
+    plt.subplot(1, 2, 1)
+    sns.barplot(data=avg_performance, x='version', y='average_similarity', palette={'original': 'skyblue', 'deanonymized': 'lightcoral'})
+    plt.title('Average Performance by Version')
+    plt.ylabel('Average Similarity Percentage (%)')
+    plt.ylim(0, 100)
+    
+    # Plot average difference per model
+    plt.subplot(1, 2, 2)
+    sns.barplot(data=avg_difference_per_model, x='model', y='difference', palette='viridis')
+    plt.title('Average Difference per Model\n(Deanonymized - Original)')
+    plt.ylabel('Difference in Similarity Percentage (%)')
+    plt.xlabel('Model')
+    plt.xticks(rotation=45, ha='right')
+    plt.axhline(y=0, color='black', linestyle='-', linewidth=0.5)
+    
+    plt.tight_layout()
+    
+    # Save the plot
+    output_filename = os.path.join(output_dir, 'average_performance_and_differences.png')
+    try:
+        plt.savefig(output_filename, dpi=300, bbox_inches='tight')
+        print(f"Average performance plot saved to {output_filename}")
+    except Exception as e:
+        print(f"Error saving average performance plot: {e}")
+    plt.close()
+
 # --- Main Execution ---
 if __name__ == "__main__":
     os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -351,6 +405,9 @@ if __name__ == "__main__":
         if not similarity_df.empty:
             print("\n--- Parsed Similarity Data Overview ---")
             print(similarity_df[['domain', 'model', 'version', 'average_similarity']].head())
+            
+            # Add the new plot for average performance and differences
+            plot_average_performance_and_differences(similarity_df.copy(), OUTPUT_DIR)
         else:
             print("\n--- No successful similarity data parsed ---")
 

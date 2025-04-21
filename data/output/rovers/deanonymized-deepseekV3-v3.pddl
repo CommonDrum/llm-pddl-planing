@@ -62,6 +62,7 @@
     )
     :effect (and
         (not (at ?o ?l))
+    )
 )
 (:action sample_rock
     :parameters (?o - oobbjj ?s - store ?l - location)

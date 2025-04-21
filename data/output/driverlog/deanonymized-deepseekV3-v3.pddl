@@ -19,6 +19,7 @@
     :parameters (?d - driver ?t - truck ?loc - location)
     :precondition (and (at ?d ?loc) (at ?t ?loc) (available ?d) (empty ?t))
     :effect (and (driving ?d ?t) (not (empty ?t)) (not (available ?d)) (not (at ?d ?loc)))
+  )
   (:action disembark-truck
     :parameters (?d - driver ?t - truck ?loc - location)
     :precondition (and (driving ?d ?t) (at ?t ?loc))

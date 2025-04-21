@@ -116,4 +116,4 @@
     :effect (and)
 )
 
-(:action communicate_image_data
+)

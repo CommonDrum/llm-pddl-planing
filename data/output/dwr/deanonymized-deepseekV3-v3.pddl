@@ -25,6 +25,7 @@
     :effect (and
       (not (at ?x ?from))
       (at ?x ?to)
+    )
   )
   (:action load
     :parameters (?x - crane ?y - container ?z - robot ?w - location)

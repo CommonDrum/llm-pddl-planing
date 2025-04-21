@@ -115,5 +115,4 @@
     )
     :effect (and)
 )
-
-(:action action9
+)

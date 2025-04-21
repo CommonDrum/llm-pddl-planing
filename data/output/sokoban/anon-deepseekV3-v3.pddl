@@ -35,5 +35,6 @@
               (not (predicate2 ?box ?boxpos))
               (predicate2 ?box ?to)
               (not (predicate4 ?to))
+            )
   )
 )

@@ -62,6 +62,7 @@
     )
     :effect (and
         (not (predicate1 ?o ?l))
+    )
 )
 (:action action3
     :parameters (?o - oobbjj ?s - store ?l - location)

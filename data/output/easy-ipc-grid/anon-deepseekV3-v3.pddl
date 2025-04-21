@@ -25,6 +25,7 @@
                     (predicate4 ?key ?from)
                     (predicate4-robot ?from)
                   )
+  )
     :effect (and 
               (not (predicate4-robot ?from))
               (predicate4-robot ?to)

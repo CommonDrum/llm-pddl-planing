@@ -25,6 +25,7 @@
     :effect (and
       (not (predicate4 ?x ?from))
       (predicate4 ?x ?to)
+    )
   )
   (:action action2
     :parameters (?x - type4 ?y - type5 ?z - type3 ?w - type1)
