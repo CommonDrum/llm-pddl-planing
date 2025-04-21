@@ -1,29 +1,5 @@
-; 8 8 8 8 8 8 8 8 8 8 
-; 8 8 8 8 8 3 8 8 8 8 
-; 8 8 8 8 8 3 8 8 8 8 
-; 8 8 8 8 2 8 8 8 8 8 
-; 8 8 8 8 8 3 8 3 8 8 
-; 8 8 8 8 8 3 8 8 8 8 
-; 8 8 8 8 8 8 8 8 8 8 
-; 8 8 8 2 8 8 8 8 8 8 
-; 0 8 8 8 8 8 8 3 3 1 
-; 8 8 8 8 8 8 8 3 3 1 
-
-;Wall mask: 
-
-; 0 1 0 0 1 1 1 1 0 0 
-; 0 0 0 0 1 1 1 1 0 0 
-; 0 1 0 0 0 1 1 1 0 0 
-; 0 1 0 0 0 0 0 0 0 0 
-; 0 0 0 0 0 1 1 1 0 0 
-; 0 1 1 0 1 1 1 1 0 0 
-; 0 1 0 0 1 1 1 1 0 0 
-; 0 1 0 0 0 0 0 0 0 0 
-; 0 1 1 0 1 1 1 1 0 0 
-; 0 1 1 1 1 1 1 1 0 0 
-
-(define (problem sokobanProblem)
-(:domain sokoban)
+(define (problem problem_name)
+(:domain domain_name)
 (:objects 
         up down left right - type2
         box0 box1 - type3

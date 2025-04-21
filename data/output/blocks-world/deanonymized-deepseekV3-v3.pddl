@@ -25,5 +25,6 @@
   (:action unstack
     :parameters (?x - block ?y - block)
     :precondition (and (on ?x ?y) (clear ?x) (ontable ?y))
-    :effect (and (not (on ?x ?y)) (ontable ?x) (clear ?y)))
+    :effect (and (not (on ?x ?y)) (ontable ?x) (clear ?y))
+  )
 )

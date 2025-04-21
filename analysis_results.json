@@ -50,56 +50,6 @@
                 ]
             }
         },
-        "claude-3-7-sonnet-v3.pddl": {
-            "pick-up <-> pick-up": {
-                "similarity_percentage": 94.07,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.916,
-                    "effects": 0.906
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "put-down <-> put-down": {
-                "similarity_percentage": 73.02,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.642,
-                    "effects": 0.548
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "stack <-> stack": {
-                "similarity_percentage": 82.96,
-                "component_scores (string ratio)": {
-                    "parameters": 0.765,
-                    "preconditions": 0.842,
-                    "effects": 0.882
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "unstack <-> unstack": {
-                "similarity_percentage": 83.76,
-                "component_scores (string ratio)": {
-                    "parameters": 0.765,
-                    "preconditions": 0.858,
-                    "effects": 0.89
-                },
-                "files": [
-                    "data/input\\blocks-world\\domain.pddl",
-                    "data/output\\blocks-world\\claude-3-7-sonnet-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "pick-up <-> pick-up": {
                 "similarity_percentage": 65.88,
@@ -226,6 +176,56 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "pick-up <-> pick-up": {
+                "similarity_percentage": 46.86,
+                "component_scores (string ratio)": {
+                    "parameters": 0.667,
+                    "preconditions": 0.395,
+                    "effects": 0.345
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "put-down <-> put-down": {
+                "similarity_percentage": 40.59,
+                "component_scores (string ratio)": {
+                    "parameters": 0.667,
+                    "preconditions": 0.306,
+                    "effects": 0.245
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "stack <-> stack": {
+                "similarity_percentage": 27.69,
+                "component_scores (string ratio)": {
+                    "parameters": 0.556,
+                    "preconditions": 0.138,
+                    "effects": 0.138
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "unstack <-> unstack": {
+                "similarity_percentage": 39.69,
+                "component_scores (string ratio)": {
+                    "parameters": 0.556,
+                    "preconditions": 0.34,
+                    "effects": 0.295
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
+        },
         "deepseekV3-v3.pddl": {
             "pick-up <-> pick-up": {
                 "similarity_percentage": 94.07,
@@ -325,6 +325,56 @@
                     "data/output\\blocks-world\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "pick-up <-> PICK-UP": {
+                "similarity_percentage": 59.65,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.431,
+                    "effects": 0.359
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "put-down <-> PUT-DOWN": {
+                "similarity_percentage": 52.86,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.335,
+                    "effects": 0.251
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "stack <-> STACK": {
+                "similarity_percentage": 37.38,
+                "component_scores (string ratio)": {
+                    "parameters": 0.765,
+                    "preconditions": 0.245,
+                    "effects": 0.112
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "unstack <-> UNSTACK": {
+                "similarity_percentage": 46.47,
+                "component_scores (string ratio)": {
+                    "parameters": 0.765,
+                    "preconditions": 0.363,
+                    "effects": 0.266
+                },
+                "files": [
+                    "data/input\\blocks-world\\domain.pddl",
+                    "data/output\\blocks-world\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "depots": {
@@ -387,68 +437,6 @@
                 "files": [
                     "data/input\\depots\\domain.pddl",
                     "data/output\\depots\\claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "claude-3-7-sonnet-v3.pddl": {
-            "Drive <-> drive": {
-                "similarity_percentage": 99.45,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.984,
-                    "effects": 1.0
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "Drop <-> drop": {
-                "similarity_percentage": 82.51,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.799,
-                    "effects": 0.677
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "Lift <-> lift": {
-                "similarity_percentage": 91.34,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.899,
-                    "effects": 0.841
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "Load <-> load": {
-                "similarity_percentage": 99.69,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.991,
-                    "effects": 1.0
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "Unload <-> unload": {
-                "similarity_percentage": 86.39,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.863,
-                    "effects": 0.729
-                },
-                "files": [
-                    "data/input\\depots\\domain.pddl",
-                    "data/output\\depots\\claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -638,6 +626,9 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "message": "No actions with matching names found."
+        },
         "deepseekV3-v3.pddl": {
             "Drive <-> drive": {
                 "similarity_percentage": 67.79,
@@ -761,6 +752,68 @@
                     "data/output\\depots\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "Drive <-> Drive": {
+                "similarity_percentage": 66.7,
+                "component_scores (string ratio)": {
+                    "parameters": 0.763,
+                    "preconditions": 0.627,
+                    "effects": 0.611
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "Drop <-> Drop": {
+                "similarity_percentage": 53.34,
+                "component_scores (string ratio)": {
+                    "parameters": 0.933,
+                    "preconditions": 0.352,
+                    "effects": 0.315
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "Lift <-> Lift": {
+                "similarity_percentage": 52.42,
+                "component_scores (string ratio)": {
+                    "parameters": 0.933,
+                    "preconditions": 0.337,
+                    "effects": 0.302
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "Load <-> Load": {
+                "similarity_percentage": 58.18,
+                "component_scores (string ratio)": {
+                    "parameters": 0.93,
+                    "preconditions": 0.421,
+                    "effects": 0.395
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "Unload <-> Unload": {
+                "similarity_percentage": 54.42,
+                "component_scores (string ratio)": {
+                    "parameters": 0.93,
+                    "preconditions": 0.363,
+                    "effects": 0.34
+                },
+                "files": [
+                    "data/input\\depots\\domain.pddl",
+                    "data/output\\depots\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "driverlog": {
@@ -835,80 +888,6 @@
                 "files": [
                     "data/input\\driverlog\\domain.pddl",
                     "data/output\\driverlog\\claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "claude-3-7-sonnet-v3.pddl": {
-            "BOARD-TRUCK <-> board-truck": {
-                "similarity_percentage": 76.51,
-                "component_scores (string ratio)": {
-                    "parameters": 0.622,
-                    "preconditions": 0.781,
-                    "effects": 0.893
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "DISEMBARK-TRUCK <-> disembark-truck": {
-                "similarity_percentage": 75.91,
-                "component_scores (string ratio)": {
-                    "parameters": 0.622,
-                    "preconditions": 0.771,
-                    "effects": 0.885
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "DRIVE-TRUCK <-> drive-truck": {
-                "similarity_percentage": 77.06,
-                "component_scores (string ratio)": {
-                    "parameters": 0.661,
-                    "preconditions": 0.753,
-                    "effects": 0.898
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "LOAD-TRUCK <-> load-truck": {
-                "similarity_percentage": 74.76,
-                "component_scores (string ratio)": {
-                    "parameters": 0.615,
-                    "preconditions": 0.75,
-                    "effects": 0.878
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "UNLOAD-TRUCK <-> unload-truck": {
-                "similarity_percentage": 74.67,
-                "component_scores (string ratio)": {
-                    "parameters": 0.615,
-                    "preconditions": 0.747,
-                    "effects": 0.878
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "WALK <-> walk": {
-                "similarity_percentage": 77.21,
-                "component_scores (string ratio)": {
-                    "parameters": 0.652,
-                    "preconditions": 0.763,
-                    "effects": 0.902
-                },
-                "files": [
-                    "data/input\\driverlog\\domain.pddl",
-                    "data/output\\driverlog\\claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -1134,6 +1113,9 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "message": "No actions with matching names found."
+        },
         "deepseekV3-v3.pddl": {
             "BOARD-TRUCK <-> board-truck": {
                 "similarity_percentage": 58.35,
@@ -1281,6 +1263,80 @@
                     "data/output\\driverlog\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "BOARD-TRUCK <-> board-truck": {
+                "similarity_percentage": 58.6,
+                "component_scores (string ratio)": {
+                    "parameters": 0.603,
+                    "preconditions": 0.524,
+                    "effects": 0.631
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "DISEMBARK-TRUCK <-> disembark-truck": {
+                "similarity_percentage": 62.28,
+                "component_scores (string ratio)": {
+                    "parameters": 0.603,
+                    "preconditions": 0.62,
+                    "effects": 0.645
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "DRIVE-TRUCK <-> drive-truck": {
+                "similarity_percentage": 71.01,
+                "component_scores (string ratio)": {
+                    "parameters": 0.627,
+                    "preconditions": 0.764,
+                    "effects": 0.739
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "LOAD-TRUCK <-> load-truck": {
+                "similarity_percentage": 52.96,
+                "component_scores (string ratio)": {
+                    "parameters": 0.561,
+                    "preconditions": 0.552,
+                    "effects": 0.476
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "UNLOAD-TRUCK <-> unload-truck": {
+                "similarity_percentage": 28.99,
+                "component_scores (string ratio)": {
+                    "parameters": 0.561,
+                    "preconditions": 0.216,
+                    "effects": 0.092
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "WALK <-> walk": {
+                "similarity_percentage": 68.53,
+                "component_scores (string ratio)": {
+                    "parameters": 0.575,
+                    "preconditions": 0.755,
+                    "effects": 0.726
+                },
+                "files": [
+                    "data/input\\driverlog\\domain.pddl",
+                    "data/output\\driverlog\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "dwr": {
@@ -1343,68 +1399,6 @@
                 "files": [
                     "data/input\\dwr\\domain.pddl",
                     "data/output\\dwr\\claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "claude-3-7-sonnet-v3.pddl": {
-            "load <-> load": {
-                "similarity_percentage": 70.28,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.633,
-                    "effects": 0.476
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "move <-> move": {
-                "similarity_percentage": 59.06,
-                "component_scores (string ratio)": {
-                    "parameters": 0.833,
-                    "preconditions": 0.361,
-                    "effects": 0.578
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "put <-> put": {
-                "similarity_percentage": 67.05,
-                "component_scores (string ratio)": {
-                    "parameters": 0.955,
-                    "preconditions": 0.609,
-                    "effects": 0.448
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "take <-> take": {
-                "similarity_percentage": 72.75,
-                "component_scores (string ratio)": {
-                    "parameters": 0.955,
-                    "preconditions": 0.662,
-                    "effects": 0.566
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "unload <-> unload": {
-                "similarity_percentage": 79.44,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.698,
-                    "effects": 0.685
-                },
-                "files": [
-                    "data/input\\dwr\\domain.pddl",
-                    "data/output\\dwr\\claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -1558,11 +1552,11 @@
                 ]
             },
             "put <-> put": {
-                "similarity_percentage": 35.82,
+                "similarity_percentage": 35.67,
                 "component_scores (string ratio)": {
                     "parameters": 0.571,
-                    "preconditions": 0.256,
-                    "effects": 0.247
+                    "preconditions": 0.253,
+                    "effects": 0.245
                 },
                 "files": [
                     "data/input\\dwr\\domain.pddl",
@@ -1570,11 +1564,11 @@
                 ]
             },
             "take <-> take": {
-                "similarity_percentage": 37.47,
+                "similarity_percentage": 37.36,
                 "component_scores (string ratio)": {
                     "parameters": 0.571,
-                    "preconditions": 0.297,
-                    "effects": 0.256
+                    "preconditions": 0.296,
+                    "effects": 0.254
                 },
                 "files": [
                     "data/input\\dwr\\domain.pddl",
@@ -1591,6 +1585,68 @@
                 "files": [
                     "data/input\\dwr\\domain.pddl",
                     "data/output\\dwr\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            }
+        },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "load <-> load": {
+                "similarity_percentage": 37.41,
+                "component_scores (string ratio)": {
+                    "parameters": 0.769,
+                    "preconditions": 0.117,
+                    "effects": 0.236
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "move <-> move": {
+                "similarity_percentage": 42.08,
+                "component_scores (string ratio)": {
+                    "parameters": 0.779,
+                    "preconditions": 0.259,
+                    "effects": 0.224
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "put <-> put": {
+                "similarity_percentage": 35.42,
+                "component_scores (string ratio)": {
+                    "parameters": 0.687,
+                    "preconditions": 0.157,
+                    "effects": 0.219
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "take <-> take": {
+                "similarity_percentage": 39.05,
+                "component_scores (string ratio)": {
+                    "parameters": 0.687,
+                    "preconditions": 0.231,
+                    "effects": 0.254
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "unload <-> unload": {
+                "similarity_percentage": 38.93,
+                "component_scores (string ratio)": {
+                    "parameters": 0.769,
+                    "preconditions": 0.207,
+                    "effects": 0.192
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
                 ]
             }
         },
@@ -1717,6 +1773,68 @@
                     "data/output\\dwr\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "load <-> load": {
+                "similarity_percentage": 71.06,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.648,
+                    "effects": 0.484
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "move <-> move": {
+                "similarity_percentage": 62.59,
+                "component_scores (string ratio)": {
+                    "parameters": 0.849,
+                    "preconditions": 0.569,
+                    "effects": 0.459
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "put <-> put": {
+                "similarity_percentage": 65.63,
+                "component_scores (string ratio)": {
+                    "parameters": 0.947,
+                    "preconditions": 0.589,
+                    "effects": 0.432
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "take <-> take": {
+                "similarity_percentage": 74.09,
+                "component_scores (string ratio)": {
+                    "parameters": 0.947,
+                    "preconditions": 0.677,
+                    "effects": 0.598
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "unload <-> unload": {
+                "similarity_percentage": 77.48,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.701,
+                    "effects": 0.624
+                },
+                "files": [
+                    "data/input\\dwr\\domain.pddl",
+                    "data/output\\dwr\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "easy-ipc-grid": {
@@ -1755,44 +1873,6 @@
                 "files": [
                     "data/input\\easy-ipc-grid\\domain.pddl",
                     "data/output\\easy-ipc-grid\\claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "claude-3-7-sonnet-v3.pddl": {
-            "move <-> move": {
-                "similarity_percentage": 52.26,
-                "component_scores (string ratio)": {
-                    "parameters": 0.449,
-                    "preconditions": 0.61,
-                    "effects": 0.509
-                },
-                "files": [
-                    "data/input\\easy-ipc-grid\\domain.pddl",
-                    "data/output\\easy-ipc-grid\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "pickup <-> pickup": {
-                "similarity_percentage": 62.54,
-                "component_scores (string ratio)": {
-                    "parameters": 0.844,
-                    "preconditions": 0.512,
-                    "effects": 0.52
-                },
-                "files": [
-                    "data/input\\easy-ipc-grid\\domain.pddl",
-                    "data/output\\easy-ipc-grid\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "unlock <-> unlock": {
-                "similarity_percentage": 57.63,
-                "component_scores (string ratio)": {
-                    "parameters": 0.71,
-                    "preconditions": 0.488,
-                    "effects": 0.531
-                },
-                "files": [
-                    "data/input\\easy-ipc-grid\\domain.pddl",
-                    "data/output\\easy-ipc-grid\\claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -1860,11 +1940,11 @@
                 ]
             },
             "unlock <-> unlock": {
-                "similarity_percentage": 57.92,
+                "similarity_percentage": 43.11,
                 "component_scores (string ratio)": {
                     "parameters": 0.86,
-                    "preconditions": 0.467,
-                    "effects": 0.41
+                    "preconditions": 0.433,
+                    "effects": 0.0
                 },
                 "files": [
                     "data/input\\easy-ipc-grid\\domain.pddl",
@@ -1895,6 +1975,44 @@
                 "files": [
                     "data/input\\easy-ipc-grid\\domain.pddl",
                     "data/output\\easy-ipc-grid\\deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            }
+        },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "move <-> move": {
+                "similarity_percentage": 40.17,
+                "component_scores (string ratio)": {
+                    "parameters": 0.327,
+                    "preconditions": 0.423,
+                    "effects": 0.455
+                },
+                "files": [
+                    "data/input\\easy-ipc-grid\\domain.pddl",
+                    "data/output\\easy-ipc-grid\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "pickup <-> pickup": {
+                "similarity_percentage": 42.9,
+                "component_scores (string ratio)": {
+                    "parameters": 0.51,
+                    "preconditions": 0.399,
+                    "effects": 0.379
+                },
+                "files": [
+                    "data/input\\easy-ipc-grid\\domain.pddl",
+                    "data/output\\easy-ipc-grid\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "unlock <-> unlock": {
+                "similarity_percentage": 38.38,
+                "component_scores (string ratio)": {
+                    "parameters": 0.481,
+                    "preconditions": 0.385,
+                    "effects": 0.284
+                },
+                "files": [
+                    "data/input\\easy-ipc-grid\\domain.pddl",
+                    "data/output\\easy-ipc-grid\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
                 ]
             }
         },
@@ -1973,6 +2091,44 @@
                     "data/output\\easy-ipc-grid\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "move <-> move": {
+                "similarity_percentage": 52.26,
+                "component_scores (string ratio)": {
+                    "parameters": 0.449,
+                    "preconditions": 0.61,
+                    "effects": 0.509
+                },
+                "files": [
+                    "data/input\\easy-ipc-grid\\domain.pddl",
+                    "data/output\\easy-ipc-grid\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "pickup <-> pickup": {
+                "similarity_percentage": 58.99,
+                "component_scores (string ratio)": {
+                    "parameters": 0.844,
+                    "preconditions": 0.506,
+                    "effects": 0.419
+                },
+                "files": [
+                    "data/input\\easy-ipc-grid\\domain.pddl",
+                    "data/output\\easy-ipc-grid\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "unlock <-> unlock": {
+                "similarity_percentage": 42.05,
+                "component_scores (string ratio)": {
+                    "parameters": 0.667,
+                    "preconditions": 0.364,
+                    "effects": 0.231
+                },
+                "files": [
+                    "data/input\\easy-ipc-grid\\domain.pddl",
+                    "data/output\\easy-ipc-grid\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "ferry": {
@@ -2011,44 +2167,6 @@
                 "files": [
                     "data/input\\ferry\\domain.pddl",
                     "data/output\\ferry\\claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "claude-3-7-sonnet-v3.pddl": {
-            "board <-> board": {
-                "similarity_percentage": 67.71,
-                "component_scores (string ratio)": {
-                    "parameters": 0.581,
-                    "preconditions": 0.718,
-                    "effects": 0.732
-                },
-                "files": [
-                    "data/input\\ferry\\domain.pddl",
-                    "data/output\\ferry\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "debark <-> debark": {
-                "similarity_percentage": 60.3,
-                "component_scores (string ratio)": {
-                    "parameters": 0.562,
-                    "preconditions": 0.642,
-                    "effects": 0.605
-                },
-                "files": [
-                    "data/input\\ferry\\domain.pddl",
-                    "data/output\\ferry\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "sail <-> sail": {
-                "similarity_percentage": 51.6,
-                "component_scores (string ratio)": {
-                    "parameters": 0.45,
-                    "preconditions": 0.503,
-                    "effects": 0.595
-                },
-                "files": [
-                    "data/input\\ferry\\domain.pddl",
-                    "data/output\\ferry\\claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -2131,6 +2249,44 @@
         "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
             "message": "No actions with matching names found."
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "board <-> board": {
+                "similarity_percentage": 54.42,
+                "component_scores (string ratio)": {
+                    "parameters": 0.41,
+                    "preconditions": 0.613,
+                    "effects": 0.609
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 40.78,
+                "component_scores (string ratio)": {
+                    "parameters": 0.4,
+                    "preconditions": 0.476,
+                    "effects": 0.348
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "sail <-> sail": {
+                "similarity_percentage": 46.88,
+                "component_scores (string ratio)": {
+                    "parameters": 0.45,
+                    "preconditions": 0.452,
+                    "effects": 0.505
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
+        },
         "deepseekV3-v3.pddl": {
             "board <-> board": {
                 "similarity_percentage": 69.0,
@@ -2204,6 +2360,44 @@
                 "files": [
                     "data/input\\ferry\\domain.pddl",
                     "data/output\\ferry\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "board <-> board": {
+                "similarity_percentage": 65.63,
+                "component_scores (string ratio)": {
+                    "parameters": 0.581,
+                    "preconditions": 0.699,
+                    "effects": 0.689
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 59.95,
+                "component_scores (string ratio)": {
+                    "parameters": 0.562,
+                    "preconditions": 0.629,
+                    "effects": 0.607
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "sail <-> sail": {
+                "similarity_percentage": 53.38,
+                "component_scores (string ratio)": {
+                    "parameters": 0.45,
+                    "preconditions": 0.557,
+                    "effects": 0.595
+                },
+                "files": [
+                    "data/input\\ferry\\domain.pddl",
+                    "data/output\\ferry\\gemini-2.5-pro-preview-03-25-v3.pddl"
                 ]
             }
         }
@@ -2280,80 +2474,6 @@
                 "files": [
                     "data/input\\intrusion-detection\\domain.pddl",
                     "data/output\\intrusion-detection\\claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "claude-3-7-sonnet-v3.pddl": {
-            "break-into <-> break-into": {
-                "similarity_percentage": 78.1,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.718,
-                    "effects": 0.625
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "clean <-> clean": {
-                "similarity_percentage": 80.73,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.69,
-                    "effects": 0.732
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "download-files <-> download-files": {
-                "similarity_percentage": 96.18,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.885,
-                    "effects": 1.0
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "gain-root <-> gain-root": {
-                "similarity_percentage": 83.23,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.667,
-                    "effects": 0.83
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "modify-files <-> modify-files": {
-                "similarity_percentage": 82.16,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.705,
-                    "effects": 0.76
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "recon <-> recon": {
-                "similarity_percentage": 88.07,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.842,
-                    "effects": 0.8
-                },
-                "files": [
-                    "data/input\\intrusion-detection\\domain.pddl",
-                    "data/output\\intrusion-detection\\claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -2579,6 +2699,80 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "break-into <-> break-into": {
+                "similarity_percentage": 38.14,
+                "component_scores (string ratio)": {
+                    "parameters": 0.519,
+                    "preconditions": 0.356,
+                    "effects": 0.27
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "clean <-> clean": {
+                "similarity_percentage": 27.58,
+                "component_scores (string ratio)": {
+                    "parameters": 0.519,
+                    "preconditions": 0.197,
+                    "effects": 0.112
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "download-files <-> download-files": {
+                "similarity_percentage": 38.32,
+                "component_scores (string ratio)": {
+                    "parameters": 0.519,
+                    "preconditions": 0.348,
+                    "effects": 0.283
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "gain-root <-> gain-root": {
+                "similarity_percentage": 36.87,
+                "component_scores (string ratio)": {
+                    "parameters": 0.519,
+                    "preconditions": 0.338,
+                    "effects": 0.25
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "modify-files <-> modify-files": {
+                "similarity_percentage": 37.69,
+                "component_scores (string ratio)": {
+                    "parameters": 0.519,
+                    "preconditions": 0.342,
+                    "effects": 0.27
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "recon <-> recon": {
+                "similarity_percentage": 40.11,
+                "component_scores (string ratio)": {
+                    "parameters": 0.519,
+                    "preconditions": 0.172,
+                    "effects": 0.513
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
+        },
         "deepseekV3-v3.pddl": {
             "break-into <-> BREAK-INTO": {
                 "similarity_percentage": 65.94,
@@ -2726,6 +2920,80 @@
                     "data/output\\intrusion-detection\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "break-into <-> BREAK-INTO": {
+                "similarity_percentage": 57.82,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.382,
+                    "effects": 0.353
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "clean <-> CLEAN": {
+                "similarity_percentage": 61.73,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.421,
+                    "effects": 0.431
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "download-files <-> DOWNLOAD-FILES": {
+                "similarity_percentage": 62.61,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.446,
+                    "effects": 0.432
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "gain-root <-> GAIN-ROOT": {
+                "similarity_percentage": 47.81,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.199,
+                    "effects": 0.235
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "modify-files <-> MODIFY-FILES": {
+                "similarity_percentage": 58.67,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.39,
+                    "effects": 0.37
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "recon <-> RECON": {
+                "similarity_percentage": 69.58,
+                "component_scores (string ratio)": {
+                    "parameters": 1.0,
+                    "preconditions": 0.444,
+                    "effects": 0.643
+                },
+                "files": [
+                    "data/input\\intrusion-detection\\domain.pddl",
+                    "data/output\\intrusion-detection\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "kitchen": {
@@ -2740,32 +3008,6 @@
                 "files": [
                     "data/input\\kitchen\\domain.pddl",
                     "data/output\\kitchen\\claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "claude-3-7-sonnet-v3.pddl": {
-            "TAKE <-> take": {
-                "similarity_percentage": 54.46,
-                "component_scores (string ratio)": {
-                    "parameters": 0.455,
-                    "preconditions": 0.535,
-                    "effects": 0.644
-                },
-                "files": [
-                    "data/input\\kitchen\\domain.pddl",
-                    "data/output\\kitchen\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "USE <-> use": {
-                "similarity_percentage": 53.04,
-                "component_scores (string ratio)": {
-                    "parameters": 0.357,
-                    "preconditions": 0.562,
-                    "effects": 0.672
-                },
-                "files": [
-                    "data/input\\kitchen\\domain.pddl",
-                    "data/output\\kitchen\\claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -2792,32 +3034,6 @@
                 "files": [
                     "data/input\\kitchen\\domain.pddl",
                     "data/output\\kitchen\\deanonymized-claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "deanonymized-claude-3-7-sonnet-v3.pddl": {
-            "TAKE <-> TAKE": {
-                "similarity_percentage": 57.43,
-                "component_scores (string ratio)": {
-                    "parameters": 0.471,
-                    "preconditions": 0.591,
-                    "effects": 0.661
-                },
-                "files": [
-                    "data/input\\kitchen\\domain.pddl",
-                    "data/output\\kitchen\\deanonymized-claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "USE <-> USE": {
-                "similarity_percentage": 55.78,
-                "component_scores (string ratio)": {
-                    "parameters": 0.444,
-                    "preconditions": 0.573,
-                    "effects": 0.656
-                },
-                "files": [
-                    "data/input\\kitchen\\domain.pddl",
-                    "data/output\\kitchen\\deanonymized-claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -2873,6 +3089,32 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "TAKE <-> TAKE": {
+                "similarity_percentage": 62.17,
+                "component_scores (string ratio)": {
+                    "parameters": 0.88,
+                    "preconditions": 0.424,
+                    "effects": 0.561
+                },
+                "files": [
+                    "data/input\\kitchen\\domain.pddl",
+                    "data/output\\kitchen\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "USE <-> USE": {
+                "similarity_percentage": 33.65,
+                "component_scores (string ratio)": {
+                    "parameters": 0.385,
+                    "preconditions": 0.154,
+                    "effects": 0.471
+                },
+                "files": [
+                    "data/input\\kitchen\\domain.pddl",
+                    "data/output\\kitchen\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
+        },
         "deepseekV3-v3.pddl": {
             "TAKE <-> take": {
                 "similarity_percentage": 46.24,
@@ -2910,6 +3152,20 @@
                 "files": [
                     "data/input\\kitchen\\domain.pddl",
                     "data/output\\kitchen\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "TAKE <-> take": {
+                "similarity_percentage": 48.25,
+                "component_scores (string ratio)": {
+                    "parameters": 0.667,
+                    "preconditions": 0.411,
+                    "effects": 0.369
+                },
+                "files": [
+                    "data/input\\kitchen\\domain.pddl",
+                    "data/output\\kitchen\\gemini-2.5-pro-preview-03-25-v3.pddl"
                 ]
             }
         }
@@ -2989,80 +3245,6 @@
                 ]
             }
         },
-        "claude-3-7-sonnet-v3.pddl": {
-            "DRIVE-TRUCK <-> drive-truck": {
-                "similarity_percentage": 76.42,
-                "component_scores (string ratio)": {
-                    "parameters": 0.828,
-                    "preconditions": 0.703,
-                    "effects": 0.761
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "FLY-AIRPLANE <-> fly-airplane": {
-                "similarity_percentage": 82.45,
-                "component_scores (string ratio)": {
-                    "parameters": 0.966,
-                    "preconditions": 0.727,
-                    "effects": 0.781
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "LOAD-AIRPLANE <-> load-airplane": {
-                "similarity_percentage": 77.12,
-                "component_scores (string ratio)": {
-                    "parameters": 0.898,
-                    "preconditions": 0.649,
-                    "effects": 0.767
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "LOAD-TRUCK <-> load-truck": {
-                "similarity_percentage": 79.44,
-                "component_scores (string ratio)": {
-                    "parameters": 0.897,
-                    "preconditions": 0.732,
-                    "effects": 0.754
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "UNLOAD-AIRPLANE <-> unload-airplane": {
-                "similarity_percentage": 75.61,
-                "component_scores (string ratio)": {
-                    "parameters": 0.898,
-                    "preconditions": 0.604,
-                    "effects": 0.767
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "UNLOAD-TRUCK <-> unload-truck": {
-                "similarity_percentage": 79.42,
-                "component_scores (string ratio)": {
-                    "parameters": 0.897,
-                    "preconditions": 0.732,
-                    "effects": 0.754
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\claude-3-7-sonnet-v3.pddl"
-                ]
-            }
-        },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "DRIVE-TRUCK <-> DRIVE-TRUCK": {
                 "similarity_percentage": 55.94,
@@ -3134,80 +3316,6 @@
                 "files": [
                     "data/input\\logistics\\domain.pddl",
                     "data/output\\logistics\\deanonymized-claude-3-5-sonnet-v3.pddl"
-                ]
-            }
-        },
-        "deanonymized-claude-3-7-sonnet-v3.pddl": {
-            "DRIVE-TRUCK <-> drive-truck": {
-                "similarity_percentage": 93.5,
-                "component_scores (string ratio)": {
-                    "parameters": 0.967,
-                    "preconditions": 0.875,
-                    "effects": 0.962
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "FLY-AIRPLANE <-> fly-airplane": {
-                "similarity_percentage": 92.67,
-                "component_scores (string ratio)": {
-                    "parameters": 0.966,
-                    "preconditions": 0.848,
-                    "effects": 0.966
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "LOAD-AIRPLANE <-> load-airplane": {
-                "similarity_percentage": 96.43,
-                "component_scores (string ratio)": {
-                    "parameters": 0.898,
-                    "preconditions": 0.995,
-                    "effects": 1.0
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "LOAD-TRUCK <-> load-truck": {
-                "similarity_percentage": 97.85,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.935,
-                    "effects": 1.0
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "UNLOAD-AIRPLANE <-> unload-airplane": {
-                "similarity_percentage": 96.44,
-                "component_scores (string ratio)": {
-                    "parameters": 0.898,
-                    "preconditions": 0.995,
-                    "effects": 1.0
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-claude-3-7-sonnet-v3.pddl"
-                ]
-            },
-            "UNLOAD-TRUCK <-> unload-truck": {
-                "similarity_percentage": 93.83,
-                "component_scores (string ratio)": {
-                    "parameters": 1.0,
-                    "preconditions": 0.815,
-                    "effects": 1.0
-                },
-                "files": [
-                    "data/input\\logistics\\domain.pddl",
-                    "data/output\\logistics\\deanonymized-claude-3-7-sonnet-v3.pddl"
                 ]
             }
         },
@@ -3359,6 +3467,80 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "DRIVE-TRUCK <-> DRIVE-TRUCK": {
+                "similarity_percentage": 79.9,
+                "component_scores (string ratio)": {
+                    "parameters": 0.828,
+                    "preconditions": 0.766,
+                    "effects": 0.803
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "FLY-AIRPLANE <-> FLY-AIRPLANE": {
+                "similarity_percentage": 76.59,
+                "component_scores (string ratio)": {
+                    "parameters": 0.862,
+                    "preconditions": 0.702,
+                    "effects": 0.734
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "LOAD-AIRPLANE <-> LOAD-AIRPLANE": {
+                "similarity_percentage": 77.81,
+                "component_scores (string ratio)": {
+                    "parameters": 0.837,
+                    "preconditions": 0.736,
+                    "effects": 0.761
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "LOAD-TRUCK <-> LOAD-TRUCK": {
+                "similarity_percentage": 75.1,
+                "component_scores (string ratio)": {
+                    "parameters": 0.897,
+                    "preconditions": 0.553,
+                    "effects": 0.804
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "UNLOAD-AIRPLANE <-> UNLOAD-AIRPLANE": {
+                "similarity_percentage": 78.96,
+                "component_scores (string ratio)": {
+                    "parameters": 0.837,
+                    "preconditions": 0.771,
+                    "effects": 0.761
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "UNLOAD-TRUCK <-> UNLOAD-TRUCK": {
+                "similarity_percentage": 79.76,
+                "component_scores (string ratio)": {
+                    "parameters": 0.897,
+                    "preconditions": 0.693,
+                    "effects": 0.804
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
+        },
         "deepseekV3-v3.pddl": {
             "DRIVE-TRUCK <-> DRIVE-TRUCK": {
                 "similarity_percentage": 68.71,
@@ -3504,6 +3686,80 @@
                 "files": [
                     "data/input\\logistics\\domain.pddl",
                     "data/output\\logistics\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "DRIVE-TRUCK <-> DRIVE-TRUCK": {
+                "similarity_percentage": 79.5,
+                "component_scores (string ratio)": {
+                    "parameters": 0.828,
+                    "preconditions": 0.766,
+                    "effects": 0.791
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "FLY-AIRPLANE <-> FLY-AIRPLANE": {
+                "similarity_percentage": 84.6,
+                "component_scores (string ratio)": {
+                    "parameters": 0.966,
+                    "preconditions": 0.764,
+                    "effects": 0.809
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "LOAD-AIRPLANE <-> LOAD-AIRPLANE": {
+                "similarity_percentage": 83.48,
+                "component_scores (string ratio)": {
+                    "parameters": 0.898,
+                    "preconditions": 0.807,
+                    "effects": 0.8
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "LOAD-TRUCK <-> LOAD-TRUCK": {
+                "similarity_percentage": 82.91,
+                "component_scores (string ratio)": {
+                    "parameters": 0.897,
+                    "preconditions": 0.802,
+                    "effects": 0.789
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "UNLOAD-AIRPLANE <-> UNLOAD-AIRPLANE": {
+                "similarity_percentage": 79.26,
+                "component_scores (string ratio)": {
+                    "parameters": 0.898,
+                    "preconditions": 0.68,
+                    "effects": 0.8
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "UNLOAD-TRUCK <-> UNLOAD-TRUCK": {
+                "similarity_percentage": 82.85,
+                "component_scores (string ratio)": {
+                    "parameters": 0.897,
+                    "preconditions": 0.8,
+                    "effects": 0.789
+                },
+                "files": [
+                    "data/input\\logistics\\domain.pddl",
+                    "data/output\\logistics\\gemini-2.5-pro-preview-03-25-v3.pddl"
                 ]
             }
         }
@@ -3685,6 +3941,9 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "message": "No actions with matching names found."
+        },
         "deepseekV3-v3.pddl": {
             "board <-> board": {
                 "similarity_percentage": 42.69,
@@ -3784,6 +4043,56 @@
                     "data/output\\miconic\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "board <-> board": {
+                "similarity_percentage": 21.81,
+                "component_scores (string ratio)": {
+                    "parameters": 0.333,
+                    "preconditions": 0.201,
+                    "effects": 0.12
+                },
+                "files": [
+                    "data/input\\miconic\\domain.pddl",
+                    "data/output\\miconic\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "depart <-> depart": {
+                "similarity_percentage": 39.46,
+                "component_scores (string ratio)": {
+                    "parameters": 0.387,
+                    "preconditions": 0.383,
+                    "effects": 0.414
+                },
+                "files": [
+                    "data/input\\miconic\\domain.pddl",
+                    "data/output\\miconic\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "down <-> down": {
+                "similarity_percentage": 46.0,
+                "component_scores (string ratio)": {
+                    "parameters": 0.312,
+                    "preconditions": 0.531,
+                    "effects": 0.536
+                },
+                "files": [
+                    "data/input\\miconic\\domain.pddl",
+                    "data/output\\miconic\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "up <-> up": {
+                "similarity_percentage": 46.0,
+                "component_scores (string ratio)": {
+                    "parameters": 0.312,
+                    "preconditions": 0.531,
+                    "effects": 0.536
+                },
+                "files": [
+                    "data/input\\miconic\\domain.pddl",
+                    "data/output\\miconic\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "rovers": {
@@ -3851,10 +4160,10 @@
         },
         "deanonymized-claude-3-5-sonnet-v3.pddl": {
             "calibrate <-> calibrate": {
-                "similarity_percentage": 37.15,
+                "similarity_percentage": 37.83,
                 "component_scores (string ratio)": {
                     "parameters": 0.412,
-                    "preconditions": 0.355,
+                    "preconditions": 0.375,
                     "effects": 0.348
                 },
                 "files": [
@@ -3935,10 +4244,10 @@
                 ]
             },
             "take_image <-> take_image": {
-                "similarity_percentage": 29.91,
+                "similarity_percentage": 30.46,
                 "component_scores (string ratio)": {
                     "parameters": 0.372,
-                    "preconditions": 0.35,
+                    "preconditions": 0.366,
                     "effects": 0.175
                 },
                 "files": [
@@ -4058,6 +4367,9 @@
             }
         },
         "deanonymized-gemini-2.5-pro-exp-03-25-v3.pddl": {
+            "message": "No actions with matching names found."
+        },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
             "message": "No actions with matching names found."
         },
         "deepseekV3-v3.pddl": {
@@ -4279,6 +4591,116 @@
                     "data/output\\rovers\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "calibrate <-> calibrate": {
+                "similarity_percentage": 54.8,
+                "component_scores (string ratio)": {
+                    "parameters": 0.323,
+                    "preconditions": 0.721,
+                    "effects": 0.6
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "communicate_image_data <-> communicate_image_data": {
+                "similarity_percentage": 43.76,
+                "component_scores (string ratio)": {
+                    "parameters": 0.326,
+                    "preconditions": 0.502,
+                    "effects": 0.484
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "communicate_rock_data <-> communicate_rock_data": {
+                "similarity_percentage": 35.59,
+                "component_scores (string ratio)": {
+                    "parameters": 0.27,
+                    "preconditions": 0.427,
+                    "effects": 0.371
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "communicate_soil_data <-> communicate_soil_data": {
+                "similarity_percentage": 35.59,
+                "component_scores (string ratio)": {
+                    "parameters": 0.27,
+                    "preconditions": 0.427,
+                    "effects": 0.371
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "drop <-> drop": {
+                "similarity_percentage": 21.8,
+                "component_scores (string ratio)": {
+                    "parameters": 0.231,
+                    "preconditions": 0.284,
+                    "effects": 0.139
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "navigate <-> navigate": {
+                "similarity_percentage": 41.8,
+                "component_scores (string ratio)": {
+                    "parameters": 0.261,
+                    "preconditions": 0.415,
+                    "effects": 0.578
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "sample_rock <-> sample_rock": {
+                "similarity_percentage": 55.86,
+                "component_scores (string ratio)": {
+                    "parameters": 0.326,
+                    "preconditions": 0.667,
+                    "effects": 0.683
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "sample_soil <-> sample_soil": {
+                "similarity_percentage": 55.81,
+                "component_scores (string ratio)": {
+                    "parameters": 0.326,
+                    "preconditions": 0.665,
+                    "effects": 0.683
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "take_image <-> take_image": {
+                "similarity_percentage": 60.66,
+                "component_scores (string ratio)": {
+                    "parameters": 0.32,
+                    "preconditions": 0.703,
+                    "effects": 0.797
+                },
+                "files": [
+                    "data/input\\rovers\\domain.pddl",
+                    "data/output\\rovers\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "satellite": {
@@ -4396,9 +4818,9 @@
         },
         "deanonymized-deepseekV3-v3.pddl": {
             "calibrate <-> calibrate": {
-                "similarity_percentage": 40.79,
+                "similarity_percentage": 41.98,
                 "component_scores (string ratio)": {
-                    "parameters": 0.32,
+                    "parameters": 0.356,
                     "preconditions": 0.435,
                     "effects": 0.469
                 },
@@ -4408,9 +4830,9 @@
                 ]
             },
             "switch_on <-> switch_on": {
-                "similarity_percentage": 59.02,
+                "similarity_percentage": 60.6,
                 "component_scores (string ratio)": {
-                    "parameters": 0.286,
+                    "parameters": 0.333,
                     "preconditions": 0.692,
                     "effects": 0.792
                 },
@@ -4420,9 +4842,9 @@
                 ]
             },
             "take_image <-> take_image": {
-                "similarity_percentage": 55.46,
+                "similarity_percentage": 56.4,
                 "component_scores (string ratio)": {
-                    "parameters": 0.338,
+                    "parameters": 0.367,
                     "preconditions": 0.525,
                     "effects": 0.8
                 },
@@ -4432,15 +4854,53 @@
                 ]
             },
             "turn_to <-> turn_to": {
-                "similarity_percentage": 39.71,
+                "similarity_percentage": 38.8,
                 "component_scores (string ratio)": {
-                    "parameters": 0.246,
+                    "parameters": 0.218,
                     "preconditions": 0.391,
                     "effects": 0.554
                 },
                 "files": [
                     "data/input\\satellite\\domain.pddl",
                     "data/output\\satellite\\deanonymized-deepseekV3-v3.pddl"
+                ]
+            }
+        },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "switch_off <-> switch_off": {
+                "similarity_percentage": 35.86,
+                "component_scores (string ratio)": {
+                    "parameters": 0.286,
+                    "preconditions": 0.444,
+                    "effects": 0.346
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "take_image <-> take_image": {
+                "similarity_percentage": 30.9,
+                "component_scores (string ratio)": {
+                    "parameters": 0.333,
+                    "preconditions": 0.333,
+                    "effects": 0.261
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "turn_to <-> turn_to": {
+                "similarity_percentage": 56.47,
+                "component_scores (string ratio)": {
+                    "parameters": 0.435,
+                    "preconditions": 0.545,
+                    "effects": 0.714
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
                 ]
             }
         },
@@ -4567,6 +5027,68 @@
                     "data/output\\satellite\\gemini-2.5-pro-exp-03-25-v3.pddl"
                 ]
             }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "calibrate <-> calibrate": {
+                "similarity_percentage": 46.81,
+                "component_scores (string ratio)": {
+                    "parameters": 0.302,
+                    "preconditions": 0.49,
+                    "effects": 0.612
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "switch_off <-> switch_off": {
+                "similarity_percentage": 46.88,
+                "component_scores (string ratio)": {
+                    "parameters": 0.286,
+                    "preconditions": 0.606,
+                    "effects": 0.514
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "switch_on <-> switch_on": {
+                "similarity_percentage": 41.25,
+                "component_scores (string ratio)": {
+                    "parameters": 0.286,
+                    "preconditions": 0.452,
+                    "effects": 0.5
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "take_image <-> take_image": {
+                "similarity_percentage": 31.76,
+                "component_scores (string ratio)": {
+                    "parameters": 0.333,
+                    "preconditions": 0.418,
+                    "effects": 0.201
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "turn_to <-> turn_to": {
+                "similarity_percentage": 60.21,
+                "component_scores (string ratio)": {
+                    "parameters": 0.435,
+                    "preconditions": 0.59,
+                    "effects": 0.781
+                },
+                "files": [
+                    "data/input\\satellite\\domain.pddl",
+                    "data/output\\satellite\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
         }
     },
     "sokoban": {
@@ -4648,6 +5170,32 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "move <-> move": {
+                "similarity_percentage": 31.43,
+                "component_scores (string ratio)": {
+                    "parameters": 0.575,
+                    "preconditions": 0.228,
+                    "effects": 0.14
+                },
+                "files": [
+                    "data/input\\sokoban\\domain.pddl",
+                    "data/output\\sokoban\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "push <-> push": {
+                "similarity_percentage": 31.76,
+                "component_scores (string ratio)": {
+                    "parameters": 0.524,
+                    "preconditions": 0.248,
+                    "effects": 0.181
+                },
+                "files": [
+                    "data/input\\sokoban\\domain.pddl",
+                    "data/output\\sokoban\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
+        },
         "deepseekV3-v3.pddl": {
             "move <-> move": {
                 "similarity_percentage": 65.72,
@@ -4697,6 +5245,32 @@
                 "files": [
                     "data/input\\sokoban\\domain.pddl",
                     "data/output\\sokoban\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "move <-> move": {
+                "similarity_percentage": 39.48,
+                "component_scores (string ratio)": {
+                    "parameters": 0.719,
+                    "preconditions": 0.28,
+                    "effects": 0.186
+                },
+                "files": [
+                    "data/input\\sokoban\\domain.pddl",
+                    "data/output\\sokoban\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "push <-> push": {
+                "similarity_percentage": 31.24,
+                "component_scores (string ratio)": {
+                    "parameters": 0.455,
+                    "preconditions": 0.274,
+                    "effects": 0.209
+                },
+                "files": [
+                    "data/input\\sokoban\\domain.pddl",
+                    "data/output\\sokoban\\gemini-2.5-pro-preview-03-25-v3.pddl"
                 ]
             }
         }
@@ -4888,6 +5462,20 @@
                 ]
             }
         },
+        "deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "refuel <-> REFUEL": {
+                "similarity_percentage": 33.63,
+                "component_scores (string ratio)": {
+                    "parameters": 0.2,
+                    "preconditions": 0.396,
+                    "effects": 0.413
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\deanonymized-gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            }
+        },
         "deepseekV3-v3.pddl": {
             "board <-> board": {
                 "similarity_percentage": 52.15,
@@ -5009,6 +5597,68 @@
                 "files": [
                     "data/input\\zeno-travel\\domain.pddl",
                     "data/output\\zeno-travel\\gemini-2.5-pro-exp-03-25-v3.pddl"
+                ]
+            }
+        },
+        "gemini-2.5-pro-preview-03-25-v3.pddl": {
+            "board <-> board": {
+                "similarity_percentage": 47.3,
+                "component_scores (string ratio)": {
+                    "parameters": 0.372,
+                    "preconditions": 0.542,
+                    "effects": 0.505
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "debark <-> debark": {
+                "similarity_percentage": 47.3,
+                "component_scores (string ratio)": {
+                    "parameters": 0.372,
+                    "preconditions": 0.542,
+                    "effects": 0.505
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "fly <-> fly": {
+                "similarity_percentage": 45.34,
+                "component_scores (string ratio)": {
+                    "parameters": 0.361,
+                    "preconditions": 0.524,
+                    "effects": 0.475
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "refuel <-> refuel": {
+                "similarity_percentage": 44.89,
+                "component_scores (string ratio)": {
+                    "parameters": 0.349,
+                    "preconditions": 0.513,
+                    "effects": 0.485
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-preview-03-25-v3.pddl"
+                ]
+            },
+            "zoom <-> zoom": {
+                "similarity_percentage": 45.84,
+                "component_scores (string ratio)": {
+                    "parameters": 0.376,
+                    "preconditions": 0.524,
+                    "effects": 0.475
+                },
+                "files": [
+                    "data/input\\zeno-travel\\domain.pddl",
+                    "data/output\\zeno-travel\\gemini-2.5-pro-preview-03-25-v3.pddl"
                 ]
             }
         }

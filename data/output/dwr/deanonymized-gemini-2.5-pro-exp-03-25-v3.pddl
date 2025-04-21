@@ -11,7 +11,7 @@
   )
 
   (:constants
-    pallet - block ;; Represents the table or base for stacks
+    oobbjj16 - block ;; Represents the table or base for stacks
   )
 
   (:predicates
@@ -26,9 +26,9 @@
     (robot-empty ?r - robot)
     (holding-robot ?r - robot ?b - block)
 
-    (on ?b1 - block ?b2 - block) ;; b1 is on b2. b2 can be pallet (table)
-    (clear ?b - block) ;; True if block b has nothing on it (and b is not pallet)
-    (stack-clear ?s - stack) ;; True if stack s is empty (i.e., top is pallet)
+    (on ?b1 - block ?b2 - block) ;; b1 is on b2. b2 can be oobbjj16 (table)
+    (clear ?b - block) ;; True if block b has nothing on it (and b is not oobbjj16)
+    (stack-clear ?s - stack) ;; True if stack s is empty (i.e., top is oobbjj16)
 
     (belongs-to-stack ?b - block ?s - stack) ;; Associates a block with a stack
   )
@@ -82,7 +82,7 @@
   )
 
   ;; Robot unstacks block b1 from block b2 on stack s at location l
-  ;; b2 can be the table (pallet) or another block
+  ;; b2 can be the table (oobbjj16) or another block
   (:action take ;; robot-unstack
     :parameters (?r - robot ?b1 - block ?s - stack ?b2 - block ?l - location)
     :precondition (and
@@ -100,18 +100,18 @@
       (not (clear ?b1))
       (not (belongs-to-stack ?b1 ?s))
       ;; If unstacking from a normal block, that block becomes clear
-      (when (not (= ?b2 pallet))
+      (when (not (= ?b2 oobbjj16))
         (clear ?b2)
       )
       ;; If unstacking from the table, the stack becomes clear
-      (when (= ?b2 pallet)
+      (when (= ?b2 oobbjj16)
         (stack-clear ?s)
       )
     )
   )
 
   ;; Robot stacks block b1 (that it is holding) onto block b2 on stack s at location l
-  ;; b2 can be the table (pallet) or another block
+  ;; b2 can be the table (oobbjj16) or another block
   (:action put ;; robot-stack
     :parameters (?r - robot ?b1 - block ?s - stack ?b2 - block ?l - location)
     :precondition (and
@@ -119,10 +119,10 @@
       (stack-at ?s ?l)
       (holding-robot ?r ?b1)
       ;; EITHER stacking on a clear block b2 belonging to stack s
-      ;; OR stacking on the table (pallet) for an empty stack s
+      ;; OR stacking on the table (oobbjj16) for an empty stack s
       (or
-          (and (not (= ?b2 pallet)) (clear ?b2) (belongs-to-stack ?b2 ?s))
-          (and (= ?b2 pallet) (stack-clear ?s))
+          (and (not (= ?b2 oobbjj16)) (clear ?b2) (belongs-to-stack ?b2 ?s))
+          (and (= ?b2 oobbjj16) (stack-clear ?s))
       )
     )
     :effect (and
@@ -132,11 +132,11 @@
       (clear ?b1)
       (belongs-to-stack ?b1 ?s)
       ;; If stacking on a normal block, that block is no longer clear
-      (when (not (= ?b2 pallet))
+      (when (not (= ?b2 oobbjj16))
         (not (clear ?b2))
       )
       ;; If stacking on the table, the stack is no longer clear
-      (when (= ?b2 pallet)
+      (when (= ?b2 oobbjj16)
         (not (stack-clear ?s))
       )
     )

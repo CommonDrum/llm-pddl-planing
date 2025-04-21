@@ -1,5 +1,5 @@
-(define (problem logistics-04-0)
-(:domain logistics)
+(define (problem problem_name)
+(:domain domain_name)
 (:objects
  object1 - type8
  object2 object3 - type9

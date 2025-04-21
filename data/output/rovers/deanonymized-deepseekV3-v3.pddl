@@ -30,7 +30,7 @@
     (on_board ?a - agent ?o - oobbjj)
     (calibration_target ?a - agent ?l - location)
     (supports ?a - agent ?i - item)
-    (oobbjjive ?l - location)
+    (objective ?l - location)
     (visible_from ?l1 - location ?l2 - location)
     (have_rock_analysis ?o - oobbjj ?l - location)
     (have_soil_analysis ?o - oobbjj ?l - location)

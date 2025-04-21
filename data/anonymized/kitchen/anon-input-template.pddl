@@ -1,5 +1,5 @@
-(define (problem kitchen_generic_hyp-2_full_5)
-(:domain kitchen)
+(define (problem problem_name)
+(:domain domain_name)
 (:type1
 )
 (:init

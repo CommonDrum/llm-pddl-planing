@@ -1,7 +1,7 @@
-(define (domain predicate26)
+(define (domain domain_name)
 (:requirements :strips :typing)
 (:types
-    oobbjj
+    object
 )
 (:predicates
     (predicate1 ?obj1 ?obj2)
@@ -32,87 +32,55 @@
 
 (:action action1
     :parameters (?obj1 ?obj2 ?obj3)
-    :precondition (and
-        (predicate13 ?obj1)
-        (predicate14 ?obj2 ?obj3)
-    )
-    :effect (and
-        (predicate1 ?obj1 ?obj3)
-    )
+    :precondition (and (predicate13 ?obj1))
+    :effect (and (predicate1 ?obj1 ?obj3))
 )
 
 (:action action2
     :parameters (?obj1 ?obj2 ?obj3)
-    :precondition (and
-        (predicate13 ?obj1)
-        (predicate28 ?obj2)
-        (predicate22 ?obj2 ?obj1)
-    )
-    :effect (and
-        (predicate1 ?obj1 ?obj3)
-    )
+    :precondition (and (predicate13 ?obj1) (predicate28 ?obj2))
+    :effect (and (predicate1 ?obj1 ?obj3))
 )
 
 (:action action3
     :parameters (?obj1 ?obj2 ?obj3)
-    :precondition (and
-        (predicate13 ?obj1)
-        (predicate28 ?obj2)
-        (predicate22 ?obj2 ?obj1)
-    )
-    :effect (and
-        (predicate1 ?obj1 ?obj3)
-    )
+    :precondition (and (predicate13 ?obj1) (predicate28 ?obj2))
+    :effect (and (predicate1 ?obj1 ?obj3))
 )
 
 (:action action4
     :parameters (?obj1 ?obj2)
-    :precondition (and
-        (predicate13 ?obj1)
-        (predicate28 ?obj2)
-        (predicate22 ?obj2 ?obj1)
-    )
+    :precondition (and (predicate13 ?obj1) (predicate28 ?obj2))
     :effect (and)
 )
 
 (:action action5
     :parameters (?obj1 ?obj2 ?obj3 ?obj4)
-    :precondition (and
-        (predicate13 ?obj1)
-        (predicate29 ?obj2)
-        (predicate32 ?obj3)
-    )
+    :precondition (and (predicate13 ?obj1) (predicate29 ?obj2) (predicate32 ?obj3))
     :effect (and)
 )
 
 (:action action6
     :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5)
-    :precondition (and
-        (predicate13 ?obj1)
-        (predicate32 ?obj3)
-        (predicate29 ?obj4)
-        (predicate30 ?obj5)
-    )
+    :precondition (and (predicate13 ?obj1) (predicate30 ?obj5))
     :effect (and)
 )
 
 (:action action7
     :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5)
-    :precondition (and
-        (predicate31 ?obj2)
-        (predicate13 ?obj1)
-        (predicate14 ?obj4 ?obj5)
-    )
+    :precondition (and (predicate31 ?obj2) (predicate25 ?obj2))
     :effect (and)
 )
 
 (:action action8
     :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5)
-    :precondition (and
-        (predicate31 ?obj2)
-        (predicate13 ?obj1)
-        (predicate14 ?obj4 ?obj5)
-    )
+    :precondition (and (predicate31 ?obj2) (predicate25 ?obj2))
+    :effect (and)
+)
+
+(:action action9
+    :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5 ?obj6)
+    :precondition (and (predicate31 ?obj2) (predicate25 ?obj2))
     :effect (and)
 )
 )

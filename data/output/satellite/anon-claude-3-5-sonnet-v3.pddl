@@ -1,58 +1,74 @@
-(define (domain predicate9)
-(:requirements :strips :typing)
-(:types
-    oobbjj
-)
-(:predicates
-    (predicate1 ?x ?y)
-    (predicate2 ?x ?y)
-    (predicate3 ?x ?y)
-    (predicate4 ?x)
-    (predicate8 ?x ?y)
-    (predicate9 ?x)
-    (predicate10 ?x)
-    (predicate11 ?x)
-    (predicate12 ?x)
-)
-(:action action1
-    :parameters (?x ?y ?z)
-    :precondition (and
-        (predicate9 ?x)
-        (predicate4 ?x)
+(define (domain satellite)
+    (:requirements :strips :typing)
+    (:types
+        satellite
+        instrument
+        direction
+        mode
+        calibration_target
     )
-    :effect (and)
-)
 
-(:action action2
-    :parameters (?x ?y)
-    :precondition (and
-        (predicate11 ?x)
-        (predicate9 ?y)
-        (predicate4 ?y)
+    (:predicates
+        (predicate1 ?i - instrument ?s - satellite)
+        (predicate2 ?i - instrument ?m - mode)
+        (predicate3 ?s - satellite ?d - direction)
+        (predicate4 ?s - satellite)
+        (predicate8 ?i - instrument ?d - direction)
+        (predicate9 ?s - satellite)
+        (predicate10 ?d - direction)
+        (predicate11 ?i - instrument)
+        (predicate12 ?m - mode)
     )
-    :effect (and
-        (predicate1 ?x ?y)
-    )
-)
 
-(:action action4
-    :parameters (?x ?y ?z)
-    :precondition (and
-        (predicate9 ?x)
-        (predicate11 ?y)
-        (predicate1 ?y ?x)
+    (:action action1
+        :parameters (?s - satellite ?d1 - direction ?d2 - direction)
+        :precondition (and
+            (predicate9 ?s)
+            (predicate3 ?s ?d2)
+            (predicate10 ?d1)
+            (predicate10 ?d2)
+        )
+        :effect (and
+            (not (predicate3 ?s ?d2))
+            (predicate3 ?s ?d1)
+        )
     )
-    :effect (and)
-)
 
-(:action action5
-    :parameters (?x ?y ?z ?w)
-    :precondition (and
-        (predicate9 ?x)
-        (predicate11 ?z)
-        (predicate12 ?w)
-        (predicate1 ?z ?x)
+    (:action action2
+        :parameters (?i - instrument ?s - satellite)
+        :precondition (and
+            (predicate11 ?i)
+            (predicate9 ?s)
+            (predicate1 ?i ?s)
+        )
+        :effect (and
+            (not (predicate1 ?i ?s))
+        )
     )
-    :effect (and)
-)
+
+    (:action action4
+        :parameters (?s - satellite ?i - instrument ?d - direction)
+        :precondition (and
+            (predicate3 ?s ?d)
+            (predicate4 ?s)
+            (predicate11 ?i)
+        )
+        :effect (and
+            (predicate1 ?i ?s)
+        )
+    )
+
+    (:action action5
+        :parameters (?s - satellite ?d - direction ?i - instrument ?m - mode)
+        :precondition (and
+            (predicate3 ?s ?d)
+            (predicate1 ?i ?s)
+            (predicate2 ?i ?m)
+            (predicate12 ?m)
+            (predicate8 ?i ?d)
+        )
+        :effect (and
+            (predicate8 ?i ?d)
+        )
+    )
 )

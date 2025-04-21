@@ -1,4 +1,4 @@
-(define (problem depotprob0) (:domain depots)
+(define (problem problem_name) (:domain domain_name)
 (:objects
   object1 - type4
   object2 - type5

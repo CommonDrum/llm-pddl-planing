@@ -1,6 +1,5 @@
-(define (problem ipc-grid-10-10-10)
-
-(:domain grid)
+(define (problem problem_name)
+(:domain domain_name)
 (:objects
 objectA_0_0
 objectA_0_1

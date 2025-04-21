@@ -1,20 +1,19 @@
-(define (domain sokoban)
+(define (domain domain_name)
 (:requirements :typing)
 (:types
-    type1 type2 type3
+    type2 type3 type1 - object
 )
 (:predicates
-    (predicate1 ?x - type1)
-    (predicate2 ?x - type3 ?y - type1)
-    (predicate3 ?x - type1 ?y - type1 ?z - type2)
-    (predicate4 ?x - type1)
+    (predicate1 ?v0 - type1)
+    (predicate2 ?v0 - type3 ?v1 - type1)
+    (predicate3 ?v0 - type1 ?v1 - type1 ?v2 - type2)
+    (predicate4 ?v0 - type1)
 )
 (:action action1
     :parameters (?from - type1 ?to - type1 ?dir - type2)
     :precondition (and
         (predicate3 ?from ?to ?dir)
         (predicate4 ?from)
-        (predicate4 ?to)
     )
     :effect (and
         (not (predicate4 ?from))
@@ -22,18 +21,16 @@
     )
 )
 (:action action2
-    :parameters (?from - type1 ?mid - type1 ?to - type1 ?dir - type2 ?box - type3)
+    :parameters (?from - type1 ?through - type1 ?to - type1 ?dir - type2 ?box - type3)
     :precondition (and
-        (predicate3 ?from ?mid ?dir)
-        (predicate3 ?mid ?to ?dir)
-        (predicate4 ?from)
+        (predicate3 ?from ?through ?dir)
+        (predicate3 ?through ?to ?dir)
+        (predicate2 ?box ?from)
+        (predicate4 ?through)
         (predicate4 ?to)
-        (predicate2 ?box ?mid)
     )
     :effect (and
-        (not (predicate4 ?from))
-        (predicate4 ?to)
-        (not (predicate2 ?box ?mid))
+        (not (predicate2 ?box ?from))
         (predicate2 ?box ?to)
     )
 )

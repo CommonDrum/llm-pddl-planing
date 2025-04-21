@@ -25,11 +25,12 @@
                     (at ?key ?from)
                     (at-robot ?from)
                   )
+  )
     :effect (and 
               (not (at-robot ?from))
               (at-robot ?to)
               (not (locked ?to))
-    ))
+  )
   (:action move
     :parameters (?from ?to - place)
     :precondition (and 

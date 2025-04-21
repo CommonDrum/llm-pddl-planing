@@ -1,30 +1,29 @@
+```pddl
 (define (domain ferry)
-  (:requirements :strips :typing :negative-preconditions)
-  
+  (:requirements :strips :typing)
+
   (:types
     location car
   )
-  
+
   (:predicates
-    (at ?c - car ?l - location)
-    (at-ferry ?l - location)
-    (on ?c - car)
-    (empty-ferry)
-    (not-eq ?l1 - location ?l2 - location)
+    (at ?c - car ?l - location)          ; Car ?c is at location ?l
+    (at-ferry ?l - location)             ; Ferry is at location ?l
+    (on-ferry ?c - car)                  ; Car ?c is on the ferry
+    (empty-ferry)                        ; Ferry is empty (no cars)
   )
-  
+
   (:action sail
     :parameters (?from - location ?to - location)
     :precondition (and
       (at-ferry ?from)
-      (not-eq ?from ?to)
     )
     :effect (and
       (not (at-ferry ?from))
       (at-ferry ?to)
     )
   )
-  
+
   (:action board
     :parameters (?c - car ?l - location)
     :precondition (and
@@ -34,21 +33,22 @@
     )
     :effect (and
       (not (at ?c ?l))
-      (on ?c)
       (not (empty-ferry))
+      (on-ferry ?c)
     )
   )
-  
+
   (:action debark
     :parameters (?c - car ?l - location)
     :precondition (and
-      (on ?c)
+      (on-ferry ?c)
       (at-ferry ?l)
     )
     :effect (and
-      (not (on ?c))
-      (at ?c ?l)
+      (not (on-ferry ?c))
       (empty-ferry)
+      (at ?c ?l)
     )
   )
 )
+```

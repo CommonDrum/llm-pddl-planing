@@ -1,7 +1,8 @@
-(define (domain kitchen)
+```pddl
+(define (domain domain_name)
   (:requirements :strips :typing :action-costs)
   (:types
-    oobbjj
+    type1
   )
   (:predicates
     (predicate23)
@@ -10,13 +11,14 @@
     (total-cost)
   )
   (:action action1
-    :parameters (?x - oobbjj)
+    :parameters (?o - type1)
     :precondition ()
     :effect ()
   )
   (:action action2
-    :parameters (?x - oobbjj)
+    :parameters (?o - type1)
     :precondition ()
     :effect ()
   )
 )
+```

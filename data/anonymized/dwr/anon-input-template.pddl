@@ -1,5 +1,5 @@
-(define (problem dwrProblem)
-  (:domain dwr)
+(define (problem problem_name)
+  (:domain domain_name)
   (:objects
    object1 - type3
    object2 object3 - type1

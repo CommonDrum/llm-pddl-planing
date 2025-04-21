@@ -1,7 +1,7 @@
-(define (domain grid)
-(:requirements :typing :equality)
+(define (domain domain_name)
+(:requirements :typing)
 (:types
-    type1 type2 type3 - oobbjj
+    type1 type2 type3 - object
 )
 
 (:predicates
@@ -15,28 +15,24 @@
 )
 
 (:action action1
-    :parameters (?from ?to - type1 ?key - type3 ?shape - type2)
+    :parameters (?from - type1 ?to - type1 ?key - type3 ?shape - type2)
     :precondition (and
-        (predicate4-robot ?from)
-        (predicate1 ?from ?to)
         (predicate6 ?to)
         (lock-type2 ?to ?shape)
-        (type3-type2 ?key ?shape)
         (predicate4 ?key ?from)
+        (type3-type2 ?key ?shape)
+        (predicate1 ?from ?to)
     )
     :effect (and
-        (not (predicate6 ?to))
         (predicate8 ?to)
-        (not (predicate4 ?key ?from))
+        (not (predicate6 ?to))
     )
 )
 
 (:action action2
-    :parameters (?from ?to - type1)
+    :parameters (?from - type1 ?to - type1)
     :precondition (and
-        (predicate4-robot ?from)
         (predicate1 ?from ?to)
-        (predicate8 ?to)
     )
     :effect (and
         (predicate4-robot ?to)
@@ -48,7 +44,6 @@
     :parameters (?loc - type1 ?key - type3)
     :precondition (and
         (predicate4-robot ?loc)
-        (not (predicate4 ?key ?loc))
     )
     :effect (and
         (predicate4 ?key ?loc)

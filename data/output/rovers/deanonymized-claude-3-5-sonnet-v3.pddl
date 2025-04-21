@@ -27,7 +27,7 @@
     (camera ?obj)
     (mode ?obj)
     (lander ?obj)
-    (oobbjjive ?obj)
+    (objective ?obj)
 )
 
 (:action navigate
@@ -80,7 +80,7 @@
     :precondition (and
         (available ?obj1)
         (camera ?obj2)
-        (oobbjjive ?obj3)
+        (objective ?obj3)
     )
     :effect (and)
 )
@@ -89,7 +89,7 @@
     :parameters (?obj1 ?obj2 ?obj3 ?obj4 ?obj5)
     :precondition (and
         (available ?obj1)
-        (oobbjjive ?obj3)
+        (objective ?obj3)
         (camera ?obj4)
         (mode ?obj5)
     )
@@ -115,5 +115,4 @@
     )
     :effect (and)
 )
-
 )

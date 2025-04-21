@@ -1,53 +1,46 @@
-(define (domain predicate9)
+```pddl
+(define (domain domain_name)
 (:requirements :strips :typing)
 (:types
-    oobbjjF - oobbjj
-    oobbjjC - oobbjj
-    oobbjjB - oobbjj
-    oobbjjG - oobbjj
-    oobbjjA - oobbjj
-    oobbjjD - oobbjj
-    oobbjjE - oobbjj
-    phenomenon - oobbjj
-    star - oobbjj
-    groundstation - oobbjj
-    planet - oobbjj
+    facility - object
+    celestial - object
+    instrument - object
+    mode - object
+    phenomenon - object
+    groundstation - celestial
+    star - celestial
+    planet - celestial
 )
 (:predicates
-    (predicate9 ?o - oobbjjF)
-    (predicate11 ?o - oobbjjC)
-    (predicate2 ?o1 - oobbjjC ?o2 - oobbjjB)
-    (predicate8 ?o1 - oobbjjC ?o2 - oobbjjG)
-    (predicate1 ?o1 - oobbjjC ?o2 - oobbjjF)
-    (predicate4 ?o - oobbjjF)
-    (predicate3 ?o1 - oobbjjF ?o2 - oobbjjG)
-    (predicate12 ?o - oobbjjB)
-    (predicate10 ?o - oobbjjG)
-    (calibrated ?i - oobbjjC)
-    (pointing ?s - oobbjjF ?d - oobbjj)
-    (have_image ?d - oobbjj ?i - oobbjjC ?m - oobbjj)
-    (supports ?i - oobbjjC ?m - oobbjj)
-    (on_board ?i - oobbjjC ?s - oobbjjF)
-    (power_avail ?s - oobbjjF)
-    (power_on ?i - oobbjjC)
+    (predicate1 ?i - instrument ?f - facility)
+    (predicate2 ?i - instrument ?m - mode)
+    (predicate3 ?f - facility ?c - celestial)
+    (predicate4 ?f - facility)
+    (predicate8 ?i - instrument ?c - celestial)
+    (predicate9 ?f - facility)
+    (predicate10 ?c - celestial)
+    (predicate11 ?i - instrument)
+    (predicate12 ?m - mode)
 )
 (:action action1
-    :parameters (?s - oobbjjF ?d1 - oobbjj ?d2 - oobbjj)
-    :precondition (and (pointing ?s ?d1))
-    :effect (and (not (pointing ?s ?d1)) (pointing ?s ?d2))
+    :parameters (?f - facility ?c1 - celestial ?c2 - celestial)
+    :precondition (and (predicate3 ?f ?c1) (predicate4 ?f))
+    :effect (and (not (predicate3 ?f ?c1)) (predicate3 ?f ?c2))
 )
 (:action action2
-    :parameters (?i - oobbjjC ?s - oobbjjF)
-    :precondition (and (on_board ?i ?s) (power_avail ?s) (not (power_on ?i)))
-    :effect (and (power_on ?i) (not (power_avail ?s)))
+    :parameters (?i - instrument ?f - facility)
+    :precondition (and (predicate1 ?i ?f) (predicate11 ?i))
+    :effect (and (not (predicate1 ?i ?f)))
 )
 (:action action4
-    :parameters (?s - oobbjjF ?i - oobbjjC ?d - oobbjj)
-    :precondition (and (pointing ?s ?d) (on_board ?i ?s) (power_on ?i) (calibrated ?i))
-    :effect (and (have_image ?d ?i ?m) (not (calibrated ?i)))
+    :parameters (?f - facility ?i - instrument ?c - celestial)
+    :precondition (and (predicate3 ?f ?c) (predicate11 ?i) (not (predicate1 ?i ?f)))
+    :effect (and (predicate1 ?i ?f) (predicate8 ?i ?c)))
 )
 (:action action5
-    :parameters (?s - oobbjjF ?d - oobbjj ?i - oobbjjC ?m - oobbjj)
-    :precondition (and (pointing ?s ?d) (on_board ?i ?s) (power_on ?i) (supports ?i ?m))
-    :effect (and (have_image ?d ?i ?m)))
+    :parameters (?f - facility ?c - celestial ?i - instrument ?m - mode)
+    :precondition (and (predicate3 ?f ?c) (predicate1 ?i ?f) (predicate2 ?i ?m) (predicate12 ?m))
+    :effect (and (predicate8 ?i ?c)))
 )
+)
+```

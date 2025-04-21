@@ -1,5 +1,5 @@
-(define (problem driverLogProblem)
-	(:domain driverlog)
+(define (problem problem_name)
+	(:domain domain_name)
 	(:objects
 	object1
 	object2

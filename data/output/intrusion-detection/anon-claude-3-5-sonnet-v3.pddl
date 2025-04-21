@@ -1,76 +1,83 @@
-(define (domain intrusion-detection)
-  (:requirements :typing :equality)
+(define (domain constellation_domain)
+  (:requirements :strips :typing :negative-preconditions)
   
   (:types
-    host - oobbjj
+    constellation - object
   )
 
   (:predicates
-    (compromised ?h - host)
-    (scanned ?h - host)
-    (exploited ?h - host)
-    (privilege-escalated ?h - host)
-    (data-exfiltrated ?h - host)
-    (lateral-movement ?h - host)
-    (persistence-achieved ?h - host)
-    (command-control ?h - host)
+    (ready ?c - constellation)
+    (action1_done ?c - constellation)
+    (action3_done ?c - constellation)
+    (action4_done ?c - constellation)
+    (action5_done ?c - constellation)
+    (action7_done ?c - constellation)
+    (action8_done ?c - constellation)
   )
 
   (:action action1
-    :parameters (?h - host)
-    :precondition (and)
-    :effect (and 
-      (scanned ?h)
+    :parameters (?c - constellation)
+    :precondition (and 
+      (ready ?c)
+      (not (action1_done ?c))
+    )
+    :effect (and
+      (action1_done ?c)
     )
   )
 
   (:action action3
-    :parameters (?h - host)
-    :precondition (and
-      (scanned ?h)
+    :parameters (?c - constellation)
+    :precondition (and 
+      (action1_done ?c)
+      (not (action3_done ?c))
     )
-    :effect (and 
-      (exploited ?h)
+    :effect (and
+      (action3_done ?c)
     )
   )
 
   (:action action4
-    :parameters (?h - host)
-    :precondition (and
-      (exploited ?h)
+    :parameters (?c - constellation)
+    :precondition (and 
+      (action3_done ?c)
+      (not (action4_done ?c))
     )
     :effect (and
-      (privilege-escalated ?h)
+      (action4_done ?c)
     )
   )
 
   (:action action5
-    :parameters (?h - host)
-    :precondition (and
-      (exploited ?h)
+    :parameters (?c - constellation)
+    :precondition (and 
+      (or (action3_done ?c) (action4_done ?c))
+      (not (action5_done ?c))
     )
     :effect (and
-      (data-exfiltrated ?h)
+      (action5_done ?c)
     )
   )
 
   (:action action7
-    :parameters (?h - host)
-    :precondition (and
-      (data-exfiltrated ?h)
+    :parameters (?c - constellation)
+    :precondition (and 
+      (action5_done ?c)
+      (not (action7_done ?c))
     )
     :effect (and
-      (lateral-movement ?h)
+      (action7_done ?c)
     )
   )
 
   (:action action8
-    :parameters (?h - host)
-    :precondition (and
-      (lateral-movement ?h)
+    :parameters (?c - constellation)
+    :precondition (and 
+      (action7_done ?c)
+      (not (action8_done ?c))
     )
     :effect (and
-      (persistence-achieved ?h)
+      (action8_done ?c)
     )
   )
 )

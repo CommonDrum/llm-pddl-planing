@@ -1,4 +1,5 @@
-(define (problem pb15) (:domain predicate26)
+(define (problem problem_name)
+(:domain domain_name)
 (:objects
 	object1 object2 object3 object4 object5 object6 object7 object8 object9 object5store object6store object7store object8store object9store object15 object16 object17 object18 object19 object20 object21 object22 object23 object24 object160 object26 object27 object28 object29 object30 object31 object32 object33 object34 )
 (:init

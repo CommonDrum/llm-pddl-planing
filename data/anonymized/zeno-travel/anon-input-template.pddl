@@ -1,5 +1,5 @@
-(define (problem zenotravelProblem)
-(:domain zenotravel)
+(define (problem problem_name)
+(:domain domain_name)
 (:objects
     object1
     object2

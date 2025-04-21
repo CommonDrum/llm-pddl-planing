@@ -1,86 +1,74 @@
-(define (domain driverlog)
-(:requirements :typing :equality)
-(:types
-    location locatable - oobbjj
-    driver truck obj - locatable
-    path - oobbjj
-)
+(define (domain domain_name)
+  (:requirements :strips :typing)
+  (:types
+    object
+  )
 
-(:predicates
-    (predicate1 ?obj - locatable)
-    (predicate2 ?obj - locatable)
-    (predicate3 ?loc - location)
-    (predicate4 ?obj - locatable)
-    (predicate5 ?obj1 ?obj2 - oobbjj)
-    (predicate8 ?loc1 ?loc2 - location)
-    (predicate9 ?loc1 ?loc2 - location)
-    (predicate10 ?obj - locatable)
-)
+  (:predicates
+    (predicate1 ?obj1)
+    (predicate2 ?obj1)
+    (predicate3 ?obj1)
+    (predicate4 ?obj1)
+    (predicate5 ?obj1 ?obj2)
+    (predicate8 ?obj1 ?obj2)
+    (predicate9 ?obj1 ?obj2)
+    (predicate10 ?obj1)
+  )
 
-(:action action1
-    :parameters (?obj1 ?obj2 ?loc - oobbjj)
+  (:action action1
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (predicate1 ?obj1)
-        (predicate5 ?obj2 ?loc)
+      (predicate1 ?obj1)
+      (predicate3 ?obj3)
     )
-    :effect (and
-        (predicate5 ?obj1 ?loc)
-    )
-)
+    :effect (and)
+  )
 
-(:action action2
-    :parameters (?obj1 ?obj2 ?loc - oobbjj)
+  (:action action2
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (predicate5 ?obj2 ?loc)
+      (predicate3 ?obj3)
     )
-    :effect (and
-        (predicate5 ?obj1 ?loc)
-    )
-)
+    :effect (and)
+  )
 
-(:action action3
-    :parameters (?driver ?vehicle ?loc - oobbjj)
+  (:action action3
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (predicate5 ?vehicle ?loc)
+      (predicate4 ?obj1)
+      (predicate3 ?obj3)
     )
-    :effect (and
-        (predicate5 ?driver ?loc)
-    )
-)
+    :effect (and)
+  )
 
-(:action action4
-    :parameters (?driver ?vehicle ?loc - oobbjj)
+  (:action action4
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (predicate5 ?driver ?loc)
-        (predicate5 ?vehicle ?loc)
+      (predicate3 ?obj3)
     )
-    :effect (and
-        (not (predicate5 ?driver ?loc))
-    )
-)
+    :effect (and)
+  )
 
-(:action action5
-    :parameters (?vehicle ?from ?to ?driver - oobbjj)
+  (:action action5
+    :parameters (?obj1 ?obj2 ?obj3 ?obj4)
     :precondition (and
-        (predicate5 ?vehicle ?from)
-        (predicate5 ?driver ?from)
-        (or (predicate8 ?from ?to) (predicate9 ?from ?to))
+      (predicate3 ?obj2)
+      (predicate3 ?obj3)
     )
-    :effect (and
-        (not (predicate5 ?vehicle ?from))
-        (predicate5 ?vehicle ?to)
-    )
-)
+    :effect (and)
+  )
 
-(:action action6
-    :parameters (?driver ?from ?to - oobbjj)
+  (:action action6
+    :parameters (?obj1 ?obj2 ?obj3)
     :precondition (and
-        (predicate5 ?driver ?from)
-        (or (predicate8 ?from ?to) (predicate9 ?from ?to))
+      (predicate4 ?obj1)
+      (predicate3 ?obj2)
+      (predicate3 ?obj3)
+      (or
+        (predicate8 ?obj2 ?obj3)
+        (predicate9 ?obj2 ?obj3)
+      )
     )
-    :effect (and
-        (not (predicate5 ?driver ?from))
-        (predicate5 ?driver ?to)
-    )
-)
+    :effect (and)
+  )
 )

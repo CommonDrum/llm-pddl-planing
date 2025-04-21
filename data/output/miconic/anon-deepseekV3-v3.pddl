@@ -1,35 +1,36 @@
-(define (domain miconic)
+```pddl
+(define (domain domain_name)
   (:requirements :strips :typing)
   (:types
-    passenger - oobbjj
-    floor - oobbjj
+    p - object
+    f - object
   )
   (:predicates
-    (predicate1 ?p - passenger ?f - floor)
-    (predicate2 ?f - floor)
-    (predicate3 ?p - passenger)
-    (predicate4 ?p - passenger ?f - floor)
-    (predicate5 ?f1 - floor ?f2 - floor)
-    (predicate8 ?f - floor)
+    (predicate1 ?p - p ?f - f)
+    (predicate2 ?f - f)
+    (predicate3 ?p - p)
+    (predicate4 ?p - p ?f - f)
+    (predicate5 ?f1 - f ?f2 - f)
+    (predicate8 ?f - f)
   )
   (:action action1
-    :parameters (?f - floor ?p - passenger)
-    :precondition (and (predicate3 ?p) (predicate2 ?f))
+    :parameters (?f - f ?p - p)
+    :precondition (and (predicate2 ?f) (predicate3 ?p))
     :effect (and (predicate1 ?p ?f))
-  )
   (:action action2
-    :parameters (?f - floor ?p - passenger)
-    :precondition (and (predicate1 ?p ?f) (predicate4 ?p ?f))
-    :effect (and (not (predicate1 ?p ?f)))
+    :parameters (?f - f ?p - p)
+    :precondition (and (predicate1 ?p ?f) (predicate2 ?f) (predicate3 ?p))
+    :effect (and (not (predicate1 ?p ?f)) (predicate4 ?p ?f))
   )
   (:action action3
-    :parameters (?from - floor ?to - floor)
-    :precondition (and (predicate5 ?from ?to))
-    :effect (and (predicate8 ?to) (not (predicate8 ?from))))
+    :parameters (?f1 - f ?f2 - f)
+    :precondition (and (predicate2 ?f1) (predicate2 ?f2) (predicate5 ?f1 ?f2))
+    :effect (and (not (predicate2 ?f1)) (predicate2 ?f2))
   )
   (:action action4
-    :parameters (?from - floor ?to - floor)
-    :precondition (and (predicate5 ?from ?to))
-    :effect (and (predicate8 ?to) (not (predicate8 ?from))))
+    :parameters (?f1 - f ?f2 - f)
+    :precondition (and (predicate2 ?f1) (predicate2 ?f2) (predicate5 ?f1 ?f2))
+    :effect (and (not (predicate2 ?f1)) (predicate2 ?f2))
   )
 )
+```

@@ -1,141 +1,86 @@
-(define (domain predicate26)
-(:requirements :strips :typing :equality)
-(:types
-    oobbjj - oobbjjtype
-    store - oobbjjtype
-    agent - oobbjjtype
-    location - oobbjjtype
-    item - oobbjjtype
-)
-(:predicates
-    (predicate14 ?l1 - location ?l2 - location)
-    (predicate31 ?a - agent)
-    (predicate30 ?i - item)
-    (predicate27 ?l - location)
-    (predicate19 ?l - location)
-    (predicate20 ?l - location)
-    (predicate2 ?a - agent ?l - location)
-    (predicate25 ?a - agent)
-    (predicate26 ?o - oobbjj)
-    (predicate28 ?s - store)
-    (predicate1 ?o - oobbjj ?l - location)
-    (predicate13 ?o - oobbjj)
-    (predicate22 ?s - store ?o - oobbjj)
-    (predicate7 ?s - store)
-    (predicate4 ?o - oobbjj)
-    (predicate6 ?o - oobbjj)
-    (predicate3 ?o - oobbjj ?l1 - location ?l2 - location)
-    (predicate5 ?o - oobbjj)
-    (predicate29 ?a - agent)
-    (predicate24 ?a - agent ?o - oobbjj)
-    (predicate23 ?a - agent ?l - location)
-    (predicate12 ?a - agent ?i - item)
-    (predicate32 ?l - location)
-    (predicate21 ?l1 - location ?l2 - location)
-    (predicate8 ?o - oobbjj ?l - location)
-    (predicate9 ?o - oobbjj ?l - location)
-    (predicate10 ?o - oobbjj ?l - location)
-    (predicate11 ?o - oobbjj ?l - location)
-    (predicate15 ?o - oobbjj ?l - location)
-    (predicate16 ?o - oobbjj ?l - location)
-    (predicate17 ?o - oobbjj ?l - location)
-    (predicate18 ?o - oobbjj ?l - location)
-)
-(:action action1
-    :parameters (?o - oobbjj ?from - location ?to - location)
-    :precondition (and
-        (predicate1 ?o ?from)
-        (predicate14 ?from ?to)
-        (predicate3 ?o ?from ?to)
-    )
-    :effect (and
-        (not (predicate1 ?o ?from))
-        (predicate1 ?o ?to)
-    )
-)
-(:action action2
-    :parameters (?o - oobbjj ?s - store ?l - location)
-    :precondition (and
-        (predicate1 ?o ?l)
-        (predicate22 ?s ?o)
-        (predicate7 ?s)
-    )
-    :effect (and
-        (not (predicate1 ?o ?l))
-    )
-)
-(:action action3
-    :parameters (?o - oobbjj ?s - store ?l - location)
-    :precondition (and
-        (predicate22 ?s ?o)
-        (predicate7 ?s)
-    )
-    :effect (and
-        (predicate1 ?o ?l))
-)
-(:action action4
-    :parameters (?o - oobbjj ?s - store)
-    :precondition (and
-        (predicate22 ?s ?o)
-    )
-    :effect (and
-        (predicate7 ?s))
-)
-(:action action5
-    :parameters (?o - oobbjj ?a - agent ?l - location ?loc - location)
-    :precondition (and
-        (predicate1 ?o ?loc)
-        (predicate24 ?a ?o)
-        (predicate23 ?a ?l)
-        (predicate21 ?l ?loc)
-    )
-    :effect (and
-        (predicate8 ?o ?l))
-)
-(:action action6
-    :parameters (?o - oobbjj ?loc - location ?a - agent ?agent - agent ?i - item)
-    :precondition (and
-        (predicate8 ?o ?loc)
-        (predicate24 ?a ?o)
-        (predicate23 ?a ?agent)
-        (predicate12 ?a ?i)
-    )
-    :effect (and
-        (predicate9 ?o ?agent))
-)
-(:action action7
-    :parameters (?o - oobbjj ?a - agent ?from - location ?to - location ?dest - location)
-    :precondition (and
-        (predicate1 ?o ?from)
-        (predicate2 ?a ?dest)
-        (predicate14 ?from ?to)
-        (predicate3 ?o ?from ?to)
-    )
-    :effect (and
-        (not (predicate1 ?o ?from))
-        (predicate1 ?o ?to))
-)
-(:action action8
-    :parameters (?o - oobbjj ?a - agent ?from - location ?to - location ?dest - location)
-    :precondition (and
-        (predicate1 ?o ?from)
-        (predicate2 ?a ?dest)
-        (predicate14 ?from ?to)
-        (predicate3 ?o ?from ?to)
-    )
-    :effect (and
-        (not (predicate1 ?o ?from))
-        (predicate1 ?o ?to))
-)
-(:action action9
-    :parameters (?o - oobbjj ?a - agent ?agent - agent ?i - item ?from - location ?to - location)
-    :precondition (and
-        (predicate9 ?o ?agent)
-        (predicate24 ?a ?o)
-        (predicate12 ?a ?i)
-        (predicate14 ?from ?to)
-        (predicate3 ?o ?from ?to)
-    )
-    :effect (and
-        (predicate1 ?o ?to))
-)
+```pddl
+(define (domain domain_name)
+  (:requirements :strips :typing)
+  (:types
+    object - physobj
+    store - physobj
+    agent - physobj
+    location - physobj
+  )
+
+  (:predicates
+    (predicate14 ?x - physobj ?y - physobj)
+    (predicate31 ?x - physobj)
+    (predicate30 ?x - physobj)
+    (predicate27 ?x - physobj)
+    (predicate19 ?x - physobj)
+    (predicate20 ?x - physobj)
+    (predicate2 ?x - physobj ?y - physobj)
+    (predicate25 ?x - physobj)
+    (predicate26 ?x - physobj)
+    (predicate28 ?x - physobj)
+    (predicate1 ?x - physobj ?y - physobj)
+    (predicate13 ?x - physobj)
+    (predicate22 ?x - physobj ?y - physobj)
+    (predicate7 ?x - physobj)
+    (predicate4 ?x - physobj)
+    (predicate6 ?x - physobj)
+    (predicate3 ?x - physobj ?y - physobj ?z - physobj)
+    (predicate5 ?x - physobj)
+    (predicate29 ?x - physobj)
+    (predicate24 ?x - physobj ?y - physobj)
+    (predicate23 ?x - physobj ?y - physobj)
+    (predicate12 ?x - physobj ?y - physobj)
+    (predicate32 ?x - physobj)
+    (predicate21 ?x - physobj ?y - physobj)
+    (predicate9 ?x - physobj ?y - physobj ?z - physobj ?w - physobj)
+    (predicate8 ?x - physobj ?y - physobj ?z - physobj ?w - physobj)
+    (predicate10 ?x - physobj ?y - physobj ?z - physobj ?w - physobj)
+    (predicate11 ?x - physobj ?y - physobj ?z - physobj ?w - physobj)
+  )
+
+  (:action action1
+    :parameters (?obj - physobj ?from - physobj ?to - physobj)
+    :precondition (and (predicate14 ?from ?to) (predicate1 ?obj ?from))
+    :effect (and (not (predicate1 ?obj ?from)) (predicate1 ?obj ?to))
+  
+  (:action action2
+    :parameters (?obj - physobj ?store - physobj ?loc - physobj)
+    :precondition (and (predicate22 ?store ?obj) (predicate7 ?store) (predicate1 ?obj ?loc))
+    :effect (and (not (predicate1 ?obj ?loc)) (predicate13 ?obj)))
+  
+  (:action action3
+    :parameters (?obj - physobj ?store - physobj ?loc - physobj)
+    :precondition (and (predicate22 ?store ?obj) (predicate7 ?store) (predicate13 ?obj))
+    :effect (and (not (predicate13 ?obj)) (predicate1 ?obj ?loc))
+  
+  (:action action4
+    :parameters (?obj - physobj ?store - physobj)
+    :precondition (and (predicate22 ?store ?obj) (predicate7 ?store) (predicate1 ?obj ?loc))
+    :effect (and (not (predicate1 ?obj ?loc)) (predicate13 ?obj))
+  
+  (:action action5
+    :parameters (?obj - physobj ?agent - physobj ?target - physobj ?loc - physobj)
+    :precondition (and (predicate24 ?agent ?obj) (predicate21 ?target ?loc) (predicate1 ?obj ?loc))
+    :effect (and (predicate12 ?agent ?x)))
+  
+  (:action action6
+    :parameters (?obj - physobj ?loc - physobj ?agent - physobj ?target - physobj ?x - physobj)
+    :precondition (and (predicate24 ?agent ?obj) (predicate21 ?target ?loc) (predicate1 ?obj ?loc) (predicate12 ?agent ?x))
+    :effect (and (predicate23 ?agent ?target)))
+  
+  (:action action7
+    :parameters (?obj - physobj ?agent - physobj ?from - physobj ?to - physobj ?dest - physobj)
+    :precondition (and (predicate24 ?agent ?obj) (predicate1 ?obj ?from) (predicate14 ?from ?to) (predicate14 ?to ?dest))
+    :effect (and (not (predicate1 ?obj ?from)) (predicate1 ?obj ?to))
+  
+  (:action action8
+    :parameters (?obj - physobj ?agent - physobj ?from - physobj ?to - physobj ?dest - physobj)
+    :precondition (and (predicate24 ?agent ?obj) (predicate1 ?obj ?from) (predicate14 ?from ?to) (predicate14 ?to ?dest))
+    :effect (and (not (predicate1 ?obj ?from)) (predicate1 ?obj ?to)))
+  
+  (:action action9
+    :parameters (?obj - physobj ?agent - physobj ?target - physobj ?x - physobj ?from - physobj ?to - physobj)
+    :precondition (and (predicate24 ?agent ?obj) (predicate23 ?agent ?target) (predicate12 ?agent ?x) (predicate1 ?obj ?from) (predicate14 ?from ?to))
+    :effect (and (not (predicate1 ?obj ?from)) (predicate1 ?obj ?to)))
+```

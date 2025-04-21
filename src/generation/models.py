@@ -51,8 +51,8 @@ MODELS = {
         rate_limiter=rate_limiter),
     # Google models
 
-    "gemini-2.5-pro-exp-03-25": ChatGoogleGenerativeAI(
-        model="gemini-2.5-pro-exp-03-25",
+    "gemini-2.5-pro-preview-03-25": ChatGoogleGenerativeAI(
+        model="gemini-2.5-pro-preview-03-25",
         temperature=0,
         max_tokens=None,
         timeout=None,

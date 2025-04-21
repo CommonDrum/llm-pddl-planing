@@ -1,5 +1,5 @@
-(define (problem pb7)
-(:domain predicate9)
+(define (problem problem_name)
+(:domain domain_name)
 (:objects
         objectF0
         objectC0

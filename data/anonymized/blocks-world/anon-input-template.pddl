@@ -1,6 +1,5 @@
-
-(define (problem blocks_words)
-	(:domain blocks)
+(define (problem problem_name)
+	(:domain domain_name)
 (:objects 
 
 M O T H E R W A - type1
