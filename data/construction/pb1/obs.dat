@@ -1,0 +1,6 @@
+(pick-up-tool worker1 multitool)
+(weld-pieces worker1 multitool piecea pieceb)
+(hammer-nail worker1 multitool surface1)
+(drill-hole worker1 multitool surface1)
+(drop-tool worker1 multitool)
+(place-welded-pieces-surface worker1 piecea pieceb surface1)

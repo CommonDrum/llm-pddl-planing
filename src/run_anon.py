@@ -3,8 +3,8 @@ from anonymization.anonymize import anonymize_file, deanonymize_file
 from os import path
 import os
 
-INPUT_DIR = "data/input"
-ANON_DIR = "data/anonymized"
+INPUT_DIR = "data/input/construction"
+ANON_DIR = "data/anonymized/construction"
 OUTPUT_DIR = "data/output"
 
 
