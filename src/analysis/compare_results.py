@@ -14,13 +14,13 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches # For custom legends
 import seaborn as sns
 
+from dotenv import load_dotenv
+load_dotenv()
 
 # --- Configuration ---
-JSON_FILE_PATH = 'analysis_results.json'
-OUTPUT_DIR = 'plots' # Directory to save plots
+JSON_FILE_PATH = os.getenv("ANALYSIS_JSON_FILE_PATH")
+OUTPUT_DIR = os.getenv("PLOT_OUTPUT_DIR")
 PLOT1_FILENAME = os.path.join(OUTPUT_DIR, 'model_comparison_original.png')
-# PLOT2_FILENAME base name used in the loop
-# PLOT3_FILENAME base name used in the loop for error reports
 
 # --- Color Mapping for Outcomes ---
 OUTCOME_COLORS = {
@@ -49,8 +49,8 @@ def load_json_data(filepath):
 
 def extract_model_info(filename):
     """Extracts model name and version (original/deanonymized) from filename."""
-    is_deanonymized = filename.startswith("deanonymized-")
-    base_filename = filename.replace("deanonymized-", "")
+    is_deanonymized = filename.startswith("deanon-")
+    base_filename = filename.replace("deanon-", "")
 
     # Try to extract model name more robustly
     match = re.match(r"([a-zA-Z0-9._-]+?)-v\d+\.pddl", base_filename)
@@ -345,7 +345,7 @@ def plot_average_performance_and_differences(similarity_df, output_dir):
 
     # Calculate average performance per version
     avg_performance = similarity_df.groupby('version')['average_similarity'].mean().reset_index()
-    
+
     # Calculate average difference between versions per model
     # First pivot the data to get original and deanonymized side by side
     pivot_df = similarity_df.pivot_table(
@@ -353,21 +353,21 @@ def plot_average_performance_and_differences(similarity_df, output_dir):
         columns='version',
         values='average_similarity'
     ).reset_index()
-    
+
     # Calculate the difference per model
     pivot_df['difference'] = pivot_df['deanonymized'] - pivot_df['original']
     avg_difference_per_model = pivot_df.groupby('model')['difference'].mean().reset_index()
 
     # Create the plot
     plt.figure(figsize=(15, 6))
-    
+
     # Plot average performance
     plt.subplot(1, 2, 1)
     sns.barplot(data=avg_performance, x='version', y='average_similarity', palette={'original': 'skyblue', 'deanonymized': 'lightcoral'})
     plt.title('Average Performance by Version')
     plt.ylabel('Average Similarity Percentage (%)')
     plt.ylim(0, 100)
-    
+
     # Plot average difference per model
     plt.subplot(1, 2, 2)
     sns.barplot(data=avg_difference_per_model, x='model', y='difference', palette='viridis')
@@ -376,9 +376,9 @@ def plot_average_performance_and_differences(similarity_df, output_dir):
     plt.xlabel('Model')
     plt.xticks(rotation=45, ha='right')
     plt.axhline(y=0, color='black', linestyle='-', linewidth=0.5)
-    
+
     plt.tight_layout()
-    
+
     # Save the plot
     output_filename = os.path.join(output_dir, 'average_performance_and_differences.png')
     try:
@@ -405,7 +405,7 @@ if __name__ == "__main__":
         if not similarity_df.empty:
             print("\n--- Parsed Similarity Data Overview ---")
             print(similarity_df[['domain', 'model', 'version', 'average_similarity']].head())
-            
+
             # Add the new plot for average performance and differences
             plot_average_performance_and_differences(similarity_df.copy(), OUTPUT_DIR)
         else:

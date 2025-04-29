@@ -4,25 +4,27 @@ import sys
 from pathlib import Path
 from anonymization.mappings_translation import anonymize_file, deanonymize_file
 import logging
+from dotenv import load_dotenv
 
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logging.getLogger().setLevel(logging.INFO)
 logging.getLogger("generation").setLevel(logging.INFO)
 
-PROCESSED_DIR = "data/construction"
-ANON_PROCESSED_DIR = "data/anonymized/construction"
-OUTPUT_DIR = "data/output/construction"
+load_dotenv()
+PROCESSED_DIR = os.getenv("PROCESSED_DIR")
+ANON_DIR = os.getenv("ANON_DIR")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR")
 
-TEMPLATE_FILE_NAME = "template.pddl"
-ACTION_TRACE_FILE_NAME = "obs.dat"
-DOMAIN_FILE_NAME = "domain.pddl"
+
+TEMPLATE_FILE_NAME = os.getenv("TEMPLATE_FILE_NAME")
+ACTION_TRACE_FILE_NAME = os.getenv("ACTION_TRACE_FILE_NAME")
+DOMAIN_FILE_NAME = os.getenv("DOMAIN_FILE_NAME")
 
 generator = DomainGenerator()
 
-generator.change_model("claude-3-5-sonnet")
-#generator.change_model("gemini-2.5-pro-preview-03-25")
-generator.change_prompt("v3")
+generator.change_model(os.getenv("MODEL"))
+generator.change_prompt(os.getenv("PROMPT"))
 
 prompt = generator.get_prompt_name()
 model = generator.get_model_name()
@@ -49,9 +51,9 @@ def generate_domains():
 def generate_anonymized_domains():
     for problem_name in problems_dataset:
         try:
-            with open(os.path.join(ANON_PROCESSED_DIR, problem_name, "anon-obs.dat"), "r") as f:
+            with open(os.path.join(ANON_DIR, problem_name, "anon-obs.dat"), "r") as f:
                 obs = f.read()
-            with open(os.path.join(ANON_PROCESSED_DIR, problem_name, "anon-template.pddl"), "r") as f:
+            with open(os.path.join(ANON_DIR, problem_name, "anon-template.pddl"), "r") as f:
                 template = f.read()
 
             output = generator.generate(obs, template)
@@ -66,16 +68,7 @@ def generate_anonymized_domains():
 
 
 if __name__ == "__main__":
-    generators = [
-        "claude-3-5-sonnet",
-        "gemini-2.5-pro-preview-03-25",
-        "deepseekV3",
-    ]
-    for generatorr in generators:
-        generator.change_model(generatorr)
-        generator.change_prompt("v3")
-        model = generator.get_model_name()
-        prompt = generator.get_prompt_name()
+
 
         logging.info(f"Generating domains for {model} with prompt {prompt}.")
         generate_domains()

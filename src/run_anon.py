@@ -4,17 +4,20 @@ from os import path
 import os
 import json
 import logging
+from dotenv import load_dotenv
 
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-INPUT_DIR = "data/construction"
-ANON_DIR = "data/anonymized/construction"
-OUTPUT_DIR = "data/output/construction"
+load_dotenv()
 
-TEMPLATE_FILE_NAME = "template.pddl"
-ACTION_TRACE_FILE_NAME = "obs.dat"
-DOMIAN_FILE_NAME = "domain.pddl"
+INPUT_DIR = os.getenv("INPUT_DIR")
+ANON_DIR = os.getenv("ANON_DIR")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR")
+
+TEMPLATE_FILE_NAME =    os.getenv("TEMPLATE_FILE_NAME")
+ACTION_TRACE_FILE_NAME = os.getenv("ACTION_TRACE_FILE_NAME")
+DOMIAN_FILE_NAME =  os.getenv("DOMAIN_FILE_NAME")
 
 '''
     This script can be used to:

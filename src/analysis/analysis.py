@@ -6,12 +6,15 @@ from pathlib import Path
 from compare_domains import compare_pddl_domains
 from nolib_parsing import compare_pddl_domains_simple
 
+from dotenv import load_dotenv
+load_dotenv()
+
 # Set up logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-INPUT_DIR = "data/construction"
-ANON_PROCESSED_DIR = "data/anonymized/construction"
-OUTPUT_DIR = "data/output/construction"
+INPUT_DIR = os.getenv("INPUT_DIR")
+ANON_PROCESSED_DIR = os.getenv("ANON_DIR")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR")
 
 all_results = {}
 
@@ -51,7 +54,7 @@ for problem in problems_dataset:
             secondary_domain = os.path.join(problem_output_dir, generated_domain)
 
             try:
-                comparison_results = compare_pddl_domains_simple(domain, secondary_domain)
+                comparison_results = compare_pddl_domains(domain, secondary_domain)
                 logging.info(f"Comparison results for {problem}/{generated_domain}: {comparison_results}")
 
                 if problem not in all_results:

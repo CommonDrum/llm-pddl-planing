@@ -10,4 +10,5 @@ pandas
 langchain-google-genai
 matplotlib
 seaborn
-
+dotenv
+python-dotenv
