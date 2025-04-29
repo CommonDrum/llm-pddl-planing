@@ -91,18 +91,20 @@ def replace_all(content, mapping, direction="anon"):
 def deanonymize():
     for directory in os.listdir(OUTPUT_DIR):
         for file in os.listdir(os.path.join(OUTPUT_DIR, directory)):
-       # if file is inculdes anon in the name
             if "anon" in file:
                 input_file = os.path.join(OUTPUT_DIR, directory, file)
                 mapping_file_path = os.path.join(INPUT_DIR, directory, "mapping.json")
-                output_file = os.path.join(OUTPUT_DIR, directory, file.replace("anon-", ""))
-
-                logging.info(f"Deanonymizing {input_file}...")
-                deanonymize_file(input_file, mapping_file_path, output_file)
-
+                output_file = os.path.join(OUTPUT_DIR, directory, file.replace("anon-", "deanon-"))
+                with open(mapping_file_path, 'r') as f:
+                    mapping = json.load(f)
+                with open(input_file, 'r') as f:
+                    content = f.read()
+                deanonymized_content = replace_all(content, mapping, direction="deanon")
+                with open(output_file, 'w') as f:
+                    f.write(deanonymized_content)
                 logging.info(f"Deanonymized file saved to {output_file}")
 
 if __name__ == "__main__":
     #generate_mappings()
-    anonymize()
-    #deanonymize()
+    #anonymize()
+    deanonymize()
