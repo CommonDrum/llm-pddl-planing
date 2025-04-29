@@ -1,4 +1,3 @@
-```pddl
 (define (domain construction-site)
   (:requirements :strips :typing)
   (:types
@@ -48,4 +47,3 @@
     :parameters (?o1 - object ?o2 - hole1c ?o3 - hole1d ?o4 - object)
     :precondition (and (hole1 ?o2) (hole1 ?o3) (hole2 ?o4))
     :effect (and (welded ?o1 ?o2 ?o3 ?o4) (mounted ?o2 ?o3 ?o4)))
-```

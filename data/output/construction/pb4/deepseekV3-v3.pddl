@@ -1,4 +1,3 @@
-```pddl
 (define (domain construction-site)
   (:requirements :strips :typing)
   (:types
@@ -52,4 +51,3 @@
     :effect (and (mounted ?p1 ?p2 ?s) (not (welded ?p1 ?p2)))
   )
 )
-```

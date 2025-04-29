@@ -1,4 +1,3 @@
-```pddl
 (define (domain construction-site)
   (:requirements :strips :typing)
   (:types
@@ -52,4 +51,3 @@
     :effect (and (predicate5 ?p1 ?p2 ?o3) (predicate3 ?o) (not (predicate1 ?o3)))
   )
 )
-```

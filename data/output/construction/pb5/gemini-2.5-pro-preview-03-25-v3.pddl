@@ -1,4 +1,3 @@
-```pddl
 (define (domain construction-site)
   (:requirements :strips :typing :equality)
 
@@ -112,4 +111,3 @@
     )
   )
 )
-```

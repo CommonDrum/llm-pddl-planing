@@ -2,6 +2,9 @@ import os
 import sys
 
 
+target_string = "```"  # The string to search for in the files
+
+
 def remove_lines_with_backticks(start_directory="data/output"):
     """
 

@@ -1,4 +1,3 @@
-```pddl
 (define (domain construction-site)
   (:requirements :strips :typing)
   (:types
@@ -48,4 +47,3 @@
     :parameters (?o1 - object ?o2 - predicate11c ?o3 - predicate11d ?o4 - object)
     :precondition (and (predicate11 ?o2) (predicate11 ?o3) (predicate12 ?o4))
     :effect (and (predicate3 ?o1 ?o2 ?o3 ?o4) (predicate5 ?o2 ?o3 ?o4)))
-```

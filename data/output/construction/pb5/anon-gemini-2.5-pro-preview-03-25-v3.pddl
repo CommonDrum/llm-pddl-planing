@@ -1,4 +1,3 @@
-```pddl
 (define (domain construction-site-inferred)
   (:requirements :typing :equality)
 
@@ -147,4 +146,3 @@
     )
   )
 )
-```

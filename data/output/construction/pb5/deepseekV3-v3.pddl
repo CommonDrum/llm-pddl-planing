@@ -1,4 +1,3 @@
-```pddl
 (define (domain construction-site)
   (:requirements :strips :typing)
   (:types
@@ -45,4 +44,3 @@
     :precondition (and (worker ?w) (welded ?p1 ?p2) (surface ?s) (hands-free ?w) (or (hole-drilled ?s) (nailed ?s)))
     :effect (and (mounted ?p1 ?p2 ?s) (hands-free ?w)))
 )
-```
