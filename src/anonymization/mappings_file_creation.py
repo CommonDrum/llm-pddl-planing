@@ -19,11 +19,11 @@ def generate_mapping(domain_file_path, template_file_path, mapping_file_path):
     template_mapping = parse_pddl_domain(template_file_path)
 
     combined_mapping = {
+        "objects": {**domain_mapping["objects"], **template_mapping["objects"]},
         "types": {**domain_mapping["types"], **template_mapping["types"]},
         "predicates": {**domain_mapping["predicates"], **template_mapping["predicates"]},
         "actions": {**domain_mapping["actions"], **template_mapping["actions"]},
-        "variables": {**domain_mapping["variables"], **template_mapping["variables"]},
-        "objects": {**domain_mapping["objects"], **template_mapping["objects"]}
+        "variables": {**domain_mapping["variables"], **template_mapping["variables"]}
     }
 
     with open(mapping_file_path, 'w') as f:

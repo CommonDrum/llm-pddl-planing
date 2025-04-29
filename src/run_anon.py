@@ -73,16 +73,18 @@ def anonymize():
         with open(os.path.join(anon_dir, "anon-" + ACTION_TRACE_FILE_NAME), 'w') as f:
             f.write(anon_action_trace)
 
-        return anon_template, anon_action_trace
-
-
 def replace_all(content, mapping, direction="anon"):
-    for key, value in mapping.items():
-        for sub_key, sub_value in value.items():
-            if direction == "anon":
-                content = content.replace(sub_key, sub_value)
-            else:
-                content = content.replace(sub_value, sub_key)
+    # Process in the correct order - objects first, then other elements
+    # The order is important as objects can be part of predicates and actions
+    categories = ["objects", "variables", "types", "predicates", "actions"]
+
+    for category in categories:
+        if category in mapping:
+            for sub_key, sub_value in mapping[category].items():
+                if direction == "anon":
+                    content = content.replace(sub_key, sub_value)
+                else:
+                    content = content.replace(sub_value, sub_key)
 
     return content
 
