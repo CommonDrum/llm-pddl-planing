@@ -1,42 +1,106 @@
-from generation import *
-from anonymization.anonymize import anonymize_file, deanonymize_file
+from anonymization.mappings_translation import anonymize_file, deanonymize_file
+from anonymization.mappings_file_creation import generate_mapping
 from os import path
 import os
+import json
+import logging
 
-INPUT_DIR = "data/input/construction"
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+
+INPUT_DIR = "data/construction"
 ANON_DIR = "data/anonymized/construction"
-OUTPUT_DIR = "data/output"
+OUTPUT_DIR = "data/output/construction"
+
+TEMPLATE_FILE_NAME = "template.pddl"
+ACTION_TRACE_FILE_NAME = "obs.dat"
+DOMIAN_FILE_NAME = "domain.pddl"
+
+'''
+    This script can be used to:
+    1. Generate mappings for PDDL files and anonymize them.
+    2. Anonymize PDDL files using the generated mappings.
+    3. Deanonymize PDDL files using the generated mappings.
+
+'''
+
+def generate_mappings():
+    for directory in os.listdir(INPUT_DIR):
+        input_dir = os.path.join(INPUT_DIR, directory)
+
+        mapping_file_path = os.path.join(input_dir, "mapping.json")
+        template_file_path = os.path.join(input_dir, TEMPLATE_FILE_NAME)
+        domain_file_path = os.path.join(input_dir, DOMIAN_FILE_NAME)
+
+        logging.info(f"Generating mapping for {directory}...")
+        logging.info(f"Domain file: {domain_file_path}")
+        logging.info(f"Template file: {template_file_path}")
+        logging.info(f"Mapping file: {mapping_file_path}")
 
 
-def deanonymize_domains():
-    for problem_name in os.listdir(OUTPUT_DIR):
-        try:
-            problem_dir = path.join(OUTPUT_DIR, problem_name)
-            for filename in os.listdir(problem_dir):
-                if 'anon' in filename:
-                    mapping_file = path.join(INPUT_DIR, problem_name, "mapping-" + problem_name + ".json")
-                    input_file = path.join(problem_dir, filename)
-                    output_file = path.join(problem_dir, filename.replace('anon-', 'deanonymized-'))
-                    deanonymize_file(input_file, mapping_file, output_file)
-                    print(f"Deanonymized {filename} in {problem_name}")
+        mapping = generate_mapping(template_file_path, domain_file_path, mapping_file_path)
 
-        except Exception as e:
-            print(f"Error deanonymizing {problem_name}: {e}")
+def anonymize():
 
-def anonymize_input():
-    for problem_name in os.listdir(INPUT_DIR):
+    for directory in os.listdir(INPUT_DIR):
+        input_dir = os.path.join(INPUT_DIR, directory)
+        anon_dir = os.path.join(ANON_DIR, directory)
+        output_dir = os.path.join(OUTPUT_DIR, directory)
 
-        try:
-            mapping_file = path.join(INPUT_DIR, problem_name, "mapping-" + problem_name + ".json")
-            anonymize_file(path.join(INPUT_DIR, problem_name, "input-template.pddl"), mapping_file, path.join(ANON_DIR, problem_name, "anon-input-template.pddl"))
-            anonymize_file(path.join(INPUT_DIR, problem_name, "input-obs.dat"), mapping_file, path.join(ANON_DIR, problem_name, "anon-input-obs.dat"))
-            print(f"Anonymized {problem_name}")
+        if not os.path.exists(anon_dir):
+            os.makedirs(anon_dir)
 
-        except Exception as e:
-            print(f"Error anonymizing {problem_name}: {e}")
+        if not os.path.exists(output_dir):
+            os.makedirs(output_dir)
 
+        mapping_file_path = os.path.join(input_dir, "mapping.json")
+        template_file_path = os.path.join(input_dir, TEMPLATE_FILE_NAME)
+        action_trace_file_path = os.path.join(input_dir, ACTION_TRACE_FILE_NAME)
+
+
+        with open(mapping_file_path, 'r') as f:
+            mapping = json.load(f)
+        with open(template_file_path, 'r') as f:
+            template = f.read()
+        with open(action_trace_file_path, 'r') as f:
+            action_trace = f.read()
+
+        anon_template = replace_all(template, mapping)
+        anon_action_trace = replace_all(action_trace, mapping)
+
+        with open(os.path.join(anon_dir, "anon-" + TEMPLATE_FILE_NAME), 'w') as f:
+            f.write(anon_template)
+        with open(os.path.join(anon_dir, "anon-" + ACTION_TRACE_FILE_NAME), 'w') as f:
+            f.write(anon_action_trace)
+
+        return anon_template, anon_action_trace
+
+
+def replace_all(content, mapping, direction="anon"):
+    for key, value in mapping.items():
+        for sub_key, sub_value in value.items():
+            if direction == "anon":
+                content = content.replace(sub_key, sub_value)
+            else:
+                content = content.replace(sub_value, sub_key)
+
+    return content
+
+def deanonymize():
+    for directory in os.listdir(OUTPUT_DIR):
+        for file in os.listdir(os.path.join(OUTPUT_DIR, directory)):
+       # if file is inculdes anon in the name
+            if "anon" in file:
+                input_file = os.path.join(OUTPUT_DIR, directory, file)
+                mapping_file_path = os.path.join(INPUT_DIR, directory, "mapping.json")
+                output_file = os.path.join(OUTPUT_DIR, directory, file.replace("anon-", ""))
+
+                logging.info(f"Deanonymizing {input_file}...")
+                deanonymize_file(input_file, mapping_file_path, output_file)
+
+                logging.info(f"Deanonymized file saved to {output_file}")
 
 if __name__ == "__main__":
-    #anonymize_input()
-    deanonymize_domains()
-
+    #generate_mappings()
+    anonymize()
+    #deanonymize()

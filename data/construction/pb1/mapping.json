@@ -1,0 +1,41 @@
+{
+    "types": {},
+    "predicates": {
+        "available": "predicate14",
+        "can-use-tool": "predicate4",
+        "drill": "predicate10",
+        "hammer": "predicate9",
+        "hands-free": "predicate13",
+        "hole": "predicate1",
+        "mounted": "predicate5",
+        "nail-in": "predicate2",
+        "piece": "predicate11",
+        "surface": "predicate12",
+        "tool": "predicate7",
+        "welded": "predicate3",
+        "welder": "predicate8",
+        "worker": "predicate6"
+    },
+    "actions": {
+        "drill-hole": "action3",
+        "drop-tool": "action2",
+        "hammer-nail": "action4",
+        "pick-up-tool": "action1",
+        "place-welded-pieces-surface": "action6",
+        "weld-pieces": "action5"
+    },
+    "variables": {
+        "?piece1": "var4",
+        "?piece2": "var5",
+        "?surface": "var3",
+        "?tool": "var2",
+        "?worker": "var1"
+    },
+    "objects": {
+        "multitool": "object2",
+        "pieceA": "object4",
+        "pieceB": "object5",
+        "surface1": "object3",
+        "worker1": "object1"
+    }
+}

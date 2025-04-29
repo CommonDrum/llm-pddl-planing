@@ -1,6 +1,5 @@
 {
-  "types": {
-  },
+  "types": {},
   "objects": {
     "driver1": "object1",
     "driver2": "object2",
@@ -19,7 +18,7 @@
     "TRUCK": "predicate2",
     "LOCATION": "predicate3",
     "DRIVER": "predicate4",
-    "at": "predicate5",
+    "at": "predicate6",
     "in": "predicate6",
     "driving": "predicate7",
     "link": "predicate8",

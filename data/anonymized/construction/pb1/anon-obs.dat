@@ -1,0 +1,6 @@
+(pick-up-predicate7 predicate61 multipredicate7)
+(weld-predicate11s predicate61 multipredicate7 predicate11a predicate11b)
+(predicate9-nail predicate61 multipredicate7 predicate121)
+(predicate10-predicate1 predicate61 multipredicate7 predicate121)
+(drop-predicate7 predicate61 multipredicate7)
+(place-predicate3-predicate11s-predicate12 predicate61 predicate11a predicate11b predicate121)

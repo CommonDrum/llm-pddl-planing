@@ -2,7 +2,7 @@ from generation import *
 import os
 import sys
 from pathlib import Path
-from anonymization.anonymize import anonymize_file, deanonymize_file
+from anonymization.mappings_translation import anonymize_file, deanonymize_file
 
 PROCESSED_DIR = "data/input"
 ANON_PROCESSED_DIR = "data/anonymized"
