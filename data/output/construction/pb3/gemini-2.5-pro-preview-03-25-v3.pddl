@@ -3,103 +3,111 @@
   (:requirements :strips :typing)
 
   (:types
-    agent tool part base - object
+    worker tool surface piece - object
+    drill welder hammer - tool ;; Subtypes of tool
   )
 
   (:predicates
-    (agent_free ?a - agent)
-    (holding ?a - agent ?t - tool)
-    (agent_at ?a - agent ?t - tool) ; Assuming agent needs to be at tool's location to pick/drop
-    (tool_available ?t - tool)
-    (part_available ?p - part)
-    (tool_has_type10_prop ?t - tool)
-    (tool_has_type8_prop ?t - tool)
-    (tool_has_type9_prop ?t - tool)
-    (base_prepared1 ?b - base)
-    (base_prepared2 ?b - base)
-    (parts_welded ?p1 - part ?p2 - part)
-    (assembled ?p1 - part ?p2 - part ?b - base)
+    ;; Worker state
+    (hands-free ?w - worker)
+    (holding ?w - worker ?t - tool)
+    (can-use-tool ?w - worker ?t - tool)
+
+    ;; Tool state
+    (available ?t - tool)
+
+    ;; Piece state
+    (piece-free ?p - piece)
+    (welded ?p1 - piece ?p2 - piece)
+
+    ;; Surface state
+    (hole-drilled ?s - surface)
+    (nail-hammered ?s - surface)
+    (surface-free ?s - surface)
+
+    ;; Final assembly state (Goal)
+    (mounted ?p1 - piece ?p2 - piece ?s - surface)
   )
 
+  ;; Actions
+
   (:action pick-up-tool
-    :parameters (?a - agent ?t - tool)
+    :parameters (?w - worker ?t - tool)
     :precondition (and
-      (agent_at ?a ?t)
-      (agent_free ?a)
-      (tool_available ?t)
+      (hands-free ?w)
+      (available ?t)
+      (can-use-tool ?w ?t)
     )
     :effect (and
-      (holding ?a ?t)
-      (not (agent_free ?a))
-      (not (tool_available ?t))
+      (not (hands-free ?w))
+      (not (available ?t))
+      (holding ?w ?t)
     )
   )
 
   (:action drop-tool
-    :parameters (?a - agent ?t - tool)
+    :parameters (?w - worker ?t - tool)
     :precondition (and
-      (agent_at ?a ?t)
-      (holding ?a ?t)
+      (holding ?w ?t)
     )
     :effect (and
-      (agent_free ?a)
-      (tool_available ?t)
-      (not (holding ?a ?t))
+      (hands-free ?w)
+      (available ?t)
+      (not (holding ?w ?t))
     )
   )
 
-  (:action apply-type10
-    :parameters (?a - agent ?t - tool ?b - base)
+  (:action drill-hole
+    :parameters (?w - worker ?t - drill ?s - surface)
     :precondition (and
-      (holding ?a ?t)
-      (tool_has_type10_prop ?t)
+      (holding ?w ?t)
+      (not (hole-drilled ?s))
     )
     :effect (and
-      (base_prepared1 ?b)
+      (hole-drilled ?s)
     )
   )
 
-  (:action apply-type9
-    :parameters (?a - agent ?t - tool ?b - base)
+  (:action hammer-nail
+    :parameters (?w - worker ?t - hammer ?s - surface)
     :precondition (and
-      (holding ?a ?t)
-      (tool_has_type9_prop ?t)
+      (holding ?w ?t)
+      (hole-drilled ?s)
+      (not (nail-hammered ?s))
     )
     :effect (and
-      (base_prepared2 ?b)
+      (nail-hammered ?s)
     )
   )
 
-  (:action weld-parts
-    :parameters (?a - agent ?t - tool ?p1 - part ?p2 - part)
+  (:action weld-pieces
+    :parameters (?w - worker ?t - welder ?p1 - piece ?p2 - piece)
     :precondition (and
-      (holding ?a ?t)
-      (tool_has_type8_prop ?t)
-      (part_available ?p1)
-      (part_available ?p2)
-      (not (= ?p1 ?p2)) ; Ensure parts are different
+      (holding ?w ?t)
+      (piece-free ?p1)
+      (piece-free ?p2)
+      ;; Implicit assumption: ?p1 and ?p2 are different pieces.
     )
     :effect (and
-      (parts_welded ?p1 ?p2)
-      (not (part_available ?p1))
-      (not (part_available ?p2))
+      (welded ?p1 ?p2)
+      (not (piece-free ?p1))
+      (not (piece-free ?p2))
     )
   )
 
-  (:action place-welded-assembly
-    :parameters (?a - agent ?p1 - part ?p2 - part ?b - base)
+  (:action place-welded-pieces-surface
+    :parameters (?w - worker ?p1 - piece ?p2 - piece ?s - surface)
     :precondition (and
-      (agent_free ?a)
-      (parts_welded ?p1 ?p2)
-      (base_prepared1 ?b)
-      (base_prepared2 ?b)
+      (hands-free ?w) ;; Worker needs hands free to place the assembly
+      (welded ?p1 ?p2)
+      (hole-drilled ?s)
+      (nail-hammered ?s)
+      (surface-free ?s)
     )
     :effect (and
-      (assembled ?p1 ?p2 ?b)
-      (not (parts_welded ?p1 ?p2))
-      ; Optionally consume preparations, assuming they are single-use per base
-      (not (base_prepared1 ?b))
-      (not (base_prepared2 ?b))
+      (mounted ?p1 ?p2 ?s)
+      (not (surface-free ?s))
+      (not (welded ?p1 ?p2)) ;; The welded assembly is now mounted, no longer just 'welded'
     )
   )
 )

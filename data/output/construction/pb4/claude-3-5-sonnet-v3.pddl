@@ -1,87 +1,84 @@
 (define (domain construction-site)
   (:requirements :strips :typing)
-
+  
   (:types
-    object
+    worker
+    tool
+    piece
+    surface
   )
 
   (:predicates
-    (hole ?obj1 ?obj2 ?obj3)
-    (nail-in ?obj1 ?obj2)
-    (welded ?obj1 ?obj2 ?obj3)
-    (can-use-tool ?obj1 ?obj2)
-    (mounted ?obj1 ?obj2 ?obj3)
-    (worker ?obj)
-    (tool ?obj)
-    (welder ?obj)
-    (hammer ?obj)
-    (drill ?obj)
-    (piece ?obj)
-    (surface ?obj)
-    (hands-free ?obj)
-    (available ?obj)
+    (hands-free ?w - worker)
+    (available ?t - tool)
+    (can-use-tool ?w - worker ?t - tool)
+    (holding-tool ?w - worker ?t - tool)
+    (drill ?t - tool)
+    (welder ?t - tool)
+    (hammer ?t - tool)
+    (hole-drilled ?s - surface)
+    (nail-hammered ?s - surface)
+    (welded ?p1 ?p2 - piece)
+    (mounted ?p1 ?p2 - piece ?s - surface)
   )
 
   (:action pick-up-tool
-    :parameters (?agent ?obj)
+    :parameters (?w - worker ?t - tool)
     :precondition (and
-      (worker ?agent)
-      (tool ?obj)
-      (can-use-tool ?agent ?obj)
-      (available ?obj)
+      (hands-free ?w)
+      (available ?t)
+      (can-use-tool ?w ?t)
     )
     :effect (and
-      (not (tool ?obj))
-      (nail-in ?agent ?obj)
+      (not (hands-free ?w))
+      (not (available ?t))
+      (holding-tool ?w ?t)
     )
   )
 
   (:action drill-hole
-    :parameters (?agent ?obj1 ?obj2)
+    :parameters (?w - worker ?t - tool ?s - surface)
     :precondition (and
-      (nail-in ?agent ?obj1)
-      (drill ?obj1)
-      (surface ?obj2)
+      (holding-tool ?w ?t)
+      (drill ?t)
     )
     :effect (and
-      (hole ?agent ?obj1 ?obj2)
+      (hole-drilled ?s)
     )
   )
 
   (:action hammer-nail
-    :parameters (?agent ?obj1 ?obj2)
+    :parameters (?w - worker ?t - tool ?s - surface)
     :precondition (and
-      (nail-in ?agent ?obj1)
-      (hammer ?obj1)
-      (surface ?obj2)
+      (holding-tool ?w ?t)
+      (hammer ?t)
+      (hole-drilled ?s)
     )
     :effect (and
-      (welded ?agent ?obj1 ?obj2)
+      (nail-hammered ?s)
     )
   )
 
-  (:action weld-predicate11s
-    :parameters (?agent ?obj ?pred11a ?pred11b)
+  (:action weld-pieces
+    :parameters (?w - worker ?t - tool ?p1 ?p2 - piece)
     :precondition (and
-      (nail-in ?agent ?obj)
-      (welder ?obj)
-      (piece ?pred11a)
-      (piece ?pred11b)
+      (holding-tool ?w ?t)
+      (welder ?t)
     )
     :effect (and
-      (welded ?agent ?pred11a ?pred11b)
+      (welded ?p1 ?p2)
     )
   )
 
-  (:action place-welded-predicate11s-surface
-    :parameters (?agent ?pred11a ?pred11b ?obj)
+  (:action place-welded-pieces-surface
+    :parameters (?w - worker ?p1 ?p2 - piece ?s - surface)
     :precondition (and
-      (worker ?agent)
-      (welded ?agent ?pred11a ?pred11b)
-      (surface ?obj)
+      (hands-free ?w)
+      (welded ?p1 ?p2)
+      (nail-hammered ?s)
     )
     :effect (and
-      (mounted ?pred11a ?pred11b ?obj)
+      (mounted ?p1 ?p2 ?s)
     )
   )
 )

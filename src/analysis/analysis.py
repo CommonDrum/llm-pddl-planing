@@ -9,9 +9,9 @@ from nolib_parsing import compare_pddl_domains_simple
 # Set up logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-INPUT_DIR = "data/input"
-ANON_PROCESSED_DIR = "data/anonymized"
-OUTPUT_DIR = "data/output"
+INPUT_DIR = "data/construction"
+ANON_PROCESSED_DIR = "data/anonymized/construction"
+OUTPUT_DIR = "data/output/construction"
 
 all_results = {}
 
@@ -43,7 +43,7 @@ for problem in problems_dataset:
             continue
 
         generated_domains = [f for f in os.listdir(problem_output_dir) if f.endswith(".pddl")]
-        
+
         for generated_domain in generated_domains:
             if generated_domain.startswith("anon"):
                 continue

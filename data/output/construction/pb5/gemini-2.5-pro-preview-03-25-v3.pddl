@@ -1,149 +1,114 @@
 ```pddl
-(define (domain construction-site-inferred)
-  (:requirements :typing :equality)
+(define (domain construction-site)
+  (:requirements :strips :typing :equality)
 
   (:types
-    agent template partA partB - object
+    worker tool surface piece
   )
 
   (:predicates
-    ; Object types
-    (is_agent ?a - agent)
-    (is_template ?t - template)
-    (is_partA ?pa - partA)
-    (is_partB ?pb - partB)
+    ; Static predicates (usually defined in init, not changed by actions)
+    (worker ?w - worker)
+    (tool ?t - tool)
+    (surface ?s - surface)
+    (piece ?p - piece)
+    (can-use-tool ?w - worker ?t - tool)
+    (drill ?t - tool)
+    (welder ?t - tool)
+    (hammer ?t - tool)
 
-    ; Agent states
-    (agent_available ?a - agent) ; Corresponds to hands-free
-    (holding_template ?a - agent ?t - template)
-    (agent_at_template ?a - agent ?t - template) ; Corresponds to can-use-tool
-
-    ; Template states
-    (template_available ?t - template) ; Corresponds to available
-    (template_weldable ?t - template) ; Corresponds to welder
-    (template_needs_nailing ?t - template) ; Corresponds to hammer
-    (template_needs_partB_prep ?t - template) ; Corresponds to drill
-
-    ; Part states
-    (partA_available ?pa - partA) ; Inferred from piece (is_partA)
-
-    ; Intermediate assembly states (linked to template)
-    (template_welded_pair ?t - template ?pa1 - partA ?pa2 - partA)
-    (template_nailed_for_partB ?t - template ?pb - partB)
-    (template_prepped_for_partB ?t - template ?pb - partB) ; Corresponds to drill-hole action result
-
-    ; Goal state
-    (assembly_complete ?pa1 - partA ?pa2 - partA ?pb - partB) ; Corresponds to mounted
-    
-    ; Static types inferred from initial state predicates
-    (type_predicate6 ?o - object) ; Corresponds to worker (agent type marker)
-    (type_predicate7 ?o - object) ; Corresponds to tool (template type marker)
-    (type_predicate11 ?o - object) ; Corresponds to piece (partA type marker)
-    (type_predicate12 ?o - object) ; Corresponds to surface (partB type marker)
-
+    ; Dynamic predicates (changed by actions)
+    (hands-free ?w - worker)
+    (available ?t - tool)
+    (holding ?w - worker ?t - tool)
+    (welded ?p1 - piece ?p2 - piece)
+    (drilled ?s - surface)
+    (nailed ?s - surface)
+    (mounted ?p1 - piece ?p2 - piece ?s - surface)
   )
 
-  (:action pick-up-template
-    :parameters (?a - agent ?t - template)
+  ; Action to pick up a tool
+  (:action pick-up-tool
+    :parameters (?w - worker ?t - tool)
     :precondition (and
-      (is_agent ?a)
-      (is_template ?t)
-      (agent_available ?a)
-      (template_available ?t)
-      (agent_at_template ?a ?t)
+      (hands-free ?w)
+      (available ?t)
+      (can-use-tool ?w ?t)
     )
     :effect (and
-      (holding_template ?a ?t)
-      (not (agent_available ?a))
-      (not (template_available ?t))
-      (not (agent_at_template ?a ?t))
+      (not (hands-free ?w))
+      (not (available ?t))
+      (holding ?w ?t)
     )
   )
 
-  (:action put-down-template
-      :parameters (?a - agent ?t - template)
-      :precondition (and
-          (is_agent ?a)
-          (is_template ?t)
-          (holding_template ?a ?t)
-      )
-      :effect (and
-          (agent_available ?a)
-          (template_available ?t)
-          (agent_at_template ?a ?t) 
-          (not (holding_template ?a ?t))
-      )
-  )
-
-  (:action weld-partA-pair
-    :parameters (?a - agent ?t - template ?pa1 - partA ?pa2 - partA)
+  ; Action to put down a tool
+  (:action put-down-tool
+    :parameters (?w - worker ?t - tool)
     :precondition (and
-      (is_agent ?a)
-      (is_template ?t)
-      (is_partA ?pa1)
-      (is_partA ?pa2)
-      (holding_template ?a ?t)
-      (template_weldable ?t)
-      (partA_available ?pa1)
-      (partA_available ?pa2)
-      (not (= ?pa1 ?pa2)) ; Ensure parts are different
+      (holding ?w ?t)
     )
     :effect (and
-      (template_welded_pair ?t ?pa1 ?pa2)
-      (not (partA_available ?pa1))
-      (not (partA_available ?pa2))
+      (not (holding ?w ?t))
+      (hands-free ?w)
+      (available ?t)
     )
   )
 
-  (:action nail-template-for-partB
-    :parameters (?a - agent ?t - template ?pb - partB)
+  ; Action to weld two pieces together
+  (:action weld-pieces
+    :parameters (?w - worker ?t - tool ?p1 - piece ?p2 - piece)
     :precondition (and
-      (is_agent ?a)
-      (is_template ?t)
-      (is_partB ?pb)
-      (holding_template ?a ?t)
-      (template_needs_nailing ?t)
+      (holding ?w ?t)
+      (welder ?t)
+      (not (= ?p1 ?p2)) ; Ensure pieces are different
+      ; Assuming pieces are available if not already welded in this specific way
+      ; Could add (not (welded ?p1 ?p2)) if welding is idempotent or consumes availability
     )
     :effect (and
-      (template_nailed_for_partB ?t ?pb)
+      (welded ?p1 ?p2)
     )
   )
 
-  ; Renamed from drill-hole
-  (:action prep-template-for-partB 
-    :parameters (?a - agent ?t - template ?pb - partB)
+  ; Action to hammer a nail into a surface
+  (:action hammer-nail
+    :parameters (?w - worker ?t - tool ?s - surface)
     :precondition (and
-      (is_agent ?a)
-      (is_template ?t)
-      (is_partB ?pb)
-      (holding_template ?a ?t)
-      (template_needs_partB_prep ?t)
+      (holding ?w ?t)
+      (hammer ?t)
+      ; Assuming hammering can be done anytime, even if already nailed
     )
     :effect (and
-      (template_prepped_for_partB ?t ?pb)
+      (nailed ?s)
     )
   )
 
-  ; Renamed from place-welded-predicate11s-surface
-  (:action place-assembly 
-    :parameters (?a - agent ?t - template ?pa1 - partA ?pa2 - partA ?pb - partB)
+  ; Action to drill a hole into a surface
+  (:action drill-hole
+    :parameters (?w - worker ?t - tool ?s - surface)
     :precondition (and
-      (is_agent ?a)
-      (is_template ?t)
-      (is_partA ?pa1)
-      (is_partA ?pa2)
-      (is_partB ?pb)
-      (agent_available ?a) ; Agent must be free
-      (template_available ?t) ; Template must be available (put down)
-      (template_welded_pair ?t ?pa1 ?pa2)
-      (template_nailed_for_partB ?t ?pb)
-      (template_prepped_for_partB ?t ?pb)
+      (holding ?w ?t)
+      (drill ?t)
+      ; Assuming drilling can be done anytime, even if already drilled
     )
     :effect (and
-      (assembly_complete ?pa1 ?pa2 ?pb)
-      ; (not (template_welded_pair ?t ?pa1 ?pa2)) ; Keep this state to allow placing same pair on multiple partB if needed (based on goal)
-      (not (template_nailed_for_partB ?t ?pb)) ; Consume specific preparation for this partB
-      (not (template_prepped_for_partB ?t ?pb)) ; Consume specific preparation for this partB
+      (drilled ?s)
+    )
+  )
+
+  ; Action to place welded pieces onto a prepared surface
+  (:action place-welded-pieces-surface
+    :parameters (?w - worker ?p1 - piece ?p2 - piece ?s - surface)
+    :precondition (and
+      (hands-free ?w)
+      (welded ?p1 ?p2)
+      (drilled ?s)
+      (nailed ?s)
+      ; Assuming mounting doesn't consume the welded state, based on goal
+      ; Could add (not (mounted ?p1 ?p2 ?s)) if mounting is idempotent
+    )
+    :effect (and
+      (mounted ?p1 ?p2 ?s)
     )
   )
 )

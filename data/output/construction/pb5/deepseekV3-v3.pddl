@@ -2,54 +2,47 @@
 (define (domain construction-site)
   (:requirements :strips :typing)
   (:types
-    object
-    predicate11c - object
-    predicate11d - object
-    predicate11a - object
-    predicate11b - object
+    worker - agent
+    tool - object
+    multitool - tool
+    piece - object
+    surface - object
   )
   (:predicates
-    (worker ?o - object)
-    (hands-free ?o - object)
-    (piece ?o - object)
-    (surface ?o - object)
-    (tool ?o - object)
-    (drill ?o - object)
-    (welder ?o - object)
-    (hammer ?o - object)
-    (can-use-tool ?o1 ?o2 - object)
-    (available ?o - object)
-    (mounted ?o1 ?o2 ?o3 - object)
-    (welded ?o - object)
-    (hole ?o - object)
-    (holding ?o - object)
-    (welded ?o1 ?o2 - object)
-    (nailed ?o1 ?o2 ?o3 - object)
+    (worker ?w - worker)
+    (hands-free ?w - worker)
+    (piece ?p - piece)
+    (surface ?s - surface)
+    (tool ?t - tool)
+    (drill ?t - multitool)
+    (welder ?t - multitool)
+    (hammer ?t - multitool)
+    (can-use-tool ?w - worker ?t - multitool)
+    (available ?t - multitool)
+    (welded ?p1 - piece ?p2 - piece)
+    (hole-drilled ?s - surface)
+    (nailed ?s - surface)
+    (mounted ?p1 - piece ?p2 - piece ?s - surface)
   )
   (:action pick-up-tool
-    :parameters (?o1 ?o2 - object)
-    :precondition (and (tool ?o2) (can-use-tool ?o1 ?o2))
-    :effect (and (holding ?o2) (not (can-use-tool ?o1 ?o2)))
-  )
-  (:action weld-predicate11s
-    :parameters (?o1 ?o2 - object ?p1 ?p2 - object)
-    :precondition (and (holding ?o2) (piece ?p1) (piece ?p2))
-    :effect (and (welded ?o1 ?o2) (not (holding ?o2)))
-  )
+    :parameters (?w - worker ?t - multitool)
+    :precondition (and (worker ?w) (hands-free ?w) (available ?t) (can-use-tool ?w ?t))
+    :effect (and (not (hands-free ?w)) (not (available ?t)))
+  (:action weld-pieces
+    :parameters (?w - worker ?t - multitool ?p1 - piece ?p2 - piece)
+    :precondition (and (worker ?w) (welder ?t) (piece ?p1) (piece ?p2) (not (hands-free ?w)) (can-use-tool ?w ?t))
+    :effect (and (welded ?p1 ?p2)))
   (:action hammer-nail
-    :parameters (?o1 ?o2 ?o3 - object)
-    :precondition (and (welded ?o1 ?o2) (surface ?o3))
-    :effect (nailed ?o1 ?o2 ?o3)
-  )
+    :parameters (?w - worker ?t - multitool ?s - surface)
+    :precondition (and (worker ?w) (hammer ?t) (surface ?s) (not (hands-free ?w)) (can-use-tool ?w ?t))
+    :effect (and (nailed ?s)))
   (:action drill-hole
-    :parameters (?o1 ?o2 ?o3 - object)
-    :precondition (and (nailed ?o1 ?o2 ?o3) (drill ?o2))
-    :effect (and (hole ?o3) (not (nailed ?o1 ?o2 ?o3)))
-  )
-  (:action place-welded-predicate11s-surface
-    :parameters (?o ?p1 ?p2 ?o3 - object)
-    :precondition (and (hole ?o3) (piece ?p1) (piece ?p2))
-    :effect (and (mounted ?p1 ?p2 ?o3) (welded ?o) (not (hole ?o3)))
-  )
+    :parameters (?w - worker ?t - multitool ?s - surface)
+    :precondition (and (worker ?w) (drill ?t) (surface ?s) (not (hands-free ?w)) (can-use-tool ?w ?t))
+    :effect (and (hole-drilled ?s)))
+  (:action place-welded-pieces-surface
+    :parameters (?w - worker ?p1 - piece ?p2 - piece ?s - surface)
+    :precondition (and (worker ?w) (welded ?p1 ?p2) (surface ?s) (hands-free ?w) (or (hole-drilled ?s) (nailed ?s)))
+    :effect (and (mounted ?p1 ?p2 ?s) (hands-free ?w)))
 )
 ```

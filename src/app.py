@@ -30,11 +30,7 @@ model = generator.get_model_name()
 problems_dataset = sorted(os.listdir(PROCESSED_DIR))
 
 def generate_domains():
-    count = 0
     for problem_name in problems_dataset:
-        if count == 0 :
-            count += 1
-            continue
         try:
             with open(os.path.join(PROCESSED_DIR, problem_name, ACTION_TRACE_FILE_NAME), "r") as f:
                 obs = f.read()
@@ -71,13 +67,15 @@ def generate_anonymized_domains():
 
 if __name__ == "__main__":
     generators = [
-        DomainGenerator(model="claude-3-5-sonnet", prompt="v3"),
-        DomainGenerator(model="gemini-2.5-pro-preview-03-25", prompt="v3"),
-        DomainGenerator(model="DeepseekV3", prompt="v4"),
+        "claude-3-5-sonnet",
+        "gemini-2.5-pro-preview-03-25",
+        "deepseekV3",
     ]
-    for generator in generators:
-    print("Generating Domains for: ", model, " with prompt: ", prompt)
-    generate_domains()
-    print("Generating Anonymized Domains for: ", model, " with prompt: ", prompt)
-    #generate_anonymized_domains()
-    print("--------------------------------")
+    for generatorr in generators:
+        generator.change_model(generatorr)
+        generator.change_prompt("v3")
+        model = generator.get_model_name()
+        prompt = generator.get_prompt_name()
+
+        logging.info(f"Generating domains for {model} with prompt {prompt}.")
+        generate_domains()

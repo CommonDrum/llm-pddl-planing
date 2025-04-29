@@ -1,86 +1,100 @@
 (define (domain construction-site)
   (:requirements :strips :typing)
 
+  (:types
+    worker
+    tool
+    piece
+    surface
+  )
+
   (:predicates
-    (worker ?obj)
-    (tool ?obj)
-    (welder ?obj)
-    (hammer ?obj)
-    (drill ?obj)
-    (piece ?obj)
-    (surface ?obj)
-    (hands-free ?obj)
-    (available ?obj)
-    (can-use-tool ?obj1 ?obj2)
-    (mounted ?obj1 ?obj2 ?obj3)
-    (welded-connected ?obj1 ?predicate11c ?predicate11d ?obj2)
-    (holding ?obj1 ?obj2)
-    (welded-predicate11s ?obj1 ?obj2 ?predicate11a ?predicate11b)
-    (predicate9ed ?obj1 ?obj2 ?obj3)
-    (predicate10ed ?obj1 ?obj2 ?obj3)
+    (hands-free ?w - worker)
+    (available ?t - tool)
+    (can-use-tool ?w - worker ?t - tool)
+    (holding-tool ?w - worker ?t - tool)
+    (drill ?t - tool)
+    (welder ?t - tool)
+    (hammer ?t - tool)
+    (welded ?p1 - piece ?p2 - piece)
+    (drilled ?s - surface)
+    (nailed ?s - surface)
+    (mounted ?p1 - piece ?p2 - piece ?s - surface)
   )
 
   (:action pick-up-tool
-    :parameters (?obj1 ?obj2)
+    :parameters (?w - worker ?t - tool)
     :precondition (and
-      (worker ?obj1)
-      (tool ?obj2)
-      (can-use-tool ?obj1 ?obj2)
-      (available ?obj2)
+      (worker ?w)
+      (tool ?t)
+      (hands-free ?w)
+      (available ?t)
+      (can-use-tool ?w ?t)
     )
     :effect (and
-      (holding ?obj1 ?obj2)
+      (not (hands-free ?w))
+      (not (available ?t))
+      (holding-tool ?w ?t)
     )
   )
 
-  (:action weld-predicate11s
-    :parameters (?obj1 ?obj2 ?predicate11a ?predicate11b)
+  (:action weld-pieces
+    :parameters (?w - worker ?t - tool ?p1 - piece ?p2 - piece)
     :precondition (and
-      (holding ?obj1 ?obj2)
-      (piece ?predicate11a)
-      (piece ?predicate11b)
+      (worker ?w)
+      (tool ?t)
+      (piece ?p1)
+      (piece ?p2)
+      (holding-tool ?w ?t)
+      (welder ?t)
     )
     :effect (and
-      (welded-predicate11s ?obj1 ?obj2 ?predicate11a ?predicate11b)
-    )
-  )
-
-  (:action hammer-nail
-    :parameters (?obj1 ?obj2 ?obj3)
-    :precondition (and
-      (holding ?obj1 ?obj2)
-      (surface ?obj3)
-      (hammer ?obj2)
-    )
-    :effect (and
-      (predicate9ed ?obj1 ?obj2 ?obj3)
+      (welded ?p1 ?p2)
     )
   )
 
   (:action drill-hole
-    :parameters (?obj1 ?obj2 ?obj3)
+    :parameters (?w - worker ?t - tool ?s - surface)
     :precondition (and
-      (holding ?obj1 ?obj2)
-      (surface ?obj3)
-      (drill ?obj2)
-      (predicate9ed ?obj1 ?obj2 ?obj3)
+      (worker ?w)
+      (tool ?t)
+      (surface ?s)
+      (holding-tool ?w ?t)
+      (drill ?t)
     )
     :effect (and
-      (predicate10ed ?obj1 ?obj2 ?obj3)
+      (drilled ?s)
     )
   )
 
-  (:action place-welded-predicate11s-surface
-    :parameters (?obj1 ?predicate11c ?predicate11d ?obj2)
+  (:action hammer-nail
+    :parameters (?w - worker ?t - tool ?s - surface)
     :precondition (and
-      (worker ?obj1)
-      (piece ?predicate11c)
-      (piece ?predicate11d)
-      (surface ?obj2)
-      (predicate10ed ?obj1 ?obj2 ?obj2)
+      (worker ?w)
+      (tool ?t)
+      (surface ?s)
+      (holding-tool ?w ?t)
+      (hammer ?t)
+      (drilled ?s)
     )
     :effect (and
-      (mounted ?predicate11c ?predicate11d ?obj2)
+      (nailed ?s)
+    )
+  )
+
+  (:action place-welded-pieces-surface
+    :parameters (?w - worker ?p1 - piece ?p2 - piece ?s - surface)
+    :precondition (and
+      (worker ?w)
+      (piece ?p1)
+      (piece ?p2)
+      (surface ?s)
+      (welded ?p1 ?p2)
+      (drilled ?s)
+      (nailed ?s)
+    )
+    :effect (and
+      (mounted ?p1 ?p2 ?s)
     )
   )
 )
