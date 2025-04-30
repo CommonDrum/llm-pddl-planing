@@ -1,6 +1,6 @@
 # LLM PDDL Action Model Inference
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) Code supporting the MSc Thesis: "The Semantic Significance of Naming: Inferring PDDL Action Models with Large Language Models"[cite: 5]. This project investigates the ability of Large Language Models (LLMs) to infer PDDL action models (preconditions/effects) from action traces and initial states, focusing on the importance of meaningful action names[cite: 5, 6, 7].
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) Code supporting the MSc Thesis: "The Semantic Significance of Naming: Inferring PDDL Action Models with Large Language Models"[cite: 5]. This project investigates the ability of Large Language Models (LLMs) to infer PDDL action models (preconditions/effects) from action traces and initial states, focusing on the importance of meaningful action names.
 
 ## Features
 
