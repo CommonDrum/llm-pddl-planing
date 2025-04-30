@@ -9,3 +9,7 @@ __all__ = [
     'generate_mapping',
     'parse_pddl_domain'
 ]
+
+
+
+# Majority of code in this directory is generated with Large Language Models (LLMs) and is not copyrighted.
